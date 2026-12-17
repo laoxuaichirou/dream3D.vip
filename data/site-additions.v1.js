@@ -3,6 +3,13 @@
 const SITE_DOC_ADDITIONS = [
 
   {
+    t: "可灵 4.5 Preview 实战：单首帧拼图实现多参、2D 打戏与二创角色处理",
+    file: "articles/kling-4-5-preview-guide.html",
+    cat: "ai-video",
+    date: "2026-12-17",
+    d: "整理自 Diko：七格素材拼图替代全能参考、连续交锋与打击感分镜设计、角色外形描述法，附 5 秒试拍版与 45 秒 18 镜完整提示词及开源导演 Skill"
+  },
+  {
     t: "五个开源 TTS 实测：方言、外语、数字读法该用哪个",
     file: "articles/tts-voice-selection.html",
     cat: "briefing",
