@@ -1,7 +1,13 @@
 /* 站点增量条目：与版本化主数据分离，避免修改 data/docs.v*.js。 */
 /* 新条目使用真实主题分类；通过校验后再合并到下一版 docs.v*.js。 */
 const SITE_DOC_ADDITIONS = [
-
+  {
+    t: "narrator-ai-cli-skill：一句话让 Agent 做完整条电影解说，但它不是免费工具",
+    file: "articles/narrator-ai-cli-skill-guide.html",
+    cat: "ai-video",
+    date: "2026-12-18",
+    d: "3.5k Star 的 Agent Skill：装进 Claude Code / Cursor 后一句话做完电影解说全流程。核对后纠三处：需向厂商申请 API Key、按积分计费；90+ 是解说风格模板，视觉模板 13 个另收 30 积分/分钟；93 部与约 100 部口径不一"
+  },
   {
     t: "Motion Prompt：264 个带动态演示的 AI 运镜与动效名字库（开源 MIT）",
     file: "articles/motion-prompt-guide.html",

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>narrator-ai-cli-skill：一句话让 Agent 做完整条电影解说，但它不是免费工具 · GaryAIGC</title>
+<meta name="description" content="GitHub 开源项目 narrator-ai-cli-skill（3.5k Star，MIT）：装进 Claude Code / Cursor 后一句话做完电影解说全流程。核对后：需向厂商申请 API Key、按积分计费；90+ 是解说风格模板，视觉模板 13 个另收 30 积分/分钟。附安装命令、流水线、注意事项。">
+<link rel="stylesheet" href="../site-design.css?v=2">
+<style>
+:root{--k-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;--k-mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+*,*::before,*::after{box-sizing:border-box}
+body{font-family:var(--k-font);background:var(--ds-ink,#070a0d);color:var(--ds-text,#f2f5ef);line-height:1.85;-webkit-font-smoothing:antialiased;margin:0}
+.k-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--ds-signal,#d7ff43),var(--ds-signal-2,#67e8f9));z-index:9999;transition:width .1s linear}
+.k-wrap{max-width:880px;margin:0 auto;padding:118px 24px 80px}
+.k-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ds-muted,#77858c);text-decoration:none;margin-bottom:22px}
+.k-back:hover{color:var(--ds-signal,#d7ff43)}
+.k-hero{border:1px solid var(--ds-line,rgba(224,238,245,.12));border-radius:22px;background:linear-gradient(145deg,var(--ds-panel-hi,#162129),var(--ds-panel-solid,#10171d));padding:34px 36px;margin-bottom:22px;position:relative;overflow:hidden}
+.k-hero::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--ds-signal,#d7ff43),var(--ds-signal-2,#67e8f9))}
+.k-badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ds-on-signal,#081015);background:var(--ds-signal,#d7ff43);padding:3px 10px;border-radius:999px;margin-bottom:14px}
+.k-hero h1{font-size:clamp(25px,4.4vw,36px);line-height:1.35;font-weight:900;letter-spacing:-.02em;margin:0 0 16px}
+.k-meta{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:13.5px;color:var(--ds-copy,#c1ccd0);align-items:center}
+.k-meta a{color:var(--ds-signal,#d7ff43);text-decoration:none}
+.k-meta a:hover{text-decoration:underline}
+.k-author{margin-top:18px;padding-top:16px;border-top:1px solid var(--ds-line,rgba(224,238,245,.12));display:flex;gap:14px;align-items:flex-start;font-size:14px;color:var(--ds-copy,#c1ccd0)}
+.k-author-avatar{width:44px;height:44px;border-radius:12px;background:var(--ds-signal,#d7ff43);color:var(--ds-on-signal,#081015);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex-shrink:0}
+.k-author b{color:var(--ds-text,#f2f5ef)}
+.k-notice{margin:0 0 22px;padding:14px 18px;border-radius:14px;border:1px solid var(--ds-line,rgba(224,238,245,.12));background:var(--ds-panel,rgba(16,23,29,.82));font-size:13.5px;color:var(--ds-copy,#c1ccd0)}
+.k-notice b{color:var(--ds-text,#f2f5ef)}
+.k-toc{border:1px solid var(--ds-line,rgba(224,238,245,.12));border-radius:16px;background:var(--ds-panel,rgba(16,23,29,.82));padding:18px 20px;margin-bottom:30px}
+.k-toc-title{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--ds-muted,#77858c);margin-bottom:10px}
+.k-toc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
+.k-toc a{font-size:13.5px;color:var(--ds-copy,#c1ccd0);text-decoration:none;padding:5px 8px;border-radius:8px;transition:.18s}
+.k-toc a:hover{background:var(--ds-panel-hi,#162129);color:var(--ds-signal,#d7ff43)}
+.k-toc a span{color:var(--ds-signal,#d7ff43);font-weight:800;margin-right:6px;font-family:var(--k-mono)}
+.k-body{font-size:16px}
+.k-body h2{font-size:24px;font-weight:900;line-height:1.4;margin:52px 0 18px;padding:14px 0 10px;border-top:1px solid var(--ds-line,rgba(224,238,245,.12));scroll-margin-top:108px}
+.k-body h2 .k-num{color:var(--ds-signal,#d7ff43);font-family:var(--k-mono);margin-right:8px}
+.k-body h3{font-size:19px;font-weight:800;margin:32px 0 12px;color:var(--ds-text,#f2f5ef);scroll-margin-top:108px}
+.k-body h4{font-size:16.5px;font-weight:800;margin:22px 0 8px;color:var(--ds-signal,#d7ff43)}
+.k-body p{margin:12px 0;color:var(--ds-copy,#c1ccd0)}
+.k-body strong{color:var(--ds-text,#f2f5ef);font-weight:700}
+.k-body a{color:var(--ds-signal,#d7ff43);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(215,255,67,.4);word-break:break-all}
+.k-body a:hover{text-decoration-color:var(--ds-signal,#d7ff43)}
+.k-body ul,.k-body ol{margin:12px 0;padding-left:24px;color:var(--ds-copy,#c1ccd0)}
+.k-body li{margin:5px 0}
+.k-body li strong{color:var(--ds-text,#f2f5ef)}
+.k-body hr{border:none;border-top:1px dashed var(--ds-line,rgba(224,238,245,.2));margin:36px 0}
+.k-body blockquote{margin:16px 0;padding:12px 18px;border-left:3px solid var(--ds-signal,#d7ff43);background:var(--ds-panel,rgba(16,23,29,.82));border-radius:0 12px 12px 0;color:var(--ds-copy,#c1ccd0)}
+.k-figure{margin:22px 0;border-radius:16px;overflow:hidden;border:1px solid var(--ds-line,rgba(224,238,245,.12));background:var(--ds-panel-solid,#10171d)}
+.k-figure img{display:block;width:100%;height:auto;max-height:none}
+.k-figure figcaption{font-size:12.5px;color:var(--ds-muted,#77858c);padding:9px 14px;border-top:1px solid var(--ds-line,rgba(224,238,245,.12))}
+.k-prompt{margin:18px 0;border:1px solid var(--ds-line,rgba(224,238,245,.14));border-radius:14px;overflow:hidden;background:var(--ds-panel-solid,#10171d)}
+.k-prompt-head{display:flex;justify-content:space-between;align-items:center;padding:8px 12px 8px 16px;background:var(--ds-panel-hi,#162129);border-bottom:1px solid var(--ds-line,rgba(224,238,245,.1))}
+.k-prompt-label{font-size:12px;font-weight:700;color:var(--ds-muted,#77858c);letter-spacing:.04em}
+.k-copy{border:1px solid var(--ds-line,rgba(224,238,245,.2));background:transparent;color:var(--ds-copy,#c1ccd0);font-size:12px;font-weight:600;padding:4px 12px;border-radius:8px;cursor:pointer;font-family:var(--k-font);transition:.18s}
+.k-copy:hover{border-color:var(--ds-signal,#d7ff43);color:var(--ds-signal,#d7ff43)}
+.k-copy.ok{background:var(--ds-signal,#d7ff43);border-color:var(--ds-signal,#d7ff43);color:var(--ds-on-signal,#081015)}
+.k-prompt pre{margin:0;padding:16px 18px;overflow-x:auto;font-family:var(--k-mono);font-size:13.5px;line-height:1.8;color:var(--ds-text,#f2f5ef);white-space:pre-wrap;word-break:break-word}
+.k-prompt pre code{font-family:inherit;background:none;padding:0;color:inherit}
+.k-tweet{margin:20px 0;padding:16px 18px;border:1px solid var(--ds-line,rgba(224,238,245,.12));border-radius:14px;background:var(--ds-panel,rgba(16,23,29,.82))}
+.k-tweet-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px;font-size:13px}
+.k-tweet-head b{color:var(--ds-text,#f2f5ef)}
+.k-tweet-head a{font-size:12px;text-decoration:none}
+.k-tweet-body{font-size:14.5px;color:var(--ds-copy,#c1ccd0);white-space:pre-wrap}
+.k-tweet-foot{margin-top:10px;font-size:12px;color:var(--ds-muted,#77858c)}
+.k-video{display:block;width:100%;max-height:520px;margin-top:12px;border-radius:10px;background:#000;border:1px solid var(--ds-line,rgba(224,238,245,.14))}
+.k-video-tip{margin-top:7px;font-size:12px;color:var(--ds-muted,#77858c)}
+.k-end{margin-top:44px;padding:20px 22px;border:1px solid var(--ds-line,rgba(224,238,245,.12));border-radius:16px;background:var(--ds-panel,rgba(16,23,29,.82));font-size:14px;color:var(--ds-copy,#c1ccd0)}
+.k-end h3{margin:0 0 8px;font-size:17px}
+.k-end a{color:var(--ds-signal,#d7ff43)}
+@media(max-width:767px){
+  .k-wrap{padding:92px 16px 60px}
+  .k-hero{padding:24px 20px;border-radius:18px}
+  .k-toc-grid{grid-template-columns:1fr}
+  .k-body{font-size:15.5px}
+  .k-body h2{font-size:21px;margin-top:40px;scroll-margin-top:90px}
+  .k-prompt pre{font-size:12.8px;padding:14px}
+}
+
+.k-table-wrap{overflow-x:auto;margin:18px 0;border:1px solid var(--ds-line,rgba(224,238,245,.12));border-radius:14px}
+.k-table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:520px}
+.k-table th{background:var(--ds-panel-hi,#162129);color:var(--ds-text,#f2f5ef);text-align:left;padding:10px 14px;font-weight:800;white-space:nowrap;border-bottom:1px solid var(--ds-line,rgba(224,238,245,.12))}
+.k-table td{padding:9px 14px;border-bottom:1px solid var(--ds-line,rgba(224,238,245,.08));color:var(--ds-copy,#c1ccd0);vertical-align:top}
+.k-table tr:last-child td{border-bottom:none}
+.k-table code{font-family:var(--k-mono);font-size:13px;color:var(--ds-signal,#d7ff43)}
+.k-body code{font-family:var(--k-mono);font-size:13.5px;color:var(--ds-signal,#d7ff43);background:var(--ds-panel-hi,#162129);padding:1px 6px;border-radius:6px}
+.k-links{list-style:none;padding-left:0}
+.k-links li{padding:9px 0;border-bottom:1px dashed var(--ds-line,rgba(224,238,245,.12))}
+.k-links li:last-child{border-bottom:none}
+.k-links b{display:block;color:var(--ds-text,#f2f5ef);font-size:14.5px}
+.k-swipe-hint{display:block;font-size:12px;color:var(--ds-muted,#77858c);margin:8px 2px 16px}
+</style>
+</head>
+<body>
+<div class="k-progress"></div>
+<main class="k-wrap">
+
+  <a class="k-back" href="../knowledge.html">← 返回知识库</a>
+  <header class="k-hero">
+    <div class="k-badge">AI 视频 · Agent Skill</div>
+    <h1>narrator-ai-cli-skill：一句话让 Agent 做完整条电影解说，但它不是免费工具</h1>
+    <div class="k-meta">
+      <span>原帖：<a href="https://x.com/dongps88/status/2133530145067794703" target="_blank" rel="noopener">李大锤 @dongps88</a>（2026-12-17）</span>
+      <span>项目：<a href="https://github.com/NarratorAI-Studio/narrator-ai-cli-skill" target="_blank" rel="noopener">NarratorAI-Studio/narrator-ai-cli-skill</a></span>
+      <span>核对日期：2026-12-18</span>
+      <span>阅读约 7 分钟</span>
+    </div>
+    <div class="k-author">
+      <div class="k-author-avatar">N</div>
+      <div><b>整理说明：</b>本文由 GaryAIGC 根据 X 帖子、项目 GitHub 仓库（SKILL.md、README_CN.md、references/）核对后整理。SKILL.md 与 CLI 以 MIT 协议开源，版权归 NarratorAI-Studio 所有；Star、资源数量等均为 2026-12-18 核对值。</div>
+    </div>
+  </header>
+
+  <figure class="k-figure" style="margin-top:0">
+    <img src="../assets/narrator-ai-cli/repo.jpg" width="1280" height="700" alt="narrator-ai-cli-skill GitHub 仓库页" decoding="async">
+    <figcaption>GitHub 仓库页（2026-12-18 截图）：3.5k Star、465 Fork、MIT、25 次提交</figcaption>
+  </figure>
+
+  <div class="k-notice">
+    <b>先纠三件事：</b>①「开源免费」只对一半——SKILL.md 和 CLI 是 MIT 开源，但真正出片的是厂商的云端 API（openapi.jieshuo.cn），<b>要申请 API Key、按积分扣费</b>，余额不足直接报错 10009。②「90+ 种视觉模板」是混了：官方文档里 90+ 是<b>解说风格/文案模板</b>（12 个题材），视觉模板是另一套 Magic Video，目录里只有 <b>13 个</b>，另收 30 积分/分钟。③「93 部经典电影」：CLI README 写 93 部、skill README 写「约 100 部」、接口示例 total 101——三个口径，以实际 <code>material list</code> 返回为准。
+  </div>
+
+  <nav class="k-toc" aria-label="文章目录">
+    <div class="k-toc-title">本文目录 · 点击直达</div>
+    <div class="k-toc-grid">
+<a href="#sec-1"><span>01</span>这是什么：CLI 是手，Skill 是脑</a>
+<a href="#sec-2"><span>02</span>流水线：两条路径、三种模式</a>
+<a href="#sec-3"><span>03</span>资源包里到底有什么</a>
+<a href="#sec-4"><span>04</span>怎么装、怎么用（4 步 + 命令）</a>
+<a href="#sec-5"><span>05</span>原帖没说清 / 说错的地方</a>
+<a href="#sec-6"><span>06</span>值不值得用 &amp; 注意事项</a>
+    </div>
+  </nav>
+
+  <article class="k-body">
+<h2 id="sec-1"><span class="k-num">01</span>这是什么：CLI 是手，Skill 是脑</h2>
+<p><strong>narrator-ai-cli-skill</strong>（AI 解说大师）是一份 AI Agent 技能说明文件：<code>SKILL.md</code> + <code>references/</code> 目录。它教 Claude Code、Cursor、WorkBuddy 这类 Agent 如何调用配套的命令行工具 <code>narrator-ai-cli</code>，把「电影解说视频」从选片到成片一条龙跑完。</p>
+<p>官方 README 自己的比喻：<strong>CLI 是手脚，Skill 是大脑</strong>——CLI 能在终端单独用，Skill 必须配合 CLI 才有意义。</p>
+<div class="k-table-wrap"><table class="k-table">
+<thead><tr><th>项</th><th>核对值（2026-12-18）</th></tr></thead>
+<tbody>
+<tr><td>仓库</td><td>NarratorAI-Studio/narrator-ai-cli-skill · MIT</td></tr>
+<tr><td>Star / Fork</td><td>3,512 / 465（页面显示 3.5k）</td></tr>
+<tr><td>创建 / 最近提交</td><td>2026-03-19 创建；skill 仓库最后提交约 5 个月前（SKILL.md 版本 1.0.5）；CLI 仓库 2026-11-17 有更新</td></tr>
+<tr><td>配套 CLI</td><td>narrator-ai-cli（Python 3.10+，pip 安装，MIT，149 Star）</td></tr>
+<tr><td>后端服务</td><td>openapi.jieshuo.cn（Narrator AI / AI 解说大师）</td></tr>
+<tr><td>计费</td><td><strong>积分制</strong>；提交前可用 <code>task budget</code> 预估；API Key 需向厂商申请</td></tr>
+<tr><td>验证过的 Agent 平台</td><td>OpenClaw、WorkBuddy、QClaw、Windsurf、有道龙虾、元气 AI、Claude Code、Cursor</td></tr>
+</tbody>
+</table></div>
+<p>它<strong>不是</strong>本地工具：文案生成、配音、合成全部在厂商云端完成，你的文件要上传到对方的云（存储上限 3GB）。</p>
+
+<h2 id="sec-2"><span class="k-num">02</span>流水线：两条路径、三种模式</h2>
+<p>装上后你说一句「帮我做一个《飞驰人生》的电影解说视频，喜剧风格」，Agent 按固定顺序执行：<strong>搜片 → 选解说模板 → 选 BGM → 选配音 → 生成文案 → 合成视频 → 返回下载链接</strong>。SKILL.md 里有两条强制规则：每一步资源都要你确认才往下走（不自动选），失败后不许自己换路径（要问你重试、换路还是中止）。</p>
+<div class="k-table-wrap"><table class="k-table">
+<thead><tr><th>路径</th><th>步骤</th><th>特点</th></tr></thead>
+<tbody>
+<tr><td><strong>Fast Path</strong>（原创文案）</td><td>fast-writing → fast-clip-data → video-composing</td><td>更快、更便宜，默认推荐</td></tr>
+<tr><td><strong>Standard Path</strong>（二创文案）</td><td>popular-learning → generate-writing → clip-data → video-composing</td><td>先学爆款结构再写，文案更抓人</td></tr>
+</tbody>
+</table></div>
+<p>原创路径下还有三种创作模式：<strong>热门影视</strong>（资料齐全的熟片）、<strong>原声混剪</strong>、<strong>冷门新剧</strong>（没有完整资料的短剧/新片）。成片后可选 <strong>Magic Video</strong> 视觉模板步骤（加字幕样式和品牌版式），这一步另收费。</p>
+<p>另外还有两个独立任务：<code>voice-clone</code>（声音克隆：输入音频文件返回 voice_id）和 <code>tts</code>（用指定音色把文本念出来）。</p>
+
+<h2 id="sec-3"><span class="k-num">03</span>资源包里到底有什么</h2>
+<div class="k-table-wrap"><table class="k-table">
+<thead><tr><th>资源</th><th>官方数字</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>电影素材（视频 + 字幕）</td><td>93 部（CLI README）／约 100 部（skill README）</td><td>接口示例 total 101；已配好视频与 SRT，也可自己上传</td></tr>
+<tr><td>BGM</td><td>146 首</td><td><code>bgm list</code>，可按关键词搜</td></tr>
+<tr><td>配音音色</td><td>63 个 · 11 种语言</td><td>普通话 39，其余英/日/韩/西/葡/德/法/阿/泰/印尼</td></tr>
+<tr><td>解说风格模板</td><td>90+ · 12 个题材</td><td>热血动作、烧脑悬疑、励志成长、爆笑喜剧、灾难求生、悬疑惊悚、惊悚恐怖、东方奇谈、家庭伦理、情感人生、奇幻科幻、传奇人物</td></tr>
+<tr><td>视觉模板（Magic Video）</td><td><strong>13 个</strong></td><td>油管 8 个（横竖屏）、抖音 3 个、YouTube Shorts 2 个；<strong>30 积分/分钟</strong>，需用户明确要求才提交</td></tr>
+</tbody>
+</table></div>
+<p>注意原帖的「90+ 种视觉模板自己往上套」把两套东西说混了：90+ 是<strong>解说文案风格</strong>，视觉模板只有 13 个。</p>
+
+<h2 id="sec-4"><span class="k-num">04</span>怎么装、怎么用（4 步 + 命令）</h2>
+<h3>第 1 步：装 CLI（需要 Python 3.10+）</h3>
+<div class="k-prompt"><div class="k-prompt-head"><span class="k-prompt-label">安装 CLI · 一键复制</span><button type="button" class="k-copy">复制</button></div><pre><code>pip install "narrator-ai-cli @ git+https://github.com/NarratorAI-Studio/narrator-ai-cli.git"</code></pre></div>
+<h3>第 2 步：申请并配置 API Key</h3>
+<p>API Key 不能自助注册，官方 README 给的获取方式是发邮件到 <code>merlinyang@gridltd.com</code> 或加微信（仓库里的二维码）。拿到后：</p>
+<div class="k-prompt"><div class="k-prompt-head"><span class="k-prompt-label">配置 API Key · 一键复制</span><button type="button" class="k-copy">复制</button></div><pre><code>narrator-ai-cli config set app_key 你的API_Key
+narrator-ai-cli user balance --json</code></pre></div>
+<h3>第 3 步：把 Skill 克隆进 Agent 的技能目录</h3>
+<p>以 Claude Code 项目级为例（<code>SKILL.md</code> 和 <code>references/</code> 必须一起 clone，不能把文件平铺）：</p>
+<div class="k-prompt"><div class="k-prompt-head"><span class="k-prompt-label">安装 Skill · 一键复制</span><button type="button" class="k-copy">复制</button></div><pre><code>mkdir -p /path/to/your/project/.skills
+git clone https://github.com/NarratorAI-Studio/narrator-ai-cli-skill.git \
+  /path/to/your/project/.skills/narrator-ai-cli</code></pre></div>
+<p>WorkBuddy / QClaw 是界面上传 <code>SKILL.md</code> + 整个 <code>references/</code> 目录；OpenClaw 放 <code>~/.openclaw/skills/</code>；Cursor 放 <code>.cursor/rules/</code>。</p>
+<h3>第 4 步：直接说人话</h3>
+<div class="k-prompt"><div class="k-prompt-head"><span class="k-prompt-label">示例指令 · 一键复制</span><button type="button" class="k-copy">复制</button></div><pre><code>帮我做一个《飞驰人生》的电影解说视频，喜剧风格
+帮我做 5 条不同电影的解说视频</code></pre></div>
+<p>提交前可以先让 Agent 估积分：</p>
+<div class="k-prompt"><div class="k-prompt-head"><span class="k-prompt-label">预估积分消耗 · 一键复制</span><button type="button" class="k-copy">复制</button></div><pre><code>narrator-ai-cli task budget --json -d '{"learning_model_id":"&lt;模板id&gt;","native_video":"&lt;video_file_id&gt;","native_srt":"&lt;srt_file_id&gt;"}'</code></pre></div>
+<p>返回里含学习、文案、合成、视觉模板四项积分和总计；配音克隆和 TTS 则用：</p>
+<div class="k-prompt"><div class="k-prompt-head"><span class="k-prompt-label">声音克隆 + TTS · 一键复制</span><button type="button" class="k-copy">复制</button></div><pre><code>narrator-ai-cli task create voice-clone --json -d '{"audio_file_id": "&lt;file_id&gt;"}'
+narrator-ai-cli task create tts --json -d '{"voice_id": "&lt;voice_id&gt;", "audio_text": "要念的文本"}'</code></pre></div>
+
+<h2 id="sec-5"><span class="k-num">05</span>原帖没说清 / 说错的地方</h2>
+<ul>
+<li><strong>不是「免费」</strong>：开源的是 Skill 和 CLI（MIT），出片走厂商云端 API，要申请 API Key、按积分扣费；积分余额不足会直接报错（10009 / 10013）。1 积分合多少钱官方资料里没写，得问客服。</li>
+<li><strong>「90+ 种视觉模板」不准确</strong>：90+ 是解说风格/文案模板（12 题材）；视觉模板（Magic Video）目录里 13 个，且单独按 30 积分/分钟收费。</li>
+<li><strong>「93 部经典电影」口径不一</strong>：CLI README 写 93 部，skill README 写约 100 部，接口示例 total 101；片库之外的片子要自己上传视频 + SRT。</li>
+<li><strong>「人工开销基本一刀砍成零」</strong>：省的是剪辑人力，不是钱——每一条成片都要扣积分，批量做要先算预算。</li>
+<li><strong>「哥们儿一年进账 1000 万」</strong>：营销话术，无法核实，别当依据。</li>
+<li><strong>仓库活跃度</strong>：skill 仓库最近一次提交约 5 个月前（版本 1.0.5），CLI 仓库 11 月还有更新；功能细节以 CLI 和线上 API 为准。</li>
+</ul>
+
+<h2 id="sec-6"><span class="k-num">06</span>值不值得用 &amp; 注意事项</h2>
+<p><strong>适合</strong>：做影视解说号、想批量出片、愿意让 Agent 一条龙跑流程的人——选片、写稿、配音、配乐、合成不用开剪辑软件；每一步会先问你确认，提交前能估积分。</p>
+<p><strong>不适合</strong>：要完全本地处理、要免费、要自定义视觉风格，或者想用片库之外的电影但不想上传素材的人。</p>
+<p><strong>三条注意</strong>：</p>
+<ul>
+<li><strong>版权与平台规则</strong>：素材库是平台预置的影视片段，二创解说发布到 B 站 / YouTube 要遵守对应平台的二创与版权规则，能不能过审、能不能商用要自己判断。</li>
+<li><strong>声音克隆</strong>：只克隆自己有权限的声音（本人或已获授权），不要克隆他人、明星的声音。</li>
+<li><strong>数据</strong>：上传的视频、字幕会存到厂商云端（3GB 存储上限），敏感素材不要上传。</li>
+</ul>
+<ul class="k-links">
+<li><b>GitHub 仓库 · Skill（MIT）</b><a href="https://github.com/NarratorAI-Studio/narrator-ai-cli-skill" target="_blank" rel="noopener">https://github.com/NarratorAI-Studio/narrator-ai-cli-skill</a></li>
+<li><b>GitHub 仓库 · CLI</b><a href="https://github.com/NarratorAI-Studio/narrator-ai-cli" target="_blank" rel="noopener">https://github.com/NarratorAI-Studio/narrator-ai-cli</a></li>
+<li><b>资源预览（官方飞书文档：BGM / 配音 / 模板）</b><a href="https://ceex7z9m67.feishu.cn/wiki/WLPnwBysairenFkZDbicZOfKnbc" target="_blank" rel="noopener">ceex7z9m67.feishu.cn/wiki/…</a></li>
+<li><b>原帖（X）</b><a href="https://x.com/dongps88/status/2133530145067794703" target="_blank" rel="noopener">https://x.com/dongps88/status/2133530145067794703</a></li>
+</ul>
+  </article>
+
+  <div class="k-end">
+    <h3>相关阅读</h3>
+    <ul>
+      <li><a href="motion-prompt-guide.html">Motion Prompt：264 个带动态演示的 AI 运镜与动效名字库</a></li>
+      <li><a href="kling-4-5-preview-guide.html">可灵 4.5 Preview 实战：多参拼图、2D 打戏与二创角色处理</a></li>
+      <li><a href="../knowledge.html">← 回知识库看全部文章</a></li>
+    </ul>
+  </div>
+
+</main>
+<script>
+(function(){
+  var bar=document.querySelector('.k-progress');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  document.querySelectorAll('.k-copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var code=btn.closest('.k-prompt').querySelector('pre code').innerText;
+      function done(){var old=btn.textContent;btn.textContent='已复制 ✓';btn.classList.add('ok');setTimeout(function(){btn.textContent=old;btn.classList.remove('ok')},1800)}
+      function fallback(){
+        var ta=document.createElement('textarea');ta.value=code;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');done()}catch(e){btn.textContent='请手动复制'}
+        document.body.removeChild(ta);
+      }
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(code).then(done).catch(fallback)}else{fallback()}
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.k-table-wrap,.ds-table-scroll').forEach(function(w){
+    if(w.scrollWidth-w.clientWidth>8){
+      var h=document.createElement('span');h.className='k-swipe-hint';
+      h.textContent='↔ 表格可左右滑动查看完整内容';w.parentNode.insertBefore(h,w.nextSibling);
+    }
+  });
+})();
+</script>
+<script src="../site-shell.js?v=2"></script>
+</body>
+</html>
