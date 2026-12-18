@@ -2,6 +2,13 @@
 /* 新条目使用真实主题分类；通过校验后再合并到下一版 docs.v*.js。 */
 const SITE_DOC_ADDITIONS = [
   {
+    t: "PrefixStream：给 MiniMax H3 接长视频的 ComfyUI 插件，组合 Latent 连续解码 + 故事板树",
+    file: "articles/prefixstream-h3-long-video.html",
+    cat: "ai-video",
+    date: "2026-12-18",
+    d: "383 Star MIT 的 H3 长视频插件 v2.3.1：原生遮罩 Latent 接力（5/22/39 帧重叠）+ 组合 Latent 单次连续解码 + 2D 故事板树（切镜/分叉/双端重生成）；附安装命令、6 节点、61.1 秒实测与 18 段提示词"
+  },
+  {
     t: "narrator-ai-cli-skill：一句话让 Agent 做完整条电影解说，但它不是免费工具",
     file: "articles/narrator-ai-cli-skill-guide.html",
     cat: "ai-video",

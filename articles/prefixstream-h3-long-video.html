@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>PrefixStream：给 MiniMax H3 接长视频的 ComfyUI 插件，组合 Latent 连续解码 + 故事板树 · GaryAIGC</title>
+<meta name="description" content="ComfyUI-MiniMaxH3-PrefixStream（383 Star，MIT，v2.3.1）：用原生遮罩做 Latent 接力（5/22/39 帧重叠），导出时在 Latent 空间拼接后单次连续解码，配 2D 故事板树支持切镜、分叉与双端重生成。附安装命令、6 个核心节点、实测 61.1 秒数据与 18 段提示词。">
+<link rel="stylesheet" href="../site-design.css?v=2">
+<style>
+:root{--k-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;--k-mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+*,*::before,*::after{box-sizing:border-box}
+body{font-family:var(--k-font);background:var(--ds-ink,#070a0d);color:var(--ds-text,#f2f5ef);line-height:1.85;-webkit-font-smoothing:antialiased;margin:0}
+.k-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--ds-signal,#d7ff43),var(--ds-signal-2,#67e8f9));z-index:9999;transition:width .1s linear}
+.k-wrap{max-width:880px;margin:0 auto;padding:118px 24px 80px}
+.k-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ds-muted,#77858c);text-decoration:none;margin-bottom:22px}
+.k-back:hover{color:var(--ds-signal,#d7ff43)}
+.k-hero{border:1px solid var(--ds-line,rgba(224,238,245,.12));border-radius:22px;background:linear-gradient(145deg,var(--ds-panel-hi,#162129),var(--ds-panel-solid,#10171d));padding:34px 36px;margin-bottom:22px;position:relative;overflow:hidden}
+.k-hero::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--ds-signal,#d7ff43),var(--ds-signal-2,#67e8f9))}
+.k-badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ds-on-signal,#081015);background:var(--ds-signal,#d7ff43);padding:3px 10px;border-radius:999px;margin-bottom:14px}
+.k-hero h1{font-size:clamp(25px,4.4vw,36px);line-height:1.35;font-weight:900;letter-spacing:-.02em;margin:0 0 16px}
+.k-meta{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:13.5px;color:var(--ds-copy,#c1ccd0);align-items:center}
+.k-meta a{color:var(--ds-signal,#d7ff43);text-decoration:none}
+.k-meta a:hover{text-decoration:underline}
+.k-author{margin-top:18px;padding-top:16px;border-top:1px solid var(--ds-line,rgba(224,238,245,.12));display:flex;gap:14px;align-items:flex-start;font-size:14px;color:var(--ds-copy,#c1ccd0)}
+.k-author-avatar{width:44px;height:44px;border-radius:12px;background:var(--ds-signal,#d7ff43);color:var(--ds-on-signal,#081015);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex-shrink:0}
+.k-author b{color:var(--ds-text,#f2f5ef)}
+.k-notice{margin:0 0 22px;padding:14px 18px;border-radius:14px;border:1px solid var(--ds-line,rgba(224,238,245,.12));background:var(--ds-panel,rgba(16,23,29,.82));font-size:13.5px;color:var(--ds-copy,#c1ccd0)}
+.k-notice b{color:var(--ds-text,#f2f5ef)}
+.k-toc{border:1px solid var(--ds-line,rgba(224,238,245,.12));border-radius:16px;background:var(--ds-panel,rgba(16,23,29,.82));padding:18px 20px;margin-bottom:30px}
+.k-toc-title{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--ds-muted,#77858c);margin-bottom:10px}
+.k-toc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
+.k-toc a{font-size:13.5px;color:var(--ds-copy,#c1ccd0);text-decoration:none;padding:5px 8px;border-radius:8px;transition:.18s}
+.k-toc a:hover{background:var(--ds-panel-hi,#162129);color:var(--ds-signal,#d7ff43)}
+.k-toc a span{color:var(--ds-signal,#d7ff43);font-weight:800;margin-right:6px;font-family:var(--k-mono)}
+.k-body{font-size:16px}
+.k-body h2{font-size:24px;font-weight:900;line-height:1.4;margin:52px 0 18px;padding:14px 0 10px;border-top:1px solid var(--ds-line,rgba(224,238,245,.12));scroll-margin-top:108px}
+.k-body h2 .k-num{color:var(--ds-signal,#d7ff43);font-family:var(--k-mono);margin-right:8px}
+.k-body h3{font-size:19px;font-weight:800;margin:32px 0 12px;color:var(--ds-text,#f2f5ef);scroll-margin-top:108px}
+.k-body h4{font-size:16.5px;font-weight:800;margin:22px 0 8px;color:var(--ds-signal,#d7ff43)}
+.k-body p{margin:12px 0;color:var(--ds-copy,#c1ccd0)}
+.k-body strong{color:var(--ds-text,#f2f5ef);font-weight:700}
+.k-body a{color:var(--ds-signal,#d7ff43);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(215,255,67,.4);word-break:break-all}
+.k-body a:hover{text-decoration-color:var(--ds-signal,#d7ff43)}
+.k-body ul,.k-body ol{margin:12px 0;padding-left:24px;color:var(--ds-copy,#c1ccd0)}
+.k-body li{margin:5px 0}
+.k-body li strong{color:var(--ds-text,#f2f5ef)}
+.k-body hr{border:none;border-top:1px dashed var(--ds-line,rgba(224,238,245,.2));margin:36px 0}
+.k-body blockquote{margin:16px 0;padding:12px 18px;border-left:3px solid var(--ds-signal,#d7ff43);background:var(--ds-panel,rgba(16,23,29,.82));border-radius:0 12px 12px 0;color:var(--ds-copy,#c1ccd0)}
+.k-figure{margin:22px 0;border-radius:16px;overflow:hidden;border:1px solid var(--ds-line,rgba(224,238,245,.12));background:var(--ds-panel-solid,#10171d)}
+.k-figure img{display:block;width:100%;height:auto;max-height:none}
+.k-figure figcaption{font-size:12.5px;color:var(--ds-muted,#77858c);padding:9px 14px;border-top:1px solid var(--ds-line,rgba(224,238,245,.12))}
+.k-prompt{margin:18px 0;border:1px solid var(--ds-line,rgba(224,238,245,.14));border-radius:14px;overflow:hidden;background:var(--ds-panel-solid,#10171d)}
+.k-prompt-head{display:flex;justify-content:space-between;align-items:center;padding:8px 12px 8px 16px;background:var(--ds-panel-hi,#162129);border-bottom:1px solid var(--ds-line,rgba(224,238,245,.1))}
+.k-prompt-label{font-size:12px;font-weight:700;color:var(--ds-muted,#77858c);letter-spacing:.04em}
+.k-copy{border:1px solid var(--ds-line,rgba(224,238,245,.2));background:transparent;color:var(--ds-copy,#c1ccd0);font-size:12px;font-weight:600;padding:4px 12px;border-radius:8px;cursor:pointer;font-family:var(--k-font);transition:.18s}
+.k-copy:hover{border-color:var(--ds-signal,#d7ff43);color:var(--ds-signal,#d7ff43)}
+.k-copy.ok{background:var(--ds-signal,#d7ff43);border-color:var(--ds-signal,#d7ff43);color:var(--ds-on-signal,#081015)}
+.k-prompt pre{margin:0;padding:16px 18px;overflow-x:auto;font-family:var(--k-mono);font-size:13.5px;line-height:1.8;color:var(--ds-text,#f2f5ef);white-space:pre-wrap;word-break:break-word}
+.k-prompt pre code{font-family:inherit;background:none;padding:0;color:inherit}
+.k-tweet{margin:20px 0;padding:16px 18px;border:1px solid var(--ds-line,rgba(224,238,245,.12));border-radius:14px;background:var(--ds-panel,rgba(16,23,29,.82))}
+.k-tweet-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px;font-size:13px}
+.k-tweet-head b{color:var(--ds-text,#f2f5ef)}
+.k-tweet-head a{font-size:12px;text-decoration:none}
+.k-tweet-body{font-size:14.5px;color:var(--ds-copy,#c1ccd0);white-space:pre-wrap}
+.k-tweet-foot{margin-top:10px;font-size:12px;color:var(--ds-muted,#77858c)}
+.k-video{display:block;width:100%;max-height:520px;margin-top:12px;border-radius:10px;background:#000;border:1px solid var(--ds-line,rgba(224,238,245,.14))}
+.k-video-tip{margin-top:7px;font-size:12px;color:var(--ds-muted,#77858c)}
+.k-end{margin-top:44px;padding:20px 22px;border:1px solid var(--ds-line,rgba(224,238,245,.12));border-radius:16px;background:var(--ds-panel,rgba(16,23,29,.82));font-size:14px;color:var(--ds-copy,#c1ccd0)}
+.k-end h3{margin:0 0 8px;font-size:17px}
+.k-end a{color:var(--ds-signal,#d7ff43)}
+@media(max-width:767px){
+  .k-wrap{padding:92px 16px 60px}
+  .k-hero{padding:24px 20px;border-radius:18px}
+  .k-toc-grid{grid-template-columns:1fr}
+  .k-body{font-size:15.5px}
+  .k-body h2{font-size:21px;margin-top:40px;scroll-margin-top:90px}
+  .k-prompt pre{font-size:12.8px;padding:14px}
+}
+
+.k-table-wrap{overflow-x:auto;margin:18px 0;border:1px solid var(--ds-line,rgba(224,238,245,.12));border-radius:14px}
+.k-table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:520px}
+.k-table th{background:var(--ds-panel-hi,#162129);color:var(--ds-text,#f2f5ef);text-align:left;padding:10px 14px;font-weight:800;white-space:nowrap;border-bottom:1px solid var(--ds-line,rgba(224,238,245,.12))}
+.k-table td{padding:9px 14px;border-bottom:1px solid var(--ds-line,rgba(224,238,245,.08));color:var(--ds-copy,#c1ccd0);vertical-align:top}
+.k-table tr:last-child td{border-bottom:none}
+.k-table code{font-family:var(--k-mono);font-size:13px;color:var(--ds-signal,#d7ff43)}
+.k-body code{font-family:var(--k-mono);font-size:13.5px;color:var(--ds-signal,#d7ff43);background:var(--ds-panel-hi,#162129);padding:1px 6px;border-radius:6px}
+.k-links{list-style:none;padding-left:0}
+.k-links li{padding:9px 0;border-bottom:1px dashed var(--ds-line,rgba(224,238,245,.12))}
+.k-links li:last-child{border-bottom:none}
+.k-links b{display:block;color:var(--ds-text,#f2f5ef);font-size:14.5px}
+.k-swipe-hint{display:block;font-size:12px;color:var(--ds-muted,#77858c);margin:8px 2px 16px}
+</style>
+</head>
+<body>
+<div class="k-progress"></div>
+<main class="k-wrap">
+
+  <a class="k-back" href="../knowledge.html">← 返回知识库</a>
+  <header class="k-hero">
+    <div class="k-badge">ComfyUI · MiniMax H3 长视频</div>
+    <h1>PrefixStream：给 MiniMax H3 接长视频的 ComfyUI 插件，组合 Latent 连续解码 + 故事板树</h1>
+    <div class="k-meta">
+      <span>来源：<a href="https://www.bilibili.com/video/BV1hqU3z4EJ3/" target="_blank" rel="noopener">有趣的80后程序员（B站）</a>（2026-12-16）</span>
+      <span>项目：<a href="https://github.com/knoic/ComfyUI-MiniMaxH3-PrefixStream" target="_blank" rel="noopener">knoic/ComfyUI-MiniMaxH3-PrefixStream</a></span>
+      <span>核对日期：2026-12-18</span>
+      <span>阅读约 7 分钟</span>
+    </div>
+    <div class="k-author">
+      <div class="k-author-avatar">P</div>
+      <div><b>整理说明：</b>本文由 GaryAIGC 根据 B 站视频简介、插件 GitHub 仓库（README、examples、docs）和配套工作流仓库核对后整理。插件以 MIT 协议开源，版权归作者 knoic 所有；Star、版本号等均为 2026-12-18 核对值。</div>
+    </div>
+  </header>
+
+  <figure class="k-figure" style="margin-top:0">
+    <img src="../assets/prefixstream/repo.jpg" width="1280" height="720" alt="ComfyUI-MiniMaxH3-PrefixStream GitHub 仓库页" decoding="async">
+    <figcaption>GitHub 仓库页（2026-12-18 截图）：383 Star、51 Fork、90 次提交、12 个 tag、MIT</figcaption>
+  </figure>
+
+  <div class="k-notice">
+    <b>视频里三处说法先对一下：</b>①「44 秒」是视频演示的长度——仓库 README 实测是 <b>12 段 61.1 秒</b>一镜到底，还专门给了「无图 60s+」预设，能力不止 44 秒。②「截最后 39 帧 Latent」是重叠帧预设之一，配置里可选 <b>5 / 22 / 39 帧</b>（README 例子用 39）。③「零画质衰减」是宣传话术——官方措辞是「从根源上解决大部分劣化」，实测接缝跳变较外部锚点<b>降低约 6 倍</b>，不是数学意义上的零。
+  </div>
+
+  <nav class="k-toc" aria-label="文章目录">
+    <div class="k-toc-title">本文目录 · 点击直达</div>
+    <div class="k-toc-grid">
+<a href="#sec-1"><span>01</span>为什么 H3 分段续写会崩</a>
+<a href="#sec-2"><span>02</span>三个核心机制：接力 / 连续解码 / 故事板树</a>
+<a href="#sec-3"><span>03</span>版本、预设与实测数字</a>
+<a href="#sec-4"><span>04</span>怎么装：6 个节点 + 工作流 + 18 条提示词</a>
+<a href="#sec-5"><span>05</span>视频说法核对</a>
+<a href="#sec-6"><span>06</span>注意点 &amp; 链接</a>
+    </div>
+  </nav>
+
+  <article class="k-body">
+<h2 id="sec-1"><span class="k-num">01</span>为什么 H3 分段续写会崩</h2>
+<p>MiniMax H3 单次出片是 5 秒一段，长视频靠分段接力。传统做法是每段单独解码再拼接，README 引用 Issue #3 的分析指出：<strong>大部分肉眼可见的劣化（段首模糊、色偏跳变、细节漂移、背景呼吸感、音频爆音）不是来自 DiT 采样，而是来自「逐段独立 VAE 解码」</strong>——</p>
+<ul>
+<li><strong>因果 3D 视频 VAE 的冷启动边界效应</strong>：VAE 依赖前序时间步的卷积特征缓存，每段从零状态解码，段首几帧缺真实历史上下文，重建偏软、亮度/色温偏移，拼接后形成周期性接缝；</li>
+<li><strong>BigVGAN 音频 VAE 的切片断层</strong>：独立解码音频片段会在接缝处产生相位不连续、能量台阶或轻度爆音。</li>
+</ul>
+<p>插件作者 knoic 的做法是：续写时在 Latent 空间接力，导出时把整条链拼成一条 Latent 再一次性解码，配一个 2D 故事板来管理分支和重拍。</p>
+
+<h2 id="sec-2"><span class="k-num">02</span>三个核心机制：接力 / 连续解码 / 故事板树</h2>
+<h3>① 无损 Latent 接力（Native Masked AV）</h3>
+<p><code>MiniMax H3 Continuation Config</code> 选续写预设和与上一段重叠的帧数（5 / 22 / 39 帧，支持混合链）；<code>Continuation Applier</code> 用上一段的结尾引导下一段生成，配合原生分流遮罩（Native Masked AV）锁住音视频上下文，避免接缝处「重开一段」的割裂感。</p>
+<h3>② 组合 Latent 连续解码（v2.0 基石）</h3>
+<p><code>MiniMax H3 Clip Bin Lineage Decode</code> 先自动识别每段真实重叠帧，在 <strong>AV Latent 空间</strong>把整条故事线或选定区间无损拼成一条完整 Latent，再执行<strong>单次连续视频 VAE 解码</strong> + BigVGAN 分块 Halo 音频解码（256 core + 32 halo ticks + 全局峰值归一化）——视频 VAE 全程保持连续因果状态，段间不再有冷启动接缝。预览阶段也有 <code>Context AV VAE Decode</code>：把完整上一段 Latent 拼在当前段之前合并解码，再裁出本段新增的音画。</p>
+<h3>③ 2D Canvas 故事板树</h3>
+<figure class="k-figure">
+  <img src="../assets/prefixstream/storyboard-tree.jpg" width="1024" height="615" alt="2D Canvas 故事板树谱界面" loading="lazy" decoding="async">
+  <figcaption>2D Canvas 故事板树谱：关系树 / 卡片流双视图，支持切镜、分叉与虚拟占位（仓库配图）</figcaption>
+</figure>
+<ul>
+<li><strong>切镜新场景</strong>：在前镜之后零画面继承开拍新场景，拍完自动切回「自动续写」；</li>
+<li><strong>从片段中间裁剪接续</strong>：拖动滑块选切点，保留前半段、生成新结尾，原片完整保留；</li>
+<li><strong>即将生成虚拟占位</strong>：虚线占位卡与连线（续写 / 分叉 / 切镜 / 新片头 / 拦截 五态）；</li>
+<li><strong>双端重生成（v2.2.0）</strong>：中间某段想重做时，保留原版让新版接回同一个后续镜头——两条虚线锁定的是前一段片尾和后一段片头。</li>
+</ul>
+<figure class="k-figure">
+  <img src="../assets/prefixstream/two-sided-retake.png" width="616" height="276" alt="Shot 9 双端重生成：两条虚线分别连接 Shot 8 片尾和 Shot 10 片头" loading="lazy" decoding="async">
+  <figcaption>双端重生成：Shot 9 的两条虚线锁定 Shot 8 片尾与 Shot 10 片头（仓库配图）</figcaption>
+</figure>
+
+<h2 id="sec-3"><span class="k-num">03</span>版本、预设与实测数字</h2>
+<p>v2.1.0 起默认开箱启用「一镜到底 60s+ 防劣化引擎」：Shift 免疫双尺度频谱限幅 + 3D RGB p95/p15 白点/阴影锚定（<code>spectral_clamp_strength</code> 默认 0.55）、接缝护盾光影层注意力倾斜（<code>ref_lighting_balance</code> 默认 1.6）、DiT 隐层质感护盾（<code>dit_feature_guard</code> 默认 0.55），零切镜风险、无额外 NFE。</p>
+<div class="k-table-wrap"><table class="k-table">
+<thead><tr><th>项</th><th>官方数值（2026-12-18 核对）</th></tr></thead>
+<tbody>
+<tr><td>仓库 / 许可</td><td>knoic/ComfyUI-MiniMaxH3-PrefixStream · MIT · 2026-09-07 创建</td></tr>
+<tr><td>Star / Fork / 提交</td><td>383 / 51 / 90 次提交 · 12 个 tag</td></tr>
+<tr><td>当前版本</td><td>v2.3.1（今天仍有提交）</td></tr>
+<tr><td>实测续写</td><td>12 段 / 61.1 秒一镜到底（shift=12、CFG=1）；接缝跳变较外部锚点降低约 6 倍（seam ≈ 0.010–0.017）；单段速度提升约 15%；第 12 段白背景与背景斑驳持平或优于首段</td></tr>
+<tr><td>三个开箱预设</td><td>⚡ 一镜到底 ★（默认推荐）· 🌊 无图 60s+（Deep Sink 相对锚定）· 🎯 固定机位（Fixed Shot Keystone）；另保留 Origin 1f（15s 内全局运镜）</td></tr>
+<tr><td>依赖</td><td>torch≥2.1.0、safetensors≥0.4.0、pillow≥10.0.0</td></tr>
+</tbody>
+</table></div>
+<div class="k-table-wrap"><table class="k-table">
+<thead><tr><th>版本</th><th>更新要点</th></tr></thead>
+<tbody>
+<tr><td>v2.0</td><td>组合 Latent 连续解码（Lineage Decode + Context AV VAE Decode）</td></tr>
+<tr><td>v2.1.0</td><td>60s+ 防劣化引擎、三预设、2D 故事板（切镜 / 裁剪 / 虚拟占位）、Studio 续写配置面板</td></tr>
+<tr><td>v2.2.0</td><td>双端重生成</td></tr>
+<tr><td>v2.3.0</td><td>媒体库目录可配置（<code>clip_bin_config.json</code> / 环境变量 <code>MINIMAX_CLIP_BIN_DIR</code>）</td></tr>
+<tr><td>v2.3.1</td><td>片段改名、剪辑串联、详情窗左侧视频右侧信息</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="sec-4"><span class="k-num">04</span>怎么装：6 个节点 + 工作流 + 18 条提示词</h2>
+<h3>安装（3 行命令 + 重启）</h3>
+<div class="k-prompt"><div class="k-prompt-head"><span class="k-prompt-label">安装插件 · 一键复制</span><button type="button" class="k-copy">复制</button></div><pre><code>cd ComfyUI/custom_nodes
+git clone https://github.com/knoic/ComfyUI-MiniMaxH3-PrefixStream.git
+cd ComfyUI-MiniMaxH3-PrefixStream
+pip install -r requirements.txt</code></pre></div>
+<p>重启 ComfyUI 即可使用。媒体库默认存 <code>Output/minimax_h3_bins</code>，要换位置改插件目录下的 <code>clip_bin_config.json</code> 里的 <code>clip_bin_dir</code>（改完刷新页面/重启）。</p>
+<h3>6 个核心节点</h3>
+<div class="k-table-wrap"><table class="k-table">
+<thead><tr><th>节点</th><th>分类</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td>MiniMax H3 Continuation Config</td><td>MiniMaxH3/PrefixStream</td><td>选续写预设，设与上一段重叠的帧数</td></tr>
+<tr><td>MiniMax H3 Continuation Applier</td><td>MiniMaxH3/PrefixStream</td><td>用上一段结尾引导下一段生成</td></tr>
+<tr><td>MiniMax H3 Context AV VAE Decode</td><td>MiniMaxH3/PrefixStream</td><td>预览本次新增的画面和声音</td></tr>
+<tr><td>MiniMax H3 Clip Bin Tree Picker</td><td>MiniMaxH3/ClipBin</td><td>选择要续写、重拍或导出的片段</td></tr>
+<tr><td>MiniMax H3 Clip Bin Saver (PrefixStream)</td><td>MiniMaxH3/ClipBin</td><td>把片段和它在故事板中的位置保存到项目</td></tr>
+<tr><td>MiniMax H3 Clip Bin Lineage Decode</td><td>MiniMaxH3/ClipBin</td><td>按所选路线合并片段，把画面和声音送到视频输出节点</td></tr>
+</tbody>
+</table></div>
+<h3>工作流与配套提示词</h3>
+<ul>
+<li>插件自带：<code>examples/MiniMaxH3_PrefixStream_v1.0.json</code>（完整续写 + 一键导出，推荐）；<code>examples/MiniMaxH3_LatentChain_ContinuousDecode.json</code>（轻量独立全量导出，无 DiT）。</li>
+<li>视频配套（amao2001/ganloss-latent-space → <code>workflow/2026-12-16 prefix stream/</code>）：<code>MiniMaxH3_PrefixStream_ref2va.json</code>（Ref2VA 参考生视频工作流，约 89 KB）和 <code>MiniMax_H3_Ref2VA_CN.pdf</code> / <code>_EN.pdf</code>。</li>
+<li>PDF 里是 <strong>18 段英文提示词</strong>：A 组《女子摔角冠军赛》6 × 5s（30 秒 / 24fps），B 组《古寺双姝对决》12 × 5s（60 秒 / 30fps）；每段给出成片时间、主题和完整英文提示词，按固定顺序上传两张角色图、复制 <code>subject_definitions</code> 到 <code>non_diegetic_music</code> 全文，每次生成 5 秒。</li>
+</ul>
+
+<h2 id="sec-5"><span class="k-num">05</span>视频说法核对</h2>
+<div class="k-table-wrap"><table class="k-table">
+<thead><tr><th>视频说法</th><th>核对结果</th></tr></thead>
+<tbody>
+<tr><td>44 秒长视频 / 完整剧情反转</td><td>视频演示 44 秒；README 实测 12 段 61.1 秒，还提供 60s+ 预设——能力更高</td></tr>
+<tr><td>截上一段最后 39 帧 Latent 当起手</td><td>重叠帧可选 5 / 22 / 39，39 是例子中的一种，支持混合链</td></tr>
+<tr><td>零画质衰减 / 完全消除劣化</td><td>官方措辞「从根源上解决大部分劣化」，实测接缝跳变较外部锚点降低约 6 倍</td></tr>
+<tr><td>树状故事控制面板 / 随时删改重画 / 任意节点分叉</td><td>✓ 关系树 + 卡片流，切镜 / 裁剪接续 / 分叉 / 双端重生成 / 虚拟占位</td></tr>
+<tr><td>统一一次性解码</td><td>✓ Lineage Decode 在 Latent 空间拼接后单次连续 VAE 解码 + BigVGAN 分块 Halo 音频解码</td></tr>
+<tr><td>配套 18 条提示词</td><td>✓ PDF 里 A 6 段 + B 12 段 = 18 段英文提示词</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="sec-6"><span class="k-num">06</span>注意点 &amp; 链接</h2>
+<ul>
+<li><strong>前置条件</strong>：这是续写 / 解码 / 故事板层插件，仍然需要本地 ComfyUI + MiniMax H3 运行环境（模型权重、VAE、音频解码器）；不是装了插件就有 H3。</li>
+<li><strong>更新很勤</strong>：12 个 tag，v2.3.1 发布当天还有提交；装前看 README 与节点指南，避免拿旧教程对不上界面。</li>
+<li><strong>显存/速度</strong>：README 没给显存门槛（H3 本身需求不变），只写了官方实测单段速度提升约 15%、无额外 NFE。</li>
+<li><strong>许可</strong>：插件 MIT；MiniMax H3 模型权重许可以 MiniMax 官方为准。</li>
+</ul>
+<ul class="k-links">
+<li><b>GitHub 仓库（MIT）</b><a href="https://github.com/knoic/ComfyUI-MiniMaxH3-PrefixStream" target="_blank" rel="noopener">https://github.com/knoic/ComfyUI-MiniMaxH3-PrefixStream</a></li>
+<li><b>中文节点指南</b><a href="https://github.com/knoic/ComfyUI-MiniMaxH3-PrefixStream/blob/main/docs/USER_GUIDE_CN.md" target="_blank" rel="noopener">docs/USER_GUIDE_CN.md</a></li>
+<li><b>配套工作流与提示词（amao2001）</b><a href="https://github.com/amao2001/ganloss-latent-space/tree/main/workflow/2026-12-16%20prefix%20stream" target="_blank" rel="noopener">workflow/2026-12-16 prefix stream</a></li>
+<li><b>原视频（B站）</b><a href="https://www.bilibili.com/video/BV1hqU3z4EJ3/" target="_blank" rel="noopener">BV1hqU3z4EJ3</a></li>
+</ul>
+  </article>
+
+  <div class="k-end">
+    <h3>相关阅读</h3>
+    <ul>
+      <li><a href="narrator-ai-cli-skill-guide.html">narrator-ai-cli-skill：一句话让 Agent 做完整条电影解说</a></li>
+      <li><a href="motion-prompt-guide.html">Motion Prompt：264 个带动态演示的 AI 运镜与动效名字库</a></li>
+      <li><a href="kling-4-5-preview-guide.html">可灵 4.5 Preview 实战：多参拼图、2D 打戏与二创角色处理</a></li>
+      <li><a href="../knowledge.html">← 回知识库看全部文章</a></li>
+    </ul>
+  </div>
+
+</main>
+<script>
+(function(){
+  var bar=document.querySelector('.k-progress');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  document.querySelectorAll('.k-copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var code=btn.closest('.k-prompt').querySelector('pre code').innerText;
+      function done(){var old=btn.textContent;btn.textContent='已复制 ✓';btn.classList.add('ok');setTimeout(function(){btn.textContent=old;btn.classList.remove('ok')},1800)}
+      function fallback(){
+        var ta=document.createElement('textarea');ta.value=code;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');done()}catch(e){btn.textContent='请手动复制'}
+        document.body.removeChild(ta);
+      }
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(code).then(done).catch(fallback)}else{fallback()}
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.k-table-wrap,.ds-table-scroll').forEach(function(w){
+    if(w.scrollWidth-w.clientWidth>8){
+      var h=document.createElement('span');h.className='k-swipe-hint';
+      h.textContent='↔ 表格可左右滑动查看完整内容';w.parentNode.insertBefore(h,w.nextSibling);
+    }
+  });
+})();
+</script>
+<script src="../site-shell.js?v=2"></script>
+</body>
+</html>
