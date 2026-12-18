@@ -3,6 +3,13 @@
 const SITE_DOC_ADDITIONS = [
 
   {
+    t: "可灵打斗 Skill 领取：用 Astra 6.3 指挥可灵 4.5 拍武侠片",
+    file: "articles/kling-fight-skill.html",
+    cat: "ai-video",
+    date: "2026-12-18",
+    d: "本期视频《用 Astra 6.3 指挥可灵 4.5 拍武侠片，有多爽？》+ 可灵 4.5 实战 X 长文整理 + Skill 夸克网盘领取（加群 GaryAigo 备注平台）"
+  },
+  {
     t: "可灵 4.5 Preview 实战：单首帧拼图实现多参、2D 打戏与二创角色处理",
     file: "articles/kling-4-5-preview-guide.html",
     cat: "ai-video",
