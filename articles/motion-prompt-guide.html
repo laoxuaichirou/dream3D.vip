@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Motion Prompt：264 个带动态演示的 AI 运镜与动效名字库（开源 MIT）· GaryAIGC</title>
+<meta name="description" content="GitHub 开源项目 Motion Prompt：11 个包 264 个镜头运动、动效、网页、摄影、画风与图表术语，每个名字配动态演示、中文含义和向 AI 提问的示例句；可装成 Skill 接进 Claude Code / Codex，MIT 协议免费可商用。">
+<link rel="stylesheet" href="../site-design.css?v=2">
+<style>
+:root{--k-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;--k-mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+*,*::before,*::after{box-sizing:border-box}
+body{font-family:var(--k-font);background:var(--ds-ink,#070a0d);color:var(--ds-text,#f2f5ef);line-height:1.85;-webkit-font-smoothing:antialiased;margin:0}
+.k-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--ds-signal,#d7ff43),var(--ds-signal-2,#67e8f9));z-index:9999;transition:width .1s linear}
+.k-wrap{max-width:880px;margin:0 auto;padding:118px 24px 80px}
+.k-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ds-muted,#77858c);text-decoration:none;margin-bottom:22px}
+.k-back:hover{color:var(--ds-signal,#d7ff43)}
+.k-hero{border:1px solid var(--ds-line,rgba(224,238,245,.12));border-radius:22px;background:linear-gradient(145deg,var(--ds-panel-hi,#162129),var(--ds-panel-solid,#10171d));padding:34px 36px;margin-bottom:22px;position:relative;overflow:hidden}
+.k-hero::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--ds-signal,#d7ff43),var(--ds-signal-2,#67e8f9))}
+.k-badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ds-on-signal,#081015);background:var(--ds-signal,#d7ff43);padding:3px 10px;border-radius:999px;margin-bottom:14px}
+.k-hero h1{font-size:clamp(25px,4.4vw,36px);line-height:1.35;font-weight:900;letter-spacing:-.02em;margin:0 0 16px}
+.k-meta{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:13.5px;color:var(--ds-copy,#c1ccd0);align-items:center}
+.k-meta a{color:var(--ds-signal,#d7ff43);text-decoration:none}
+.k-meta a:hover{text-decoration:underline}
+.k-author{margin-top:18px;padding-top:16px;border-top:1px solid var(--ds-line,rgba(224,238,245,.12));display:flex;gap:14px;align-items:flex-start;font-size:14px;color:var(--ds-copy,#c1ccd0)}
+.k-author-avatar{width:44px;height:44px;border-radius:12px;background:var(--ds-signal,#d7ff43);color:var(--ds-on-signal,#081015);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex-shrink:0}
+.k-author b{color:var(--ds-text,#f2f5ef)}
+.k-notice{margin:0 0 22px;padding:14px 18px;border-radius:14px;border:1px solid var(--ds-line,rgba(224,238,245,.12));background:var(--ds-panel,rgba(16,23,29,.82));font-size:13.5px;color:var(--ds-copy,#c1ccd0)}
+.k-notice b{color:var(--ds-text,#f2f5ef)}
+.k-toc{border:1px solid var(--ds-line,rgba(224,238,245,.12));border-radius:16px;background:var(--ds-panel,rgba(16,23,29,.82));padding:18px 20px;margin-bottom:30px}
+.k-toc-title{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--ds-muted,#77858c);margin-bottom:10px}
+.k-toc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
+.k-toc a{font-size:13.5px;color:var(--ds-copy,#c1ccd0);text-decoration:none;padding:5px 8px;border-radius:8px;transition:.18s}
+.k-toc a:hover{background:var(--ds-panel-hi,#162129);color:var(--ds-signal,#d7ff43)}
+.k-toc a span{color:var(--ds-signal,#d7ff43);font-weight:800;margin-right:6px;font-family:var(--k-mono)}
+.k-body{font-size:16px}
+.k-body h2{font-size:24px;font-weight:900;line-height:1.4;margin:52px 0 18px;padding:14px 0 10px;border-top:1px solid var(--ds-line,rgba(224,238,245,.12));scroll-margin-top:108px}
+.k-body h2 .k-num{color:var(--ds-signal,#d7ff43);font-family:var(--k-mono);margin-right:8px}
+.k-body h3{font-size:19px;font-weight:800;margin:32px 0 12px;color:var(--ds-text,#f2f5ef);scroll-margin-top:108px}
+.k-body h4{font-size:16.5px;font-weight:800;margin:22px 0 8px;color:var(--ds-signal,#d7ff43)}
+.k-body p{margin:12px 0;color:var(--ds-copy,#c1ccd0)}
+.k-body strong{color:var(--ds-text,#f2f5ef);font-weight:700}
+.k-body a{color:var(--ds-signal,#d7ff43);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(215,255,67,.4);word-break:break-all}
+.k-body a:hover{text-decoration-color:var(--ds-signal,#d7ff43)}
+.k-body ul,.k-body ol{margin:12px 0;padding-left:24px;color:var(--ds-copy,#c1ccd0)}
+.k-body li{margin:5px 0}
+.k-body li strong{color:var(--ds-text,#f2f5ef)}
+.k-body hr{border:none;border-top:1px dashed var(--ds-line,rgba(224,238,245,.2));margin:36px 0}
+.k-body blockquote{margin:16px 0;padding:12px 18px;border-left:3px solid var(--ds-signal,#d7ff43);background:var(--ds-panel,rgba(16,23,29,.82));border-radius:0 12px 12px 0;color:var(--ds-copy,#c1ccd0)}
+.k-figure{margin:22px 0;border-radius:16px;overflow:hidden;border:1px solid var(--ds-line,rgba(224,238,245,.12));background:var(--ds-panel-solid,#10171d)}
+.k-figure img{display:block;width:100%;height:auto;max-height:none}
+.k-figure figcaption{font-size:12.5px;color:var(--ds-muted,#77858c);padding:9px 14px;border-top:1px solid var(--ds-line,rgba(224,238,245,.12))}
+.k-prompt{margin:18px 0;border:1px solid var(--ds-line,rgba(224,238,245,.14));border-radius:14px;overflow:hidden;background:var(--ds-panel-solid,#10171d)}
+.k-prompt-head{display:flex;justify-content:space-between;align-items:center;padding:8px 12px 8px 16px;background:var(--ds-panel-hi,#162129);border-bottom:1px solid var(--ds-line,rgba(224,238,245,.1))}
+.k-prompt-label{font-size:12px;font-weight:700;color:var(--ds-muted,#77858c);letter-spacing:.04em}
+.k-copy{border:1px solid var(--ds-line,rgba(224,238,245,.2));background:transparent;color:var(--ds-copy,#c1ccd0);font-size:12px;font-weight:600;padding:4px 12px;border-radius:8px;cursor:pointer;font-family:var(--k-font);transition:.18s}
+.k-copy:hover{border-color:var(--ds-signal,#d7ff43);color:var(--ds-signal,#d7ff43)}
+.k-copy.ok{background:var(--ds-signal,#d7ff43);border-color:var(--ds-signal,#d7ff43);color:var(--ds-on-signal,#081015)}
+.k-prompt pre{margin:0;padding:16px 18px;overflow-x:auto;font-family:var(--k-mono);font-size:13.5px;line-height:1.8;color:var(--ds-text,#f2f5ef);white-space:pre-wrap;word-break:break-word}
+.k-prompt pre code{font-family:inherit;background:none;padding:0;color:inherit}
+.k-tweet{margin:20px 0;padding:16px 18px;border:1px solid var(--ds-line,rgba(224,238,245,.12));border-radius:14px;background:var(--ds-panel,rgba(16,23,29,.82))}
+.k-tweet-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px;font-size:13px}
+.k-tweet-head b{color:var(--ds-text,#f2f5ef)}
+.k-tweet-head a{font-size:12px;text-decoration:none}
+.k-tweet-body{font-size:14.5px;color:var(--ds-copy,#c1ccd0);white-space:pre-wrap}
+.k-tweet-foot{margin-top:10px;font-size:12px;color:var(--ds-muted,#77858c)}
+.k-video{display:block;width:100%;max-height:520px;margin-top:12px;border-radius:10px;background:#000;border:1px solid var(--ds-line,rgba(224,238,245,.14))}
+.k-video-tip{margin-top:7px;font-size:12px;color:var(--ds-muted,#77858c)}
+.k-end{margin-top:44px;padding:20px 22px;border:1px solid var(--ds-line,rgba(224,238,245,.12));border-radius:16px;background:var(--ds-panel,rgba(16,23,29,.82));font-size:14px;color:var(--ds-copy,#c1ccd0)}
+.k-end h3{margin:0 0 8px;font-size:17px}
+.k-end a{color:var(--ds-signal,#d7ff43)}
+@media(max-width:767px){
+  .k-wrap{padding:92px 16px 60px}
+  .k-hero{padding:24px 20px;border-radius:18px}
+  .k-toc-grid{grid-template-columns:1fr}
+  .k-body{font-size:15.5px}
+  .k-body h2{font-size:21px;margin-top:40px;scroll-margin-top:90px}
+  .k-prompt pre{font-size:12.8px;padding:14px}
+}
+
+.k-table-wrap{overflow-x:auto;margin:18px 0;border:1px solid var(--ds-line,rgba(224,238,245,.12));border-radius:14px}
+.k-table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:520px}
+.k-table th{background:var(--ds-panel-hi,#162129);color:var(--ds-text,#f2f5ef);text-align:left;padding:10px 14px;font-weight:800;white-space:nowrap;border-bottom:1px solid var(--ds-line,rgba(224,238,245,.12))}
+.k-table td{padding:9px 14px;border-bottom:1px solid var(--ds-line,rgba(224,238,245,.08));color:var(--ds-copy,#c1ccd0);vertical-align:top}
+.k-table tr:last-child td{border-bottom:none}
+.k-table code{font-family:var(--k-mono);font-size:13px;color:var(--ds-signal,#d7ff43)}
+.k-body code{font-family:var(--k-mono);font-size:13.5px;color:var(--ds-signal,#d7ff43);background:var(--ds-panel-hi,#162129);padding:1px 6px;border-radius:6px}
+.k-links{list-style:none;padding-left:0}
+.k-links li{padding:9px 0;border-bottom:1px dashed var(--ds-line,rgba(224,238,245,.12))}
+.k-links li:last-child{border-bottom:none}
+.k-links b{display:block;color:var(--ds-text,#f2f5ef);font-size:14.5px}
+.k-swipe-hint{display:block;font-size:12px;color:var(--ds-muted,#77858c);margin:8px 2px 16px}
+</style>
+</head>
+<body>
+<div class="k-progress"></div>
+<main class="k-wrap">
+  <a class="k-back" href="../knowledge.html">← 返回知识库</a>
+  <header class="k-hero">
+    <div class="k-badge">AI 视频 · 开源工具</div>
+    <h1>Motion Prompt：264 个带动态演示的 AI 运镜与动效名字库，开源可商用</h1>
+    <div class="k-meta">
+      <span>原帖：<a href="https://x.com/ggboy16888/status/2133525118596903072" target="_blank" rel="noopener">搬砖灿 @ggboy16888</a>（2026-12-17）</span>
+      <span>项目：<a href="https://github.com/showheyohtaki/motion-prompt" target="_blank" rel="noopener">showheyohtaki/motion-prompt</a></span>
+      <span>核对日期：2026-12-18</span>
+      <span>阅读约 6 分钟</span>
+    </div>
+    <div class="k-author">
+      <div class="k-author-avatar">M</div>
+      <div><b>整理说明：</b>本文由 GaryAIGC 根据 X 帖子、项目 GitHub 仓库和在线画廊核对后整理。项目作者 Shohei Ohtaki，代码以 MIT 协议开源，版权归原作者所有。Star 数、包数和名字数均为 2026-12-18 核对值，之后会变。</div>
+    </div>
+  </header>
+
+  <figure class="k-figure" style="margin-top:0">
+    <img src="../assets/motion-prompt/gallery-hero.jpg" width="1280" height="700" alt="Motion Prompt 在线画廊首页" decoding="async">
+    <figcaption>Motion Prompt 在线画廊首页（2026-12-18 截图）</figcaption>
+  </figure>
+
+  <div class="k-notice">
+    <b>先纠三个数：</b>原帖说「240 种电影级运镜」——截至 2026-12-18 仓库已有 <b>11 个包 264 个名字</b>（GitHub 2,958 Star、280 Fork、MIT 协议）；其中真正的<b>镜头运动与转场是 48 个</b>（<code>camera</code> 和 <code>camera2</code> 两个包），其余是动效、UI 组件、网页特效、摄影风格、画风和图表术语。它也不是「240 条成片提示词」，而是<b>名字 + 动态演示 + 一句用法示例</b>的词典。
+  </div>
+
+  <nav class="k-toc" aria-label="文章目录">
+    <div class="k-toc-title">本文目录 · 点击直达</div>
+    <div class="k-toc-grid">
+<a href="#sec-1"><span>01</span>这是什么：给镜头语言起名字</a>
+<a href="#sec-2"><span>02</span>里面有什么：11 个包、264 个名字</a>
+<a href="#sec-3"><span>03</span>画廊怎么看：动态演示 + 一键点选</a>
+<a href="#sec-4"><span>04</span>三种用法：Skill / 复制 / 报编号</a>
+<a href="#sec-5"><span>05</span>原帖没说清的地方</a>
+<a href="#sec-6"><span>06</span>适合谁用 &amp; 直达链接</a>
+    </div>
+  </nav>
+
+  <article class="k-body">
+<p>做 AI 视频经常卡在「说不出想要的效果」：想让镜头绕着人转一圈，只会写「镜头动一下」。<strong>Motion Prompt</strong> 把这件事做成了一本词典——每个镜头或动效一个名字、一张动态演示卡、一句中文含义，再加一句「怎么跟 AI 开口」的示例。</p>
+
+<h2 id="sec-1"><span class="k-num">01</span>这是什么：给镜头语言起名字的词典</h2>
+<p>作者的初衷来自 README：很多人做不好，不是缺想象力，而是<strong>不知道这种运动叫什么</strong>。所以它做的是一本可以翻的「共同语言」库，而不是一套固定风格。</p>
+<p>每个名字给三样东西：</p>
+<ul>
+<li><strong>动态演示</strong>——在线画廊里每张卡都是一段会动的示例；</li>
+<li><strong>一句含义</strong>——比如 #032「滑动变焦（Dolly zoom / Vertigo）：主体大小不变，背景发生透视变化」；</li>
+<li><strong>一句向 AI 提问的示例</strong>——比如 #025「固定机位，用 5 s 从左向右缓慢摇摄城市天际线。」</li>
+</ul>
+<p>要清楚它<strong>不是</strong>提示词模板库：示例句都很短，场景、时长、幅度、主体都要自己补。名字清单有 <strong>5 种语言</strong>（英语 / 日语 / 西班牙语 / 简体中文 / 繁体中文），在 GitHub 的 <code>packs/</code> 目录里。</p>
+
+<h2 id="sec-2"><span class="k-num">02</span>里面有什么：11 个包、264 个名字</h2>
+<div class="k-table-wrap"><table class="k-table">
+<thead><tr><th>编号</th><th>包名</th><th>内容</th><th>名字数</th></tr></thead>
+<tbody>
+<tr><td><code>001–024</code></td><td><code>motion</code></td><td>动态图形动效（第 1 弹）</td><td>24</td></tr>
+<tr><td><code>025–048</code></td><td><code>camera</code></td><td>镜头运动与转场（第 1 弹）</td><td>24</td></tr>
+<tr><td><code>049–072</code></td><td><code>ui</code></td><td>UI 组件名</td><td>24</td></tr>
+<tr><td><code>073–096</code></td><td><code>lp</code></td><td>落地页与网页特效（第 1 弹）</td><td>24</td></tr>
+<tr><td><code>097–120</code></td><td><code>photo</code></td><td>摄影风格、布光与质感</td><td>24</td></tr>
+<tr><td><code>121–144</code></td><td><code>motion2</code></td><td>动态图形动效（第 2 弹）</td><td>24</td></tr>
+<tr><td><code>145–168</code></td><td><code>lp2</code></td><td>落地页与网页特效（第 2 弹）</td><td>24</td></tr>
+<tr><td><code>169–192</code></td><td><code>camera2</code></td><td>镜头运动与转场（第 2 弹）</td><td>24</td></tr>
+<tr><td><code>193–216</code></td><td><code>artstyle</code></td><td>图像生成画风</td><td>24</td></tr>
+<tr><td><code>217–240</code></td><td><code>diagram</code></td><td>幻灯片图表</td><td>24</td></tr>
+<tr><td><code>241–264</code></td><td><code>lp3</code></td><td>落地页与网页特效（第 3 弹）</td><td>24</td></tr>
+</tbody>
+</table></div>
+<p>合计 11 个包 · 264 个名字。其中和拍摄直接相关的是 <code>camera</code>（#025–048）和 <code>camera2</code>（#169–192），共 <strong>48 个</strong>：</p>
+<ul>
+<li><strong>镜头运动</strong>：水平摇镜头 Pan、垂直摇镜头 Tilt、推镜头 Dolly in、变焦推近 Zoom in、跟拍 Tracking shot、环绕镜头 Orbit、升镜头 Crane up、滑动变焦（希区柯克变焦）Dolly zoom、垂直升降 Pedestal、横滚镜头 Barrel roll、移动延时 Hyperlapse、长镜头 Long take、斯坦尼康 Steadicam、背后跟拍 Follow shot、固定镜头 Locked-off shot、穿越镜头 Fly-through；</li>
+<li><strong>拍摄方式与时间效果</strong>：焦点转移 Rack focus、手持镜头 Handheld、FPV 穿越机、荷兰角 Dutch angle、慢动作、速度渐变 Speed ramp、延时摄影 Time-lapse、定格 Freeze frame；</li>
+<li><strong>角度与构图</strong>：低角度、高角度、POV 镜头、过肩镜头、鸟瞰镜头、深焦镜头、定场镜头、大特写；</li>
+<li><strong>转场与剪辑</strong>：跳切 Jump cut、匹配剪辑 Match cut、甩镜头转场 Whip pan、交叉溶解 Cross dissolve、插入镜头 Insert shot、变形剪切 Morph cut、淡出到黑场 Fade to black。</li>
+</ul>
+
+<h2 id="sec-3"><span class="k-num">03</span>画廊怎么看：动态演示 + 一键点选</h2>
+<p>在线画廊公开可看，不用注册、不用登录：<a href="https://showheyohtaki.github.io/motion-prompt/" target="_blank" rel="noopener">showheyohtaki.github.io/motion-prompt</a></p>
+<figure class="k-figure">
+  <img src="../assets/motion-prompt/preview-camera.gif" width="960" height="540" alt="镜头运动与转场包的动态示例" loading="lazy" decoding="async">
+  <figcaption>镜头运动与转场包（camera）的动态示例 · 项目 README</figcaption>
+</figure>
+<p>用法五步：</p>
+<ol>
+<li>顶部按 11 个包筛选，或用搜索框按名字 / 编号 / 标签搜；</li>
+<li>在想要的卡片右上角点 <strong>Pick</strong>，可以多选；</li>
+<li>底部备注栏写一句话用途（例如「给开场标题用」）；</li>
+<li>点 <strong>Send to AI</strong>，选中的内容连同编号、含义和示例一起发给 AI（这个按钮在 AI 打开画廊时才会出现）；</li>
+<li>回到 AI 对话框，直接说你要做什么：「这段视频的开头照这样改」。</li>
+</ol>
+<figure class="k-figure">
+  <img src="../assets/motion-prompt/gallery-grid.jpg" width="1280" height="710" alt="画廊分类筛选与卡片列表" loading="lazy" decoding="async">
+  <figcaption>画廊中段：11 个分类筛选 + 每张卡的 Pick 按钮（2026-12-18 截图）</figcaption>
+</figure>
+<p><strong>注意：</strong>画廊界面目前只有英文和日文（右上角 EN / JA 切换）；中文只在 GitHub 的名字清单里。</p>
+
+<h2 id="sec-4"><span class="k-num">04</span>三种用法：Skill / 复制 / 报编号</h2>
+<h3>用法一：装成 Skill（最顺）</h3>
+<p>在 Claude Code 或 Codex 的终端里跑：</p>
+<div class="k-prompt"><div class="k-prompt-head"><span class="k-prompt-label">终端命令 · 点击右上角一键复制</span><button type="button" class="k-copy">复制</button></div><pre><code>npx skills add showheyohtaki/motion-prompt</code></pre></div>
+<p>装好后对 AI 说「open the motion-prompt library」，画廊就在浏览器里打开；点选完按 Send to AI，再告诉 AI 要改哪里。</p>
+<p>不想敲命令，也可以把下面这段直接粘给 Claude Code / Codex，让它自己装：</p>
+<div class="k-prompt"><div class="k-prompt-head"><span class="k-prompt-label">安装提示词 · 点击右上角一键复制</span><button type="button" class="k-copy">复制</button></div><pre><code>Read https://github.com/showheyohtaki/motion-prompt and install the motion-prompt skill in this environment. When it is installed, tell me how to use it in three lines.</code></pre></div>
+
+<h3>用法二：不装 Skill，直接复制</h3>
+<p>画廊里选完点「Copy」，或单条详情里的「Copy prompt」，粘给任意 AI。复制的内容包含示例、动作规格和参考实现的链接。</p>
+
+<h3>用法三：直接报编号</h3>
+<p>记得编号时可以直接说：「用 motion-prompt 的 #012 和 #045」。</p>
+
+<h3>组合示例</h3>
+<p>把 camera 包的两条示例句拼起来，就是一段能用的镜头提示词：</p>
+<div class="k-prompt"><div class="k-prompt-head"><span class="k-prompt-label">示例提示词 · 点击右上角一键复制</span><button type="button" class="k-copy">复制</button></div><pre><code>用 motion-prompt 的 #025 水平摇镜头和 #032 滑动变焦写一段 5 秒视频提示词：固定机位，用 5 秒从左向右缓慢摇摄城市天际线；人物回头时做滑动变焦，保持脸的大小不变，让背景拉远。</code></pre></div>
+
+<h2 id="sec-5"><span class="k-num">05</span>原帖没说清的地方</h2>
+<ul>
+<li><strong>「240 种电影级运镜」不准确</strong>：现在是 264 个名字、11 个包；运镜只是其中 48 个，其余是动效、UI、网页、摄影、画风、图表。240 是 10 个包时期的旧数。</li>
+<li><strong>「给 Muse 装个摄影导演」不准确</strong>：它是通用 Skill，面向 Claude Code、Codex 这类能跑 <code>npx skills add</code> 的编程 Agent，不专给 Muse。</li>
+<li><strong>「每种都带动态演示」是真的</strong>，但动态演示只在在线画廊里（英文 / 日文界面）；GitHub 上的名字清单是表格（有中文），不含动画。</li>
+<li><strong>「免费、不用注册、不用绑卡、不需要 API Key」是真的</strong>，MIT 协议，可商用（保留版权声明）。</li>
+<li><strong>「Muse、Sora、可灵、即梦都能参考」</strong>：它给的是通用镜头语言词汇和示例句，跟具体模型无关；出什么效果取决于你用的模型。</li>
+</ul>
+
+<h2 id="sec-6"><span class="k-num">06</span>适合谁用 &amp; 直达链接</h2>
+<p>写 AI 视频提示词、拆镜头分镜的人可以把它当字典查名字、拿示例句；做封面、海报或幻灯片的话，<code>artstyle</code>（画风）和 <code>diagram</code>（图表）两个包也能用。</p>
+<ul class="k-links">
+<li><b>在线画廊（动态演示，EN / JA）</b><a href="https://showheyohtaki.github.io/motion-prompt/" target="_blank" rel="noopener">https://showheyohtaki.github.io/motion-prompt/</a></li>
+<li><b>GitHub 仓库（MIT）</b><a href="https://github.com/showheyohtaki/motion-prompt" target="_blank" rel="noopener">https://github.com/showheyohtaki/motion-prompt</a></li>
+<li><b>中文名字清单 · 镜头运动与转场</b><a href="https://github.com/showheyohtaki/motion-prompt/blob/main/packs/camera/README.zh-Hans.md" target="_blank" rel="noopener">packs/camera/README.zh-Hans.md</a></li>
+<li><b>全部 11 个包索引</b><a href="https://github.com/showheyohtaki/motion-prompt/blob/main/packs/README.md" target="_blank" rel="noopener">packs/README.md</a></li>
+<li><b>原帖（X）</b><a href="https://x.com/ggboy16888/status/2133525118596903072" target="_blank" rel="noopener">https://x.com/ggboy16888/status/2133525118596903072</a></li>
+</ul>
+  </article>
+
+  <div class="k-end">
+    <h3>相关阅读</h3>
+    <ul>
+      <li><a href="kling-4-5-preview-guide.html">可灵 4.5 Preview 实战：多参拼图、2D 打戏与二创角色处理</a></li>
+      <li><a href="kling-fight-skill.html">可灵打斗 Skill 领取：用 Astra 6.3 指挥可灵 4.5 拍武侠片</a></li>
+      <li><a href="../knowledge.html">← 回知识库看全部文章</a></li>
+    </ul>
+  </div>
+</main>
+<script>
+(function(){
+  var bar=document.querySelector('.k-progress');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  document.querySelectorAll('.k-copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var code=btn.closest('.k-prompt').querySelector('pre code').innerText;
+      function done(){var old=btn.textContent;btn.textContent='已复制 ✓';btn.classList.add('ok');setTimeout(function(){btn.textContent=old;btn.classList.remove('ok')},1800)}
+      function fallback(){
+        var ta=document.createElement('textarea');ta.value=code;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');done()}catch(e){btn.textContent='请手动复制'}
+        document.body.removeChild(ta);
+      }
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(code).then(done).catch(fallback)}else{fallback()}
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.k-table-wrap,.ds-table-scroll').forEach(function(w){
+    if(w.scrollWidth-w.clientWidth>8){
+      var h=document.createElement('span');h.className='k-swipe-hint';
+      h.textContent='↔ 表格可左右滑动查看完整内容';w.parentNode.insertBefore(h,w.nextSibling);
+    }
+  });
+})();
+</script>
+<script src="../site-shell.js?v=2"></script>
+</body>
+</html>

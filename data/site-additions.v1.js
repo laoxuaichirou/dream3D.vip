@@ -3,6 +3,13 @@
 const SITE_DOC_ADDITIONS = [
 
   {
+    t: "Motion Prompt：264 个带动态演示的 AI 运镜与动效名字库（开源 MIT）",
+    file: "articles/motion-prompt-guide.html",
+    cat: "ai-video",
+    date: "2026-12-18",
+    d: "11 个包 264 个镜头/动效/网页/画风/图表术语，每个名字配动态演示、中文含义和向 AI 提问的示例句；可装成 Skill 接进 Claude Code / Codex，附原帖三处数字纠错"
+  },
+  {
     t: "可灵打斗 Skill 领取：用 Astra 6.3 指挥可灵 4.5 拍武侠片",
     file: "articles/kling-fight-skill.html",
     cat: "ai-video",
