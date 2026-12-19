@@ -2,6 +2,13 @@
 /* 新条目使用真实主题分类；通过校验后再合并到下一版 docs.v*.js。 */
 const SITE_DOC_ADDITIONS = [
   {
+    t: "H3 Character Swap Relay V2 节点图解：7 组节点看懂人物替换工作流",
+    file: "articles/h3-character-swap-guide.html",
+    cat: "ai-video",
+    date: "2026-12-20",
+    d: "ComfyUI 工作流 H3 Character Swap Relay V2 的 7 组节点图解：用户输入、模型与 LoRA、SAM 人物遮罩、窗口规划、条件与编辑、采样与解码、拼接输出，逐节点说明作用并附 8 张界面截图"
+  },
+  {
     t: "PrefixStream：给 MiniMax H3 接长视频的 ComfyUI 插件，组合 Latent 连续解码 + 故事板树",
     file: "articles/prefixstream-h3-long-video.html",
     cat: "ai-video",

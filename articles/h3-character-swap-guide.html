@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>H3 Character Swap Relay V2｜节点图解</title>
+<meta name="description" content="ComfyUI 工作流 H3 Character Swap Relay V2 的 7 组节点图解：用户输入、模型与 LoRA、SAM 人物遮罩、窗口规划、条件与编辑、采样与解码、拼接输出，逐节点说明作用并附界面截图。">
+<style>
+:root{--ink:#20312f;--muted:#61736e;--green:#176b55;--line:#dce4dc;--paper:#f5f5ef;--white:#fff}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Microsoft YaHei","Segoe UI",sans-serif;line-height:1.75}a{color:inherit}.wrap{width:min(1180px,calc(100% - 48px));margin:auto}.hero{background:radial-gradient(circle at 85% 10%,#286e59 0,transparent 36%),linear-gradient(135deg,#102b29,#163d35 75%,#1a5141);color:#f2f6ed;padding:64px 0 58px;overflow:hidden}.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#9ed8bd;font-weight:700}.hero h1{font-size:clamp(34px,5vw,62px);line-height:1.12;letter-spacing:-.035em;margin:18px 0}.hero h1 span{color:#a9dfbd}.hero p{max-width:720px;color:#c7ded2;font-size:16px;margin:0}.flow{display:flex;flex-wrap:wrap;gap:9px;margin-top:30px}.flow span{border:1px solid #5d8b78;border-radius:100px;padding:5px 13px;font-size:12px;color:#d4e9da}.ch-nav{background:#fff;border-bottom:1px solid var(--line)}.ch-nav-inner{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0}.ch-nav a{text-decoration:none;font-size:13px;color:#416259;background:#f1f5f0;border-radius:6px;padding:6px 10px}.ch-nav a:hover{background:#dcece1;color:#145b47}.intro{display:flex;justify-content:space-between;gap:30px;align-items:end;padding:42px 0 20px}.intro h2{margin:0;font-size:25px;letter-spacing:-.02em}.intro p{margin:0;color:var(--muted);font-size:13px;max-width:470px}.chapter{background:var(--white);border:1px solid var(--line);border-radius:18px;margin:20px 0 28px;overflow:hidden;box-shadow:0 8px 30px #15392a0b;scroll-margin-top:20px}.chapter-head{display:flex;gap:20px;align-items:start;padding:28px 32px 23px;border-bottom:1px solid #e9eee8}.number{font:700 28px/1 "Segoe UI",sans-serif;color:#68ad89;min-width:42px}.chapter-head h2{margin:0;font-size:24px;line-height:1.3}.chapter-head p{margin:5px 0 0;color:var(--muted);font-size:14px}.content{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(320px,1.1fr);gap:28px;padding:28px 32px 34px;align-items:start}.figure{margin:0;background:#142220;border-radius:12px;padding:12px;text-align:center;box-shadow:0 8px 20px #142a2020}.figure img{display:block;width:100%;height:auto;border-radius:5px}.figure a{display:block}.figure figcaption{color:#9db6aa;text-align:left;font-size:12px;padding:10px 4px 1px}.figure+.figure{margin-top:14px}.nodes{margin:0}.node{padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid #edf1ed}.node:last-child{border:0;margin-bottom:0;padding-bottom:0}.node dt{font-size:14px;font-weight:750;color:#175d4a;line-height:1.4;overflow-wrap:anywhere}.node dd{margin:5px 0 0;color:#445952;font-size:14px;line-height:1.7}.note{background:#edf5ed;border-left:3px solid #6dad86;padding:13px 16px;border-radius:0 8px 8px 0;color:#496455;font-size:13px;margin:18px 0 0}.footer{padding:24px 0 55px;color:#73857b;font-size:12px}.footer strong{color:#2f5b4b}@media(max-width:760px){.wrap{width:min(100% - 28px,1180px)}.hero{padding:48px 0}.content{grid-template-columns:1fr;padding:20px}.chapter-head{padding:23px 20px}.intro{display:block}.intro p{margin-top:10px}.ch-nav-inner{gap:6px}}
+</style>
+<link rel="stylesheet" href="../site-design.css?v=2">
+
+<style id="site-article-palette">
+body.ds-enhanced.ds-article{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+  line-height:1.75;
+}
+body.ds-enhanced.ds-article::before,body.ds-enhanced.ds-article::after{display:none !important}
+body.ds-enhanced.ds-article > main.wrap{
+  width:min(1180px,calc(100% - 48px));
+  max-width:none;
+  margin:0 auto;
+  padding:0;
+}
+body.ds-enhanced.ds-article > header.hero{
+  width:100%;
+  margin:0;
+  padding:64px 0 58px;
+  border:0;
+  border-radius:0;
+  background:radial-gradient(circle at 85% 10%,#286e59 0,transparent 36%),linear-gradient(135deg,#102b29,#163d35 75%,#1a5141);
+  box-shadow:none;
+  color:#f2f6ed;
+}
+body.ds-enhanced.ds-article > header.hero h1{
+  color:inherit;
+  font-family:inherit;
+  font-size:clamp(34px,5vw,62px);
+  font-weight:700;
+  line-height:1.12;
+  letter-spacing:-.035em;
+  margin:18px 0;
+}
+body.ds-enhanced.ds-article main.wrap h2{
+  margin:0;
+  padding:0;
+  border:0;
+  color:var(--ink);
+  font-size:24px;
+  line-height:1.3;
+  letter-spacing:normal;
+}
+body.ds-enhanced.ds-article main.wrap h2::before{content:none}
+body.ds-enhanced.ds-article .intro h2{font-size:25px;letter-spacing:-.02em}
+body.ds-enhanced.ds-article main.wrap .intro p,
+body.ds-enhanced.ds-article main.wrap .chapter-head p{color:var(--muted)}
+body.ds-enhanced.ds-article main.wrap a{color:inherit}
+body.ds-enhanced.ds-article .ch-nav a{color:#416259}
+body.ds-enhanced.ds-article .ch-nav a:hover{color:#145b47}
+body.ds-enhanced.ds-article main.wrap .figure img{border-radius:5px;border:0;box-shadow:none}
+@media(max-width:760px){
+  body.ds-enhanced.ds-article > main.wrap{width:min(100% - 28px,1180px)}
+  body.ds-enhanced.ds-article > header.hero{padding:48px 0}
+}
+</style>
+</head><body><header class="hero"><div class="wrap"><div class="eyebrow">Workflow field guide · ComfyUI</div><h1>Character Swap<br><span>Relay V2</span> 节点图解</h1><p>从源视频与人物参考，到遮罩、窗口接力、采样和输出。按画布分组阅读，逐一认识节点在流程中扮演的角色。</p><div class="flow"><span>01 输入</span><span>02 模型</span><span>03 遮罩</span><span>04 窗口</span><span>05 引导</span><span>06 采样</span><span>07 输出</span></div></div></header>
+<nav class="ch-nav"><div class="wrap ch-nav-inner"><a href="#s1">01 用户输入</a><a href="#s2">02 模型与 LoRA</a><a href="#s3">03 人物遮罩</a><a href="#s4">04 窗口规划</a><a href="#s5">05 参考引导</a><a href="#s6">06 采样与解码</a><a href="#s7">07 拼接输出</a></div></nav><main class="wrap"><div class="intro"><div><div class="eyebrow" style="color:#559c78">THE MAP</div><h2>沿着数据流，读懂每一步</h2></div><p>截图记录节点位置，说明解释其作用。点击截图可查看原图；参数以截图时的界面为准，未运行的效果需要实际测试。</p></div>
+<style>.figure img{width:auto;max-width:100%;max-height:720px;margin:auto}.nodes dt{font-size:14px;font-weight:700;color:#175d4a;overflow-wrap:anywhere}.nodes dd{margin:4px 0 14px;padding-bottom:14px;border-bottom:1px solid #edf1ed;color:#445952;font-size:14px}.nodes dd:last-child{border:0}</style>
+<section id="s1" class="chapter"><div class="chapter-head"><span class="number">01</span><div><h2>用户输入</h2><p>准备源视频、尺寸与参考人物</p></div></div><div class="content"><figure class="figure"><a href="H3-node-source.files/image001.png" target="_blank"><img src="H3-node-source.files/image001.png" alt="用户输入节点截图"></a><figcaption>同组节点 · 点击查看原图 ↗</figcaption></figure><dl class="nodes"><dt>Source video<dd>选择源视频，提供原有动作、场景和声音。<dt>Prepare Source – resolution &amp; duration<dd>预处理源视频，输出帧、音频、尺寸、帧数与帧率。<dt>获取图像尺寸<dd>读取图像的宽、高和批量大小，供后续匹配尺寸。<dt>Character reference – Picture 1<dd>载入目标人物参考图，提供替换后的角色外观。</dl></div></section>
+<section id="s2" class="chapter"><div class="chapter-head"><span class="number">02</span><div><h2>模型与 LoRA</h2><p>载入生成模型、编码器与角色替换能力</p></div></div><div class="content"><figure class="figure"><a href="H3-node-source.files/image002.png" target="_blank"><img src="H3-node-source.files/image002.png" alt="模型节点截图"></a><figcaption>同组节点 · 点击查看原图 ↗</figcaption></figure><dl class="nodes"><dt>H3 Ref2VA<dd>加载视频生成基础模型；实际文件以当前选择为准。<dt>MiniMaxH3SigmaShift<dd>调整模型的噪声与时间步映射。<dt>ModelAttentionBackend<dd>选择注意力计算后端。<dt>FL2V Turbo 8-step<dd>加载加速 LoRA，使工作流采用少步采样。<dt>Character Swap<dd>加载角色替换 LoRA，强度控制影响。标题写 V1.5，截图文件为 v1.1，版本以文件为准。<dt>H3 Qwen text encoder<dd>把文字提示转换为模型条件。<dt>SelectCLIPDevice<dd>选择文本编码器的运行设备。<dt>H3RelayTextMemory<dd>为文本编码器提供内存管理。<dt>H3 video VAE<dd>在画面与视频潜变量之间转换。<dt>H3 audio VAE<dd>处理音频与音频潜变量之间的转换。</dl></div></section>
+<section id="s3" class="chapter"><div class="chapter-head"><span class="number">03</span><div><h2>SAM：人物选择与遮罩</h2><p>检测、跟踪并扩张人物区域</p></div></div><div class="content"><figure class="figure"><a href="H3-node-source.files/image003.png" target="_blank"><img src="H3-node-source.files/image003.png" alt="SAM 人物遮罩节点截图"></a><figcaption>同组节点 · 点击查看原图 ↗</figcaption></figure><dl class="nodes"><dt>CheckpointLoaderSimple<dd>加载 SAM3.1 checkpoint，为人物检测与跟踪提供模型。<dt>SAM person description<dd>用“person”生成检测条件，告诉 SAM 要寻找人物。<dt>ImageFromBatch<dd>从视频帧批次中取出首帧，作为初始检测图像。<dt>SAM3_Detect<dd>根据首帧和人物条件检测目标，输出候选遮罩与边界框。<dt>H3RelaySelectMask<dd>从候选遮罩中选择目标；当前为 largest，即面积最大的候选。<dt>SAM3_VideoTrack<dd>以选中的初始遮罩为起点，跨视频帧跟踪人物。<dt>SAM3_TrackToMask<dd>把跟踪结果转换为逐帧遮罩。<dt>H3RelayRecoverMasks<dd>尝试恢复跟踪中空缺的遮罩帧，并输出恢复报告；实际效果需运行后核对。<dt>H3RelayExpandMask<dd>向外扩张遮罩（当前 64 像素），为生成区域留出边缘空间，并输出叠加预览。<dt>Review expanded person mask<dd>显示扩张后的人物遮罩预览，供检查目标和边缘。</dl></div></section>
+<section id=s4 class=chapter><div class=chapter-head><span class=number>04</span><div><h2>窗口规划</h2><p>将源视频拆分为接力窗口</p></div></div><div class=content><figure class=figure><a href=H3-node-source.files/image004.png target=_blank><img src=H3-node-source.files/image004.png alt=窗口规划节点截图></a><figcaption>同组节点 · 点击查看原图 ↗</figcaption></figure><dl class=nodes><dt>Plan source-aligned windows</dt><dd>按源视频规划接力窗口及时间线；当前窗口 124 帧、历史 18 帧，并设置种子与调度方式。</dd><dt>Native loop - one H3 window</dt><dd>逐个遍历规划好的窗口，把每次迭代的窗口交给后面的处理环节。</dd><dt>H3RelayWindowInputs</dt><dd>按当前窗口整理源帧、遮罩、音频、参考及历史信息，输出该窗口生成所需的输入。</dd></dl></div></section>
+<section id=s5 class=chapter><div class=chapter-head><span class=number>05</span><div><h2>条件与编辑</h2><p>为当前窗口准备生成条件</p></div></div><div class=content><div><figure class=figure><a href=H3-node-source.files/image005.png target=_blank><img src=H3-node-source.files/image005.png alt=条件与编辑节点截图></a><figcaption>同组节点 · 点击查看原图 ↗</figcaption></figure><figure class=figure><a href=H3-node-source.files/image006.png target=_blank><img src=H3-node-source.files/image006.png alt=目标引导节点截图></a><figcaption>同组节点 · 点击查看原图 ↗</figcaption></figure></div><dl class=nodes><dt>H3 prompt - reference conditioning<dd>结合提示词、参考图像及视频/音频输入，构建人物替换的条件与潜空间。<dt>H3RelayApplyHistory<dd>把前一窗口的历史帧与音频等条件接入当前窗口，辅助窗口之间衔接。<dt>VAEEncode<dd>将当前源画面编码为潜空间表示，供后续编辑使用。<dt>H3RelayApplyEditMask<dd>把人物编辑遮罩应用到潜空间，限定需要修改的区域。<dt>Native target guide<dd>将目标图像或音频等信息接入正向条件，按帧索引提供引导。</dl></div></section>
+<section id=s6 class=chapter><div class=chapter-head><span class=number>06</span><div><h2>采样与解码</h2><p>逐步去噪，得到画面</p></div></div><div class=content><figure class=figure><a href=H3-node-source.files/image007.png target=_blank><img src=H3-node-source.files/image007.png alt=采样与解码节点截图></a><figcaption>同组节点 · 点击查看原图 ↗</figcaption></figure><dl class=nodes><dt>随机噪波<dd>根据种子生成采样起始噪声。<dt>K采样器选择<dd>指定去噪算法；图中为 er_sde。<dt>基本调度器<dd>生成各步噪声尺度；图中为 normal、8 步，降噪 1.00。<dt>H3RelaySamplingMemory<dd>为采样阶段配置模型激活内存预算；图中为 17 GiB。<dt>CFGGuider<dd>将模型与条件送入引导器，控制条件引导强度；图中 CFG 为 1.00。<dt>自定义采样器（高级）<dd>结合噪声、引导器、采样器、调度和潜空间执行去噪。<dt>LTXVSeparateAVLatent<dd>拆分采样后的音视频潜空间，供各自后续处理。<dt>VAEDecode<dd>把视频潜空间解码为画面帧。</dl></div></section>
+<section id=s7 class=chapter><div class=chapter-head><span class=number>07</span><div><h2>拼接与输出</h2><p>接力合并，保存最终视频</p></div></div><div class=content><figure class=figure><a href=H3-node-source.files/image008.png target=_blank><img src=H3-node-source.files/image008.png alt=拼接与输出节点截图></a><figcaption>同组节点 · 点击查看原图 ↗</figcaption></figure><dl class=nodes><dt>H3RelayAppendWindow<dd>把当前生成窗口的帧与已有状态合并，并保留供下一窗口使用的历史。<dt>EndLoop<dd>结束当前循环迭代；还有窗口时把状态传回下一轮，完成后输出结果。<dt>H3RelayFinishWindows<dd>整理全部窗口，输出最终帧、音频、帧率和报告；图中音频模式为 source。<dt>CreateVideo<dd>将帧、音频和帧率组合成视频对象。<dt>Save final video<dd>将视频保存为文件；图中设置为 MP4、H.264，CRF 16。</dl></div></section><footer class=footer><strong>H3 Character Swap Relay V2</strong> · 节点图解</footer></main><script src="../site-shell.js?v=2"></script>
+</body></html>
