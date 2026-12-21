@@ -331,7 +331,7 @@ a{color:inherit;text-decoration:none}
 
 <script src="data/videos.v2.js?v=20260928c"></script>
 <script src="data/docs.v10.js?v=20260928a"></script>
-<script src="data/site-additions.v1.js?v=20261221a-mj"></script>
+<script src="data/site-additions.v1.js?v=20261222a-mjen"></script>
 <script>
 /* 视频教学专栏：从视频数据库生成分类入口 */
 (function(){
@@ -354,8 +354,9 @@ a{color:inherit;text-decoration:none}
   var docs = Object.keys(byFile).map(function(k){ return byFile[k]; });
   var topicNames = {}; DOC_CATS.forEach(function(c){ topicNames[c.key] = c.name; });
   var vcatNames = {}; if (typeof VIDEO_CATS !== "undefined") VIDEO_CATS.forEach(function(c){ vcatNames[c.key] = c.name; });
+  var en = (localStorage.getItem("gary-lang") || "zh") === "en";
   var arts = docs.filter(function(d){ return d.date; }).map(function(d){
-    return {date:d.date, t:d.t, d:d.d || "", topic:(topicNames[d.cat] || d.cat), url:d.file};
+    return {date:d.date, t:(en && d.t_en) || d.t, d:(en && d.d_en) || d.d || "", topic:(topicNames[d.cat] || d.cat), url:d.file};
   });
   /* 最新视频：跨分类按 date 倒序取前 3 条并入最新流（视频比文章发得勤，封顶以免把小字挤掉） */
   var vids = (typeof VIDEO_DB !== "undefined" ? VIDEO_DB.filter(function(v){ return v.date; }) : [])
@@ -378,8 +379,8 @@ a{color:inherit;text-decoration:none}
     if (!list.length) return "";
     var rows = list.map(function(d){
       return '<a class="doc-row" href="' + d.file + '">'
-        + '<span class="doc-title">' + d.t + '</span>'
-        + '<span class="doc-desc">' + d.d + '</span>'
+        + '<span class="doc-title">' + ((en && d.t_en) || d.t) + '</span>'
+        + '<span class="doc-desc">' + ((en && d.d_en) || d.d) + '</span>'
         + '<span class="doc-arrow">→</span></a>';
     }).join("");
     return '<section class="section" id="' + c.key + '">'

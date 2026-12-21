@@ -642,7 +642,7 @@ a.tool-card:hover{border-color:var(--border-hover);transform:translateY(-3px);bo
 </div>
 
 <script src="data/docs.v10.js?v=20260928a"></script>
-<script src="data/site-additions.v1.js?v=20261221a-mj"></script>
+<script src="data/site-additions.v1.js?v=20261222a-mjen"></script>
 <script src="data/videos.v2.js?v=20260928c"></script>
 <script>
 /* ================= i18n ================= */
@@ -752,6 +752,7 @@ function setLang(l){
   document.documentElement.lang = l === "zh" ? "zh-CN" : l;
   document.getElementById("langLabel").textContent = LANGS[l];
   document.querySelectorAll("[data-i18n]").forEach(el => { el.innerHTML = T(el.dataset.i18n); });
+  if (typeof renderBriefList === "function") renderBriefList();
   closeDrops();
 }
 var THEMES=["dark-gold","dark-blue","dark-purple","kimi","light-warm","light-cool"];
@@ -783,7 +784,7 @@ document.querySelectorAll(".modal-mask").forEach(m => m.addEventListener("click"
 document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".modal-mask.show").forEach(m => m.classList.remove("show")); });
 
 /* ===== 最新内容渲染：每篇文章只出现一次，按 date 倒序 ===== */
-(function(){
+function renderBriefList(){
   var box = document.getElementById("briefList");
   if (!box) return;
   if (typeof DOC_DB === "undefined") {
@@ -793,10 +794,11 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") document.que
   var additions = typeof SITE_DOC_ADDITIONS !== "undefined" ? SITE_DOC_ADDITIONS : [];
   var byFile = {};
   additions.concat(DOC_DB).forEach(function(it){ if (it && it.file) byFile[it.file] = it; });
+  var en = LANG === "en";
   var arts = Object.keys(byFile).map(function(k){ return byFile[k]; })
     .filter(function(it){ return it.date; })
-    .map(function(it){ return {date: it.date, t: (it.t || "").replace(/信息简报$/, ""),
-                                d: it.d || "", url: it.file || "#"}; });
+    .map(function(it){ return {date: it.date, t: ((en && it.t_en) || it.t || "").replace(/信息简报$/, ""),
+                                d: (en && it.d_en) || it.d || "", url: it.file || "#"}; });
   /* 最新视频：跨分类按 date 倒序取前 3 条并入（封顶，避免视频把小字文章挤掉） */
   var vids = (typeof VIDEO_DB !== "undefined" ? VIDEO_DB.filter(function(v){ return v.date; }) : [])
     .sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); })
@@ -814,7 +816,8 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") document.que
       + '</a>';
   });
   box.innerHTML = html;
-})();
+}
+renderBriefList();
 
 /* 锚点跳转适配内部滚动容器：桌面端 body 是 100vh 应用壳，窗口不滚动，#tools 在 .main-col 里 */
 /* ≤1023px 单列布局窗口正常滚动，走浏览器默认锚点行为 */

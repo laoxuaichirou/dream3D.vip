@@ -6,7 +6,9 @@ const SITE_DOC_ADDITIONS = [
     file: "articles/midjourney-tutorial.html",
     cat: "ai-image",
     date: "2026-12-21",
-    d: "V7 / V8.1 / V8.2 / V9 / Niji 8 五版选型对照与功能速查矩阵；同一段提示词的天宫巨鸟 GPT 2.6 vs Midjourney(RHTV) 局部放大对比；官方参考图、编辑案例图例与来源；正文可搜索、提示词可复制、附完整资料下载"
+    d: "V7 / V8.1 / V8.2 / V9 / Niji 8 五版选型对照与功能速查矩阵；同一段提示词的天宫巨鸟 GPT 2.6 vs Midjourney(RHTV) 局部放大对比；官方参考图、编辑案例图例与来源；正文可搜索、提示词可复制、附完整资料下载",
+    t_en: "Midjourney Guide: Choosing a Model (V7 / V8.1 / V8.2 / V9 / Niji 8) and Writing Prompts",
+    d_en: "Five-model comparison with a feature matrix; the same giant-bird prompt rendered by GPT 2.6 vs Midjourney (RHTV) with zoomed crops; official reference and editing examples with sources; searchable text, copyable prompts, and a full notes download"
   },
   {
     t: "H3 Character Swap Relay V2 节点图解：7 组节点看懂人物替换工作流",
