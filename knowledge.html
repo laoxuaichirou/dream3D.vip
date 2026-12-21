@@ -392,6 +392,32 @@ a{color:inherit;text-decoration:none}
   document.getElementById("docSections").innerHTML = html;
 })();
 
+/* MJ-23A84931 实时切换：共享壳语言菜单点击时会调 window.setLang(code)（site-shell.js），
+   这里就地更新 Midjourney 教程条目在「最新流 + 分类列表」两处的标题/摘要，
+   不刷新页面、不重渲染列表，en 显示 t_en/d_en，其它语言回退中文原文。 */
+(function(){
+  var MJ_FILE = "articles/midjourney-tutorial.html";
+  function applyMJLang(code){
+    var item = (typeof SITE_DOC_ADDITIONS !== "undefined" ? SITE_DOC_ADDITIONS : [])
+      .filter(function(d){ return d && d.file === MJ_FILE; })[0];
+    if (!item) return;
+    var en = code === "en";
+    var t = (en && item.t_en) || item.t;
+    var d = (en && item.d_en) || item.d || "";
+    document.querySelectorAll('a[href*="' + MJ_FILE + '"]').forEach(function(a){
+      var title = a.querySelector(".doc-title") || a.querySelector(".latest-title");
+      var desc  = a.querySelector(".doc-desc")  || a.querySelector(".latest-desc");
+      if (title) title.textContent = t;
+      if (desc)  desc.textContent = d;
+    });
+  }
+  var prevSetLang = window.setLang;
+  window.setLang = function(code){
+    if (typeof prevSetLang === "function") { try { prevSetLang(code); } catch (err) {} }
+    applyMJLang(code);
+  };
+})();
+
 /* 推广区邀请码复制 */
 document.querySelectorAll(".promo-copy").forEach(function(btn){
   btn.addEventListener("click", function(){
