@@ -2,6 +2,13 @@
 /* 新条目使用真实主题分类；通过校验后再合并到下一版 docs.v*.js。 */
 const SITE_DOC_ADDITIONS = [
   {
+    t: "Midjourney 选版与提示词教程：五版选型、天宫巨鸟同题对比与官方案例",
+    file: "articles/midjourney-tutorial.html",
+    cat: "ai-image",
+    date: "2026-12-21",
+    d: "V7 / V8.1 / V8.2 / V9 / Niji 8 五版选型对照与功能速查矩阵；同一段提示词的天宫巨鸟 GPT 2.6 vs Midjourney(RHTV) 局部放大对比；官方参考图、编辑案例图例与来源；正文可搜索、提示词可复制、附完整资料下载"
+  },
+  {
     t: "H3 Character Swap Relay V2 节点图解：7 组节点看懂人物替换工作流",
     file: "articles/h3-character-swap-guide.html",
     cat: "ai-video",
