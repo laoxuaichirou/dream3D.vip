@@ -2,6 +2,13 @@
 /* 新条目使用真实主题分类；通过校验后再合并到下一版 docs.v*.js。 */
 const SITE_DOC_ADDITIONS = [
   {
+    t: "《再拍一张》真人情绪短片三模型实测：可灵 4.5 Preview / HappyWan / Seedance 2.6 同题五次试拍",
+    file: "zaipai/",
+    cat: "ai-video",
+    date: "2026-12-22",
+    d: "一场姐弟对话、一句“特别像妈”的停顿，三款 AI 视频模型同题实测：5 条带原声成片视频、36 张同秒截图、完整可复制的提示词、实扣费用复盘（含 RunningHub 大师版 C 约 0.078 元/秒折算与贞贞 API 试片价），附三条邀请链接与披露"
+  },
+  {
     t: "Midjourney 选版与提示词教程：五版选型、天宫巨鸟同题对比与官方案例",
     file: "articles/midjourney-tutorial.html",
     cat: "ai-image",
