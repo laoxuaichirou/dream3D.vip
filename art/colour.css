@@ -1,0 +1,99 @@
+/* Three trials using the same crops, type and hit areas. All pigment lives below the copy. */
+html[data-suite][data-theme][data-palette] body.studio.ds-enhanced #ds-main {
+  --neutral-bed:color-mix(in srgb,var(--foundation) 38%,#111418);
+  --lead-flare:#ffac60;--lead-base:#5f2514;--lead-foil:#ffda72;--lead-ink:#fff0ca;
+  --sun:#f5e28c;--dusk:#cdb1f1;
+  #benefits {
+    & .vendor.rh {--paint:#ccff00;--paint-ink:#152000;--edge-hue:#cffa61;--band:0%}
+    & .vendor.api {--paint:linear-gradient(102deg,#a2efff,#c3baff 49%,#fcc4e4);--paint-ink:#1d1436;--edge-hue:#b89fff;--band:100%}
+    & .vendor:nth-child(n) {
+      --go:var(--paint);--on-go:var(--paint-ink);
+      --frame:color-mix(in srgb,var(--wire) 21%,transparent);
+      --under:color-mix(in srgb,var(--spot) 25%,var(--foundation));
+      background:
+       radial-gradient(ellipse 70% 140% at 92% 50%,color-mix(in srgb,var(--edge-hue) 9%,transparent),transparent 85%),
+       linear-gradient(118deg,color-mix(in srgb,var(--spot) 44%,var(--foundation)),var(--foundation) 65%);
+    }
+    & .vendor:is(.rh,.api):nth-child(n)::before {
+      inset:0;width:auto;height:auto;opacity:1;filter:none;
+      background:url("ribbons.webp") right var(--band)/auto 201% no-repeat;
+      background-blend-mode:normal;mix-blend-mode:normal;
+      mask-image:linear-gradient(to left,black min(15%,65px),#000e min(38%,194px),#0003 min(64%,297px),transparent min(78%,360px));
+    }
+    @media(max-width:560px){
+      & .vendor:is(.rh,.api):nth-child(n)::before {
+        background-size:100% 201%;mask-image:linear-gradient(90deg,transparent 32%,#0001 47%,#000 78%);
+      }
+    }
+    &:not(:lang(zh)) .vendor:is(.rh,.api):nth-child(n)::before {
+      mask-image:linear-gradient(to left,#000 6%,#0002 min(41%,222px),transparent min(65%,350px));
+    }
+  }
+}
+html[data-suite][data-theme=dark-blue][data-palette] body.studio.ds-enhanced #ds-main {
+  --lead-flare:#38caff;--lead-base:#103265;--lead-foil:#73eaff;--lead-ink:#dffaff;
+  --sun:#acf1d3;--dusk:#bba4ff;
+  @media(max-width:720px) {--sun:#a8eae8;--dusk:#b5b2ff}
+}
+html[data-suite][data-theme=dark-purple][data-palette] body.studio.ds-enhanced #ds-main {
+  --lead-flare:#c484f9;--lead-base:#492862;--lead-foil:#ffb7ec;--lead-ink:#ffe4f9;
+}
+html[data-suite][data-theme=dark-gold][data-palette] body.studio.ds-enhanced #ds-main {
+  --lead-flare:#9bcf50;--lead-base:#213721;--lead-foil:#d2ff7b;--lead-ink:#ecffcf;
+}
+/* Echo a pair of inks on each side of a spread. Keep every label on a common surface. */
+html[data-suite][data-theme][data-palette=echo] body.studio.ds-enhanced #ds-main {
+  #drives .drive:nth-child(n) {
+    --night:var(--neutral-bed);--metal:var(--sun);--intensity:8%;--light:1;
+  }
+  #drives .drive:nth-child(n+4) {--metal:var(--dusk)}
+  #benefits .vendor:nth-child(n) {
+    --under:var(--neutral-bed);
+    --tint-v:color-mix(in srgb,var(--edge-hue) 30%,#b7bdca);
+    background:linear-gradient(108deg,color-mix(in srgb,var(--edge-hue) 7%,var(--neutral-bed)),var(--neutral-bed) 53%);
+    --frame:color-mix(in srgb,var(--edge-hue) 22%,transparent);
+  }
+  #apps a.app:nth-child(n) {
+    --panel:var(--neutral-bed);--lit:var(--foundation);
+    --grade:color-mix(in srgb,var(--sun) 24%,transparent);--grade2:transparent;
+  }
+  #apps a.app:nth-child(n+4) {--grade:color-mix(in srgb,var(--dusk) 24%,transparent)}
+  @media(max-width:720px),(901px <= width <= 1050px) {
+    #drives .drive:nth-child(3) {--metal:var(--wire)}
+    #drives .drive:nth-child(4) {--metal:var(--foil)}
+  }
+  @media(max-width:900px) {
+    #apps a.app:nth-child(3), #apps a.app:nth-child(4) {--grade:transparent}
+  }
+}
+/* One lead file, with both service buttons borrowing the hero's primary treatment. */
+html[data-suite][data-theme][data-palette=lead] body.studio.ds-enhanced #ds-main {
+  #drives .drive:nth-child(n) {
+    --night:var(--neutral-bed);--intensity:5%;--metal:color-mix(in srgb,var(--wire) 62%,#b3bac7);
+  }
+  #drives .drive.clip:nth-child(n) {
+    --metal:var(--lead-foil);--light:1;--digits:var(--lead-ink);--date:var(--lead-ink);
+    background:
+      radial-gradient(ellipse 76% 86% at 95% 108%,color-mix(in srgb,var(--lead-flare) 80%,transparent),transparent 86%),
+      linear-gradient(125deg,color-mix(in srgb,var(--lead-base) 80%,var(--lead-flare)),color-mix(in srgb,var(--lead-base) 60%,var(--neutral-bed)) 50%);
+    box-shadow:inset 0 1px #fff3,inset 0 0 0 1px color-mix(in srgb,var(--lead-flare) 40%,transparent),0 5px 12px -10px #0009;
+  }
+  #benefits .vendor:nth-child(n) {
+    --go:var(--primary-fill,var(--shot,var(--ds-signal)));--on-go:var(--ds-on-signal);
+    --under:var(--neutral-bed);
+    background:linear-gradient(112deg,color-mix(in srgb,var(--wire) 10%,var(--under)),var(--under) 57%);
+  }
+  #apps a.app:nth-child(n) {--panel:var(--neutral-bed);--grade:transparent;--grade2:transparent}
+}
+/* The three lighter surfaces need dark text and darker engraving, without a black image seam. */
+html[data-suite][data-theme][data-palette]:is([data-theme^=light],[data-theme=kimi]) body.studio.ds-enhanced #ds-main {
+  --neutral-bed:var(--foundation);--sun:#a7bf55;--dusk:#a784d9;
+  #benefits .vendor:is(.rh,.api):nth-child(n)::before {
+    mix-blend-mode:multiply;filter:invert(1) hue-rotate(180deg) saturate(1.35);opacity:.9;
+  }
+  #drives .drive:nth-child(n)::before {background-color:color-mix(in srgb,var(--metal) 85%,#373441)}
+}
+html[data-suite][data-theme][data-palette=lead]:is([data-theme^=light],[data-theme=kimi]) body.studio.ds-enhanced #ds-main #drives .drive.clip {
+  background:linear-gradient(120deg,var(--foundation),var(--spot));
+  --metal:var(--ds-signal);--date:var(--suite-soft);--digits:var(--ds-text);
+}

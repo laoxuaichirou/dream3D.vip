@@ -1,0 +1,217 @@
+/* The invite codes are copy targets. Keep them visually distinct from outbound links. */
+html body .rh-box {
+  --rh-ink:var(--ds-text,var(--text,#f0f3fa));
+  --rh-quiet:var(--ds-copy,var(--text-dim,#ced1dd));
+  --rh-accent:var(--ds-signal,var(--accent,#bcd9ff));
+  --rh-seam:color-mix(in srgb,var(--rh-accent) 25%,transparent);
+  position:relative;
+  z-index:1;
+  display:block;
+  box-sizing:border-box;
+  width:100%; min-width:0; max-width:100%; margin:12px 0 15px;
+  color:var(--rh-ink); text-align:start; letter-spacing:normal;
+  line-height:1.65; font-size:14px; font-weight:450; overflow-wrap:anywhere;
+  grid-column:1/-1;
+}
+html body .rh-box .rh-reward {display:block; margin:0 0 10px; line-height:1.7; color:var(--rh-ink);text-wrap:pretty}
+html body .rh-box :is([data-rh-t="benefit"],.rh-hint) {text-wrap:pretty}
+html body .rh-box .rh-reward strong {display:block; color:var(--rh-accent); font-size:15px; line-height:1.5; margin:0 0 3px; font-weight:720}
+html body .rh-box .rh-terms {font-size:13px; color:var(--rh-quiet); margin-inline-start:.35em}
+html body .rh-box .rh-hint {margin:8px 0 0; line-height:1.6; font-size:12.5px; color:var(--rh-quiet)}
+html body .rh-box .rh-row {
+  display:flex; align-items:center; flex-flow:row wrap; gap:8px;
+  padding:0; margin:0; max-width:100%; container-type:inline-size;
+}
+html body .rh-box .rh-caption {font-size:13px; line-height:1.4; font-weight:550; color:var(--rh-quiet); padding-right:2px}
+html body .rh-box button.rh-key {
+  font:inherit; font-size:12.5px; line-height:1.3; font-weight:550; letter-spacing:normal;
+  display:inline-flex; flex:0 1 auto; align-items:center; justify-content:center; gap:8px;
+  min-width:0; max-width:100%; min-height:44px; height:auto;
+  margin:0; padding:7px 12px; box-sizing:border-box;
+  appearance:none; cursor:pointer; touch-action:manipulation;
+  color:var(--rh-ink); border:1px solid var(--rh-seam); border-radius:11px;
+  background:color-mix(in srgb,var(--rh-accent) 7%,transparent);
+  box-shadow:none; text-shadow:none; text-transform:none; transform:none;
+}
+html body .rh-box button.rh-key span {color:inherit;font:inherit;white-space:nowrap;letter-spacing:normal;padding:0;margin:0}
+html body .rh-box button.rh-key code {
+  font:650 14px/1.2 ui-monospace,Consolas,monospace; white-space:nowrap; user-select:all;
+  padding:0; margin:0; border:none; background:none; color:var(--rh-accent); letter-spacing:.015em;
+}
+html body .rh-box button.rh-key svg {width:16px;height:16px;flex:none;margin:0;color:var(--rh-accent);transform:none}
+html body .rh-box button.rh-key:is(:hover,:focus-visible,[data-result="ok"]) {
+  background:color-mix(in srgb,var(--rh-accent) 15%,transparent); border-color:var(--rh-accent);
+}
+html body .rh-box button.rh-key:focus-visible {outline:2px solid var(--rh-accent);outline-offset:3px}
+.rh-key .rh-check,.rh-key[data-result="ok"] .rh-paper {display:none}
+.rh-key[data-result="ok"] .rh-check {display:block}
+html body .rh-box.rh-catalog {margin:6px 0 0}
+html body .rh-catalog-perk {margin-bottom:6px;font-size:13px}
+html body .rh-box.rh-home {
+  --rh-ink:#f4f6f9; --rh-accent:#e4f8a9; --rh-quiet:#d7dbe2;
+  grid-row:auto; width:100%; margin:2px 0 0;
+}
+html body .rh-box.rh-home button.rh-key {background:rgba(8,14,20,.78)}
+html body .rh-box.rh-home button.rh-key:hover {background:#232e25}
+html body .rh-box.rh-home .rh-caption {text-shadow:0 1px 4px #050815}
+html:is([data-theme^="light"],[data-theme="kimi"]) body .rh-box.rh-home {
+  --rh-ink:#152636;--rh-accent:#2d5114;--rh-quiet:#283742;
+}
+html:is([data-theme^="light"],[data-theme="kimi"]) body .rh-box.rh-home .rh-caption {text-shadow:0 1px 2px white}
+html:is([data-theme^="light"],[data-theme="kimi"]) body .rh-box.rh-home button.rh-key {background:#fffffff0}
+html:is([data-theme^="light"],[data-theme="kimi"]) body .rh-box.rh-home button.rh-key:hover {background:#f2f9de}
+html[data-suite][data-theme] body.studio.ds-enhanced #ds-main #benefits .vendor.rh > .rh-home {
+  width:100%;max-width:100%;grid-column:1/-1;grid-row:auto;
+}
+html body .rh-box.rh-film {margin:10px 0;--rh-accent:#195941;--rh-ink:#193b31;--rh-quiet:#3c574c}
+html body .toolCols .rh-box {--rh-accent:#ffdaa0;--rh-ink:#fffefa;--rh-quiet:#e1e8df}
+html body .inviteGrid .inviteCard:has(.rh-film) {background:#fffcf5;color:#223a2f}
+html body .inviteGrid .inviteCard:has(.rh-film) :is(a,a strong,p) {color:#244534}
+html body .inviteGrid .inviteCard:has(.rh-film) a strong span {font:inherit;color:inherit}
+html body .inviteGrid .inviteCard:has(.rh-film) a strong {overflow-wrap:anywhere}
+html body #offers .note.disclosure:has(+ .inviteGrid .rh-film) {color:var(--ds-copy,#d4dbd7)}
+html body .inviteGrid .inviteCard:has(.rh-film) .shareUrl button {min-height:40px}
+html body .inviteGrid .inviteCard:has(.rh-film) .shareUrl {flex-wrap:wrap;gap:7px}
+html body .inviteGrid .inviteCard:has(.rh-film) .shareUrl button {max-width:100%;white-space:normal}
+html[data-theme] body .ad .acts a.cta[href*="runninghub.cn"] {background:var(--ds-signal);color:var(--ds-on-signal,#171c20);font-weight:700}
+html[data-theme] body .ad .acts a.cta[href*="runninghub.cn"] span {color:inherit}
+html body :is(.acts,.toolCols,.partner-actions,.invite-links,.promo-actions,.actions) a[href*="runninghub."][href*="inviteCode"] {
+  min-width:0; max-width:100%; overflow-wrap:anywhere; white-space:normal; text-align:center;line-height:1.45;
+}
+html body .ad:has(.rh-box) .tag{color:var(--ds-copy)}
+html body .ad:has(.rh-box) .acts {flex-wrap:wrap}
+html body .ad:has(.rh-box) .acts a {box-sizing:border-box}
+html body .rh-box .rh-reward [data-rh-t="benefit"] {text-wrap:balance}
+html:lang(zh) .rh-reward [data-rh-t="benefit"] {word-break:keep-all}
+html body button[data-rh-url][data-result="ok"] {outline:2px solid currentColor;outline-offset:1px}
+html body .rh-box.rh-short[id=partner-rh-desc] [data-rh-t="benefit"] {display:block}
+html body .rh-box.rh-short[id=partner-rh-desc] .rh-terms {margin-inline-start:0}
+html body .rh-box.rh-film .rh-key {flex-grow:1}
+@container (max-width: 480px) {
+  html body .rh-box .rh-caption {flex:0 0 100%}
+  html body .rh-box button.rh-key {flex:1 1 125px;gap:6px;padding:7px 5px;font-size:12px}
+  html body .rh-box button.rh-key code {font-size:13px}
+}
+@container (max-width: 278px) {
+  html body .rh-box button.rh-key {flex-basis:100%;padding-inline:12px;justify-content:space-between}
+}
+html body .rh-notice, html body dialog.rh-manual {
+  border:1px solid #abb8c94a; background:#161d27; color:#f4f7fb; font:550 14px/1.55 system-ui,sans-serif;
+  box-shadow:0 9px 35px #0004; border-radius:14px; text-align:center;
+}
+html body .rh-notice {
+  position:fixed; z-index:2147483600; pointer-events:none; padding:12px 17px;
+  left:50%; transform:translateX(-50%); bottom:calc(32px + env(safe-area-inset-bottom));
+  width:max-content; max-width:calc(100vw - 42px);
+}
+html body .rh-notice:empty {padding:0;border:0;box-shadow:none}
+html body dialog.rh-manual {width:min(325px,82vw);padding:22px;box-sizing:border-box;margin:auto}
+.rh-manual::backdrop {background:#04080f9e}
+.rh-manual input,.rh-manual textarea,.rh-manual button {display:block;box-sizing:border-box;width:100%;border-radius:9px;color:#f4f7fb;background:#222e3d;text-align:center;min-height:44px;margin-top:16px;border:1px solid #abb8c96b;font-size:16px}
+.rh-manual button {cursor:pointer;background:#c9dffc;color:#121821}
+@media (max-width:900px) {
+  html body .rh-notice {bottom:calc(74px + env(safe-area-inset-bottom))}
+  html body .rh-box :is(.rh-terms,[data-rh-t="benefit"]) {display:block;margin-inline-start:0}
+}
+
+/* Each site's URL and bare code are separate focus and touch targets. */
+html body .rh-box .rh-pair {
+  display:grid;grid-template-rows:auto 1fr;flex:0 1 178px;min-width:0;align-self:stretch;
+  color:var(--rh-ink);margin:0;padding:0;gap:0;
+}
+html body .rh-box .rh-pair .rh-key {width:100%;padding-inline:6px;gap:6px}
+html body .rh-box .rh-pair button.rh-share {
+  display:flex;align-items:center;justify-content:center;gap:6px;margin:0;
+  min-height:44px;min-width:0;width:100%;padding:4px 2px;cursor:pointer;
+  border:none;border-radius:9px;background:transparent;box-shadow:none;
+  color:var(--rh-quiet);font:550 13px/1.3 system-ui,sans-serif;white-space:normal;
+  text-decoration:underline;text-decoration-color:var(--rh-seam);text-underline-offset:4px;
+}
+html body .rh-box .rh-pair button.rh-share:is(:hover,:focus-visible,[data-result="ok"]) {
+  color:var(--rh-accent);text-decoration-color:currentColor;background:var(--rh-seam);
+}
+html body .rh-box .rh-row:has(.rh-pair){align-items:baseline}
+html body .rh-box:is(.rh-codes,.rh-catalog) {margin-bottom:4px}
+html body .rh-overview {margin:18px 0 12px;padding-top:12px;border-top:1px solid var(--rh-seam)}
+html body .rh-overview strong {color:var(--rh-accent)}
+html body .rh-home .rh-reward {margin:0 0 6px;font-size:13px;line-height:1.55}
+html body .rh-home .rh-terms {display:block;margin:0;font-size:12px}
+html body .rh-box.rh-home {
+  padding:10px 10px 0;background:#091217da;border-radius:12px;backdrop-filter:blur(7px);
+}
+html:is([data-theme^="light"],[data-theme="kimi"]) body .rh-box.rh-home {background:#ffffffeb}
+html body .rh-box.rh-home .rh-caption {text-shadow:none}
+html body .rh-box.rh-home button.rh-key {border-color:var(--rh-seam)}
+html body .rh-box.rh-home .rh-share {font-size:12px}
+html body .rh-box .rh-row:has(.rh-pair) .rh-caption {flex:0 0 100%}
+@container (max-width: 480px) {
+  html body .rh-box .rh-pair {flex:1 1 120px}
+  html body .rh-box .rh-pair .rh-key {justify-content:center;gap:4px;padding-inline:3px}
+}
+@container (max-width: 306px) {
+  html body .rh-box .rh-pair .rh-key {flex-wrap:wrap;row-gap:3px}
+  html body .rh-box .rh-pair .rh-key span {flex:0 0 100%}
+}
+@container (max-width: 247px) {
+  html body .rh-box .rh-pair {flex:1 1 100%;grid-template-columns:minmax(0,1fr) minmax(70px,38%);grid-template-rows:auto}
+}
+html[data-suite] body #ds-main :is(.list-card,.featured-card):has(.rh-box) .cinema-actions,
+html[data-echo] body :is(.list-card,.featured-card):has(.rh-box) .cinema-actions {
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,auto);grid-column:1/-1!important;
+  justify-self:stretch!important;align-items:stretch;gap:7px;width:100%;max-width:100%;min-width:0;
+}
+html[data-echo] body #canvas .list-card:has(.rh-catalog) .info {grid-column:1/-1;min-width:0}
+@media(min-width:850px){
+  html[data-echo] body #canvas .list-card:has(.rh-catalog) {grid-template-columns:minmax(0,1fr) minmax(245px,31%)}
+  html[data-echo] body #canvas .list-card:has(.rh-catalog) .info {grid-column:1}
+  html[data-echo] body #canvas .list-card:has(.rh-catalog) .cinema-actions {grid-column:2!important}
+}
+html:not([data-theme]) body #offers .rh-overview {
+  --rh-ink:#172e26;--rh-accent:#195941;--rh-quiet:#42574c;
+}
+html:not([data-theme]) body #offers .note.disclosure:has(+ .inviteGrid .rh-film) {color:#40544b}
+html body .rh-box .rh-pair button.rh-key {overflow:visible;min-width:0}
+html body .rh-box .rh-pair button.rh-key :is(code,svg,span) {flex-shrink:0}
+html body .rh-box .rh-pair button.rh-key code {letter-spacing:0}
+html body .rh-box .rh-pair button.rh-key span {font-size:12px}
+html body .rh-box .rh-pair button.rh-key svg {width:15px;height:15px}
+html body .rh-box .rh-pair .rh-share span {color:inherit;font:inherit;letter-spacing:0}
+html body .rh-box.rh-home .rh-pair {flex-grow:1}
+html body button[data-rh-url].btn-copy,html body .shareUrl button[data-rh-url],
+html[data-echo] body :is(#canvas,#sidejob) .cinema-actions :is(.btn,.btn-copy):is([data-rh-url],[href*="runninghub."]) {
+  min-height:44px!important;line-height:1.35;white-space:normal;overflow-wrap:anywhere;
+}
+html[data-echo] body :is(#canvas,#sidejob) .cinema-actions:has([data-rh-url]) {
+  grid-template-columns:minmax(0,1fr) minmax(0,37%);align-items:stretch;
+}
+html[data-echo] body :is(#canvas,#sidejob) .cinema-actions:has([data-rh-url]) :is(.btn,.btn-copy) {
+  padding-inline:6px;
+}
+html[data-echo]:lang(ru) body #canvas .cinema-actions:has([data-rh-url]) a.btn::after{display:none}
+html[data-echo] body :is(.list-card,.featured-card):has(.rh-box) .cinema-actions :is(.btn,.btn-copy) {
+  min-height:44px;white-space:normal;line-height:1.35;min-width:0;justify-content:center;text-align:center;
+  height:auto;padding:7px 9px;overflow-wrap:anywhere
+}
+
+/* The independent film has a paper background. Shared article cards follow
+   the active site palette, including the three light themes. */
+html[data-theme] body .ad:has(.rh-box) {
+  background:var(--ds-panel-solid);border-color:var(--ds-line-hi);color:var(--ds-text)
+}
+html[data-theme] body .ad:has(.rh-box) :is(h4,strong,.ghost) {color:var(--ds-text)}
+html[data-theme] body .ad:has(.rh-box) :is(.tag,p,.note) {color:var(--ds-copy);border-color:var(--ds-line)}
+html[data-theme] body .ad:has(.rh-box) .note {background:none;padding:0;border:0;margin:10px 0 0}
+html[data-theme] body .ad:has(.rh-box) .acts a.ghost {color:var(--ds-text);border-color:var(--ds-line-hi)}
+html[data-theme] body .ad:has(.rh-box) .acts a.ghost span {color:inherit}
+html[data-theme] body .ad:has(.rh-box) .acts a.ghost:hover {border-color:var(--ds-signal)}
+html[data-theme] body .ad:has(.rh-box) + .callout strong,
+html[data-theme] body .ad:has(.rh-box) ~ .callout strong {color:var(--ds-text)}
+html body .rh-manual textarea {
+  line-height:1.45;min-height:94px;resize:none;overflow-wrap:anywhere;text-align:left;
+  font-family:ui-monospace,Consolas,monospace;padding:10px 8px;user-select:text
+}
+html body dialog.rh-manual {width:min(390px,90vw)}
+@container (max-width:247px) {
+  html body .rh-box .rh-pair {grid-template-columns:minmax(0,1fr) minmax(84px,40%)}
+  html body .rh-box .rh-pair button.rh-share {font-size:12px;overflow-wrap:normal}
+}

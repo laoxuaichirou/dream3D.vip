@@ -8,7 +8,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 let previous;
 function track(){
- const a=links.filter(x=>document.querySelector(x.hash).getBoundingClientRect().top<145).pop();
+ const a=links.filter(x=>x.hash && document.getElementById(x.hash.slice(1))?.getBoundingClientRect().top<145).pop();
  if(previous!==a){previous=a;links.forEach(x=>x.classList.toggle('here',x===a))}
 }
 window.addEventListener('scroll',track,{passive:true});track();

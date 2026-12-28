@@ -1,0 +1,98 @@
+/* Prevent legacy transform and independent translate from stacking on shared panels. */
+html[data-cinema="benefits"] body.ds-core.ds-enhanced.ds-benefits {
+  & :is(.featured-card,.list-card),
+  & :is(.featured-card,.list-card):is(:hover,:focus-within,:active){
+    transform:none;translate:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+    transition-property:border-color,box-shadow;
+  }
+  & :is(.featured-card,.list-card) :is(a.btn,button.btn-copy){
+    transform:none;translate:none;
+    transition-property:color,background-color,border-color,filter;
+  }
+  & :is(.echo-secondary,.featured-bottom) .featured-card:is(:hover,:focus-within) h3{color:var(--accent)}
+  & :is(.featured-card,.list-card) :is(a.btn,button.btn-copy):focus-visible{outline:2px solid var(--ds-signal);outline-offset:3px}
+}
+/* Reserve a real final row, so the fixed bar never blocks the last action. */
+#way-space, #way-dock{display:none}
+@media screen {
+  html[data-way]{
+    --way-safe:env(safe-area-inset-bottom,0px);
+    --way-height:calc(56px + var(--way-safe));
+    scroll-padding-bottom:calc(70px + var(--way-safe));
+  }
+  html[data-way] body.ds-enhanced #way-dock{
+    box-sizing:border-box;display:flex;align-items:center;
+    position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + var(--way-safe));
+    z-index:990;margin:0;padding:0;line-height:1.3;isolation:isolate;
+    & nav {display:none}
+    &:not(.available){visibility:hidden;pointer-events:none}
+    & #way-top{
+      -webkit-appearance:none;appearance:none;box-sizing:border-box;
+      background:var(--ds-panel-solid);color:var(--ds-signal);border-radius:50%;
+      border:1px solid color-mix(in srgb,var(--ds-signal) 38%,var(--ds-line));margin:0;
+      display:grid;place-items:center;cursor:pointer;padding:0;width:46px;height:46px;min-width:0;
+      box-shadow:0 5px 16px #0002;touch-action:manipulation;transform:none;translate:none;
+      & svg{width:22px;height:22px;display:block;pointer-events:none}
+      &:hover:not(:disabled){background:var(--ds-signal);color:var(--ds-on-signal)}
+      &:disabled{cursor:default}
+    }
+    & :is(button,a):focus-visible{outline:2px solid var(--ds-signal);outline-offset:2px}
+  }
+  html[data-way] body:has(dialog[open],.ds-nav.is-open,.ds-lang.is-open,.ds-theme-picker.is-open,.modal-mask.show,.drawer-overlay.active,.sidebar-drawer.open,input:focus,textarea:focus) #way-dock{
+    display:none;
+  }
+}
+@media screen and (max-width:900px) {
+  html[data-way=bar]{
+    scroll-padding-bottom:calc(var(--way-height) + 12px);
+    & body.ds-enhanced #way-space {display:block;height:var(--way-height);flex:none;width:100%;pointer-events:none}
+    & body.ds-enhanced #toast{bottom:calc(var(--way-height) + 14px)}
+    & body.ds-enhanced #way-dock{
+      &:not(.available){visibility:visible;pointer-events:auto}
+      inset:auto 0 0 0;visibility:visible;pointer-events:auto;justify-content:center;
+      padding:0 max(6px,env(safe-area-inset-right,0px)) var(--way-safe) max(4px,env(safe-area-inset-left,0px));
+      height:var(--way-height);width:100%;background:var(--ds-ink);
+      border-top:1px solid var(--ds-line);box-shadow:0 -5px 20px #0000000d;
+      & nav{
+        position:static;display:flex;inset:auto;flex:1;max-width:590px;min-width:0;gap:0;
+        overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-inline:contain;
+        height:55px;width:auto;align-items:center;padding:0;margin:0;
+        background:none;border:0;box-shadow:none;transform:none;
+      }
+      & nav a{
+        display:flex;align-items:center;justify-content:center;text-align:center;
+        position:relative;flex:1 0 0;white-space:nowrap;min-width:max-content;min-height:48px;
+        margin:0;padding:0 3px;font:inherit;line-height:1.3;font-size:clamp(14px,3.9vw,16px);
+        font-weight:560;letter-spacing:0;border:none;border-radius:6px;
+        color:var(--ds-copy);background:none;box-shadow:none;text-decoration:none;
+        -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+        &:hover,&:focus-visible,&[aria-current]{color:var(--ds-signal)}
+        &:focus-visible{outline-offset:-3px}
+        &[aria-current]{font-weight:720}
+        &[aria-current]::after{content:"";display:block;position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:22px;height:3px;border-radius:9px;background:currentColor}
+      }
+      & #way-top{
+        width:clamp(47px,14vw,64px);height:48px;flex:none;background:transparent;box-shadow:none;border:none;border-radius:10px;
+        position:relative;margin-inline-start:2px;
+        &::before{content:"";display:block;position:absolute;left:0;width:1px;height:22px;top:13px;background:var(--ds-line)}
+        &:disabled{color:var(--ds-copy);opacity:.52}
+      }
+    }
+    &:not(:lang(zh)) body.ds-enhanced #way-dock nav a{font-size:clamp(12px,3.55vw,15px);padding-inline:2px}
+    &:lang(ru) body.ds-enhanced #way-dock nav a{font-size:clamp(12px,3.28vw,15px)}
+  }
+}
+@media(forced-colors:active){
+  html[data-way] body.ds-enhanced #way-dock nav a[aria-current]{text-decoration:underline}
+  html[data-way] body.ds-enhanced #way-dock #way-top{border:1px solid ButtonText}
+}
+
+/* Some legacy articles have their own fixed arrow. Keep inline anchors intact. */
+@media screen{
+  html[data-way] body.ds-enhanced :is(a.back-to-top#backToTop,a.totop[href="#"],button.to-top#toTop,button.back-top#backTop,button.totop#toTop){display:none!important}
+  /* Older article templates transition every element, even visibility and the dock's inset. */
+  html[data-way] #way-dock,html[data-way] #way-dock *{box-sizing:border-box;transition:none!important}
+  html[data-way] body.ds-enhanced #way-dock nav {float:none;max-height:none;backdrop-filter:none;z-index:auto}
+  html[data-way] body.ds-enhanced #way-dock nav a{min-width:44px;text-indent:0;opacity:1}
+  html[data-way] body.ds-enhanced #way-dock #way-top {text-indent:0;inset:auto;line-height:1}
+}

@@ -1,0 +1,210 @@
+/* Only the #drives directory in a phone viewport. No rules for search results. */
+@media (max-width:560px) {
+  html[data-design]:not([data-design=old]) body.studio main #drives {
+    --paper:color-mix(in srgb,var(--phone-ink,var(--surface)) 83%, transparent);
+    --rule:color-mix(in srgb,var(--txt) 15%,transparent);
+    --soft:color-mix(in srgb,var(--accent) 11%,transparent);
+    --digit:var(--glint,var(--accent));
+    --row-height:66px;
+    & .head {align-items:center;margin-bottom:11px}
+    & .directoryLinks {gap:14px}
+    & .directoryLinks .more {min-height:44px;gap:4px}
+    & .driveGrid {grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:0;flex:initial}
+    & .drive {
+      padding:0;margin:0;min-height:0;border:none;border-radius:0;
+      background:transparent;box-shadow:none;backdrop-filter:none;transform:none;
+      display:flex;align-items:flex-start;justify-content:center;isolation:isolate;
+      transition:background-color .16s
+    }
+    & .drive::before {content:none}
+    & .openDrive {position:static;display:flex;flex-direction:row;align-items:center;gap:0;min-width:0;text-decoration:none}
+    & .openDrive::after {position:absolute;inset:0;z-index:1;border-radius:9px}
+    & .openDrive i {width:var(--icon,24px);height:var(--icon,24px);margin:0;background:none;filter:none;box-shadow:none;flex:none}
+    & .openDrive i svg {display:block;width:100%;height:100%;overflow:visible}
+    & .drive strong {color:var(--title,var(--txt));font-weight:600;font-size:16px;line-height:1.42;letter-spacing:0;text-shadow:none}
+    & .drive small {font-size:12.5px;color:var(--secondary);line-height:1.47;margin:2px 0 0;overflow-wrap:anywhere;max-width:100%}
+    & .drive small.pw {font-size:12px;color:var(--muted);margin-top:0}
+    & .drive .copy {
+      position:relative;z-index:2;flex:none;display:inline-flex;align-items:center;
+      margin:0;padding:0 8px;min-height:44px;min-width:44px;max-width:100%;
+      font-size:12px;line-height:1.4;font-weight:400;gap:6px;
+      border:0;background:transparent;color:var(--secondary);border-radius:9px;overflow-wrap:anywhere
+    }
+    & .copy:before {content:'';position:absolute;z-index:-1;inset:6px 0;border-radius:8px;background:var(--soft)}
+    & .drive .copy b {font-size:14px;color:var(--digit);letter-spacing:.015em}
+    & .drive .copy svg {width:15px;height:15px;color:var(--digit);opacity:1}
+    & .drive .openDrive>svg {width:15px;height:15px;opacity:.9;color:var(--muted)}
+    & .drive .openDrive:focus-visible {outline:none}
+    & .drive .openDrive:focus-visible:after,& .drive .copy:focus-visible {outline:2px solid var(--accent);outline-offset:-2px}
+    & .drive .openDrive:active:after {background:#91b2ca24}
+    & .drive .copy:active:before {background:color-mix(in srgb,var(--accent) 23%,transparent)}
+    @media (hover:hover) {
+      & .drive .openDrive:hover strong {text-decoration:underline;text-underline-offset:4px}
+      & .drive .copy:hover:before {background:color-mix(in srgb,var(--accent) 20%,transparent)}
+    }
+    @media (max-width:359px) {
+      & .directoryLinks {gap:9px}
+      & .directoryLinks .more {font-size:12px}
+      & .drive strong {font-size:15px}
+    }
+  }
+  html:is([data-design=a],[data-design=c]):not([data-design=old]) body.studio main #drives {
+    --left:55px;--right:35px;--icon:26px;
+    & .driveGrid {background:var(--paper);border-radius:17px;backdrop-filter:blur(14px)}
+    & .drive {
+      padding:12px var(--right) 12px var(--left);min-height:var(--row-height)
+    }
+    & .drive + .drive:before {
+      content:"";height:1px;position:absolute;top:0;left:var(--left);right:14px;
+      background:var(--rule)
+    }
+    & .drive .openDrive i {position:absolute;left:15px;top:50%;transform:translateY(-50%)}
+    & .openDrive>svg {position:absolute;top:50%;right:14px;transform:translateY(-50%)}
+    & .drive:has(.copy) {flex-direction:row;justify-content:space-between;align-items:center;gap:5px;padding:8px 11px 8px var(--left)}
+    & .drive:has(.copy) .openDrive>svg {display:none}
+    & .drive .copy {max-width:46%}
+    @media (max-width:359px) {
+      --left:44px;--right:26px;--icon:23px;
+      & .drive .openDrive i {left:10px}
+      & .openDrive>svg {right:8px}
+      & .drive .copy {padding-inline:5px}
+    }
+  }
+
+  /* A. One film jacket above five quieter entries. */
+  html[data-design=a]:not([data-design=old]) body.studio main #drives {
+    --row-height:64px;
+    & .driveGrid {background:color-mix(in srgb,var(--panel,var(--surface)) 72%,transparent);box-shadow:inset 0 0 0 1px var(--rule)}
+    & .drive .openDrive i {color:color-mix(in srgb,var(--tone) 75%,var(--txt))}
+    & .hole {fill:var(--panel,var(--surface))}
+    & .kit {--tone:#f3bf7c}
+    & .pack {--tone:#a6abfa}
+    & .models {--tone:#7bd9c6}
+    & .prompts {--tone:#fbab92}
+    & .agent {--tone:#93c9fb}
+    & .clip+.drive:before {content:none}
+    & .drive.clip {
+      flex-direction:column;align-items:flex-start;justify-content:center;
+      padding:17px 41% 13px 19px;min-height:clamp(119px,34vw,171px);
+      gap:3px;overflow:hidden;border-radius:17px;
+      background:#0a1b30;--digit:#fff;--soft:#c9dcff2b;--secondary:#e0ecff;
+    }
+    & .drive.clip:before {
+      content:"";position:absolute;inset:0;height:auto;z-index:-1;
+      background:linear-gradient(90deg,#00132a85,#00132a46 43%,transparent 70%),url("feature.webp") center center / cover;
+      filter:var(--grade,none)
+    }
+    & .drive.clip .openDrive:after {border-radius:17px;box-shadow:inset 0 0 0 1px #ffffff2b}
+    & .drive.clip .openDrive {gap:6px;flex-wrap:wrap}
+    & .drive.clip .openDrive i {position:static;transform:none;color:#ffe2b7;width:22px;height:22px}
+    & .drive.clip strong {color:#fff;font-size:clamp(17px,4.8vw,22px);font-weight:660;text-shadow:0 1px 4px #071425}
+    & .drive.clip .copy {max-width:100%;padding-inline:10px;--soft:#afcbff32}
+    & .drive.clip .copy:before {inset:5px 0;box-shadow:inset 0 0 0 1px #c2dfff26}
+    @media (max-width:359px) {
+      & .drive.clip {padding-inline:13px 40%}
+    }
+  }
+  html[data-theme=black-gold][data-design=a] #drives {--grade:sepia(.76) saturate(.99)}
+  html[data-theme=dark-gold][data-design=a] #drives {--grade:hue-rotate(-21deg) saturate(.8)}
+  /* B. Two covers, a pair of wide index entries, and two covers.
+     The illustrated marks share one locally stored 2 by 3 print sheet. */
+  html[data-design=b]:not([data-design=old]) body.studio main #drives {
+    & .driveGrid {
+      grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;
+      background:linear-gradient(0deg,transparent,var(--paper) 20%,var(--paper) 75%,transparent);
+      margin-inline:-8px;padding-inline:8px
+    }
+    & .drive {display:flex;flex-direction:column;justify-content:flex-start;gap:0}
+    & .drive .openDrive {width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+    & .drive .openDrive>svg {display:none}
+    & .drive .openDrive i {
+      width:100%;height:auto;aspect-ratio:1.5;border-radius:11px;position:relative;
+      overflow:hidden;background:var(--soft)
+    }
+    & .print {
+      display:block;position:absolute;inset:-.8%;background:url("sheet.webp") var(--x,0%) var(--y,0%) / 200% 300%;
+      filter:saturate(.72) brightness(.93)
+    }
+    & .drive strong {font-size:16px;line-height:1.42}
+    & .drive .copy {padding:0 5px 0 0;margin:0;gap:7px}
+    & .drive .copy:before {background:none}
+    & .drive .copy svg {width:16px;height:16px}
+    & .kit,& .models,& .agent {--x:100%}
+    & .pack,& .models {
+      --print-w:clamp(94px,28vw,149px);--y:50%;
+      grid-column:1/-1;position:relative;
+      padding:11px 24px 11px calc(var(--print-w) + 15px);
+      justify-content:center;min-height:calc(var(--print-w) / 1.5 + 22px);
+      border-top:1px solid var(--rule)
+    }
+    & .drive:is(.pack,.models) .openDrive i {
+      position:absolute;left:0;top:50%;transform:translateY(-50%);
+      width:var(--print-w);aspect-ratio:1.5;border-radius:8px
+    }
+    & .drive:is(.pack,.models) .openDrive>svg {display:block;right:1px;top:50%;transform:translateY(-50%)}
+    & .pack {margin-top:3px}
+    & .models {border-bottom:1px solid var(--rule);margin-bottom:14px}
+    & .prompts,& .agent {--y:100%}
+    @media (max-width:359px) {
+      & .driveGrid {column-gap:10px}
+      & .drive strong {font-size:14px}
+      & .drive:is(.pack,.models) {padding-right:0;padding-left:calc(var(--print-w) + 10px)}
+      & .drive:is(.pack,.models) .openDrive>svg {display:none}
+    }
+  }
+  /* C. Continuous rules. No individual card backgrounds or framing. */
+  html[data-design=c]:not([data-design=old]) body.studio main #drives {
+    --left:40px;--right:24px;--icon:22px;--row-height:59px;
+    & .driveGrid {
+      background:linear-gradient(90deg, transparent,var(--paper) 5%,var(--paper) 95%, transparent);
+      margin-inline:calc(-1 * var(--pad,16px));padding-inline:var(--pad,16px);border-radius:0;backdrop-filter:none;
+      border-block:1px solid var(--rule)
+    }
+    & .drive .openDrive i {color:var(--digit);left:3px}
+    & .drive .openDrive>svg {width:14px;height:14px;right:4px}
+    & .drive .openDrive strong {font-weight:550;font-size:15.5px}
+    & .drive+.drive:before {left:var(--left);right:3px}
+    & .drive:has(.copy) {padding-right:0}
+    & .drive .copy {padding-inline:5px;gap:8px}
+    & .drive .copy:before {background:transparent}
+    & .drive .copy b {font-size:14px}
+    & .drive .copy svg {width:16px;height:16px}
+    & .drive small {color:var(--muted)}
+    & .drive:is(.models,.prompts) {
+      flex-direction:row;flex-wrap:wrap;justify-content:space-between;
+      align-items:center;gap:1px 8px
+    }
+    & .drive:is(.models,.prompts) small {margin:0}
+    @media (max-width:359px) {
+      --left:33px;--icon:21px;
+      & .drive .openDrive strong {font-size:14.5px}
+      & .drive .copy {gap:5px}
+    }
+  }
+  html:is([data-theme^=light],[data-theme=kimi])[data-design] body.studio main #drives .drive:not(.clip) {
+    --digit:var(--txt);--tone:var(--accent)
+  }
+  @media (prefers-reduced-transparency:reduce) {
+    html[data-design]:not([data-design=old]) body.studio main #drives .driveGrid {background:var(--panel,var(--surface));backdrop-filter:none}
+  }
+  @media (forced-colors:active) {
+    html[data-design]:not([data-design=old]) body.studio main #drives {
+      & .driveGrid {background:Canvas}
+      & .drive .copy {border:1px solid ButtonText}
+      & .drive .openDrive i {color:LinkText}
+      & .drive .openDrive .hole {fill:Canvas}
+    }
+  }
+}
+@media (min-width:360px) and (max-width:560px) {
+  html[data-design=c]:lang(zh) body.studio main #drives .drive.pack {
+    display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:5px;
+    align-items:center;padding-block:11px;
+    & .openDrive {grid-row:1/3}
+    & small {text-align:right;margin-top:0}
+  }
+}
+@media (max-width:560px) {
+  html[data-theme=black-gold][data-design=a] body.studio main #drives .drive.clip .copy {--soft:#ffe5bb21;--secondary:#fff1d5}
+  html[data-design=b] body.studio main #drives .drive .copy {line-height:1.4}
+}

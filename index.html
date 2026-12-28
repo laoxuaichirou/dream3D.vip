@@ -1,871 +1,193 @@
-<!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark-gold">
+<!doctype html>
+<html data-cinema="home" data-echo="home" lang="zh-CN" data-theme="dark-blue" data-palette="echo" data-wide data-suite data-mark="night" data-logos="main">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>GaryAIGC · AI 全栈创作与分享</title>
-<style>
-:root{
-  --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
-  --ease:cubic-bezier(0.16,1,0.3,1);--transition:0.3s var(--ease);
-  --radius:16px;--nav-height:64px;
-}
-[data-theme="dark-gold"]{
-  --bg:#0a0a0f;--bg-card:#101017;--bg-panel:rgba(16,16,23,0.6);
-  --border:rgba(200,164,92,0.15);--border-hover:rgba(200,164,92,0.4);
-  --text:#ececf2;--text-dim:#9a9ab0;--text-muted:#5f5f78;
-  --accent:#c8a45c;--accent-strong:#e8c97a;--accent-glow:rgba(200,164,92,0.1);
-  --gradient:linear-gradient(135deg,#c8a45c,#e8c97a);
-  --nav-bg:rgba(10,10,15,0.85);--nav-border:rgba(255,255,255,0.07);
-  --live:#5fd68a;--soon:#6a6a80;
-  --hero-veil:linear-gradient(180deg,rgba(10,10,15,0.5),rgba(10,10,15,0.4) 45%,rgba(10,10,15,0.93) 95%);
-  --hero-inner:radial-gradient(ellipse at 50% 30%,rgba(200,164,92,0.07) 0%,transparent 60%);
-  --shadow:0 14px 40px rgba(0,0,0,0.4);
-}
-[data-theme="dark-blue"]{
-  --bg:#060b14;--bg-card:#0c1220;--bg-panel:rgba(12,18,32,0.6);
-  --border:rgba(56,139,253,0.15);--border-hover:rgba(56,139,253,0.4);
-  --text:#e2e8f4;--text-dim:#8298b4;--text-muted:#4e5f7d;
-  --accent:#388bfd;--accent-strong:#79c0ff;--accent-glow:rgba(56,139,253,0.1);
-  --gradient:linear-gradient(135deg,#388bfd,#79c0ff);
-  --nav-bg:rgba(6,11,20,0.85);--nav-border:rgba(255,255,255,0.07);
-  --live:#5fd68a;--soon:#5a6a84;
-  --hero-veil:linear-gradient(180deg,rgba(6,11,20,0.55),rgba(6,11,20,0.42) 45%,rgba(6,11,20,0.94) 95%);
-  --hero-inner:radial-gradient(ellipse at 50% 30%,rgba(56,139,253,0.07) 0%,transparent 60%);
-  --shadow:0 14px 40px rgba(0,0,0,0.4);
-}
-[data-theme="dark-purple"]{
-  --bg:#0e0a17;--bg-card:#141021;--bg-panel:rgba(20,16,33,0.6);
-  --border:rgba(168,130,255,0.15);--border-hover:rgba(168,130,255,0.4);
-  --text:#ebe2fa;--text-dim:#a08ec2;--text-muted:#615080;
-  --accent:#a882ff;--accent-strong:#d4b8ff;--accent-glow:rgba(168,130,255,0.1);
-  --gradient:linear-gradient(135deg,#a882ff,#d4b8ff);
-  --nav-bg:rgba(14,10,23,0.85);--nav-border:rgba(255,255,255,0.07);
-  --live:#5fd68a;--soon:#6a5c84;
-  --hero-veil:linear-gradient(180deg,rgba(14,10,23,0.55),rgba(14,10,23,0.42) 45%,rgba(14,10,23,0.94) 95%);
-  --hero-inner:radial-gradient(ellipse at 50% 30%,rgba(168,130,255,0.07) 0%,transparent 60%);
-  --shadow:0 14px 40px rgba(0,0,0,0.4);
-}
-[data-theme="kimi"]{
-  --bg:#f4f6fc;--bg-card:#ffffff;--bg-panel:rgba(255,255,255,0.88);
-  --border:rgba(99,102,241,0.14);--border-hover:rgba(99,102,241,0.35);
-  --text:#1a1a2e;--text-dim:#5a5d7a;--text-muted:#9498b4;
-  --accent:#6366f1;--accent-strong:#4f46e5;--accent-glow:rgba(99,102,241,0.08);
-  --gradient:linear-gradient(135deg,#6366f1,#8b5cf6);
-  --nav-bg:rgba(244,246,252,0.88);--nav-border:rgba(0,0,0,0.07);
-  --live:#10b981;--soon:#9498b4;
-  --hero-veil:linear-gradient(180deg,rgba(244,246,252,0.74),rgba(244,246,252,0.56) 45%,rgba(244,246,252,0.96) 95%);
-  --hero-inner:radial-gradient(ellipse at 50% 30%,rgba(99,102,241,0.07) 0%,transparent 60%);
-  --shadow:0 14px 36px rgba(80,80,150,0.1);
-}
-[data-theme="light-warm"]{
-  --bg:#faf7f2;--bg-card:#ffffff;--bg-panel:rgba(255,255,255,0.85);
-  --border:rgba(150,110,55,0.18);--border-hover:rgba(150,110,55,0.42);
-  --text:#2b2822;--text-dim:#7c7263;--text-muted:#a2947f;
-  --accent:#a87c3e;--accent-strong:#8a6030;--accent-glow:rgba(168,124,62,0.09);
-  --gradient:linear-gradient(135deg,#a87c3e,#c8a05e);
-  --nav-bg:rgba(250,247,242,0.88);--nav-border:rgba(0,0,0,0.08);
-  --live:#2a8a4a;--soon:#9a8f7c;
-  --hero-veil:linear-gradient(180deg,rgba(250,247,242,0.72),rgba(250,247,242,0.56) 45%,rgba(250,247,242,0.96) 95%);
-  --hero-inner:radial-gradient(ellipse at 50% 30%,rgba(168,124,62,0.08) 0%,transparent 60%);
-  --shadow:0 14px 36px rgba(90,70,40,0.12);
-}
-[data-theme="light-cool"]{
-  --bg:#f5f7fa;--bg-card:#ffffff;--bg-panel:rgba(255,255,255,0.85);
-  --border:rgba(50,105,180,0.16);--border-hover:rgba(50,105,180,0.38);
-  --text:#1b2536;--text-dim:#5c6c84;--text-muted:#8c9cb4;
-  --accent:#2f6cbd;--accent-strong:#255aa0;--accent-glow:rgba(47,108,189,0.08);
-  --gradient:linear-gradient(135deg,#2f6cbd,#4f8ad8);
-  --nav-bg:rgba(245,247,250,0.88);--nav-border:rgba(0,0,0,0.08);
-  --live:#2a8a4a;--soon:#8494aa;
-  --hero-veil:linear-gradient(180deg,rgba(245,247,250,0.74),rgba(245,247,250,0.56) 45%,rgba(245,247,250,0.96) 95%);
-  --hero-inner:radial-gradient(ellipse at 50% 30%,rgba(47,108,189,0.08) 0%,transparent 60%);
-  --shadow:0 14px 36px rgba(40,70,120,0.1);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;
-  -webkit-font-smoothing:antialiased;height:100vh;display:flex;flex-direction:column;overflow:hidden}
-/* 桌面壳布局：html 也禁滚，内容用内部容器滚动 */
-@media (min-width:1024px){ html{overflow:hidden} }
-a{color:inherit;text-decoration:none}
-::selection{background:var(--accent-glow)}
-::-webkit-scrollbar{width:5px}
-::-webkit-scrollbar-thumb{background:var(--text-muted);border-radius:3px}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gary Studio · GaryAIGC</title>
+<meta name="description" content="Gary 的 AI 创作笔记。查找视频配套网盘、创作平台福利、模型实测、图文教程与创作工具。">
+<script>
+try {
+  document.documentElement.dataset.motif = new URLSearchParams(location.search).get('motif')==='silk'?'silk':'objects';
+  const themes = ['black-gold','dark-gold','dark-blue','dark-purple','kimi','light-warm','light-cool'];
+  const saved = [localStorage.getItem('gary-ui-theme'),localStorage.getItem('gary-theme')].find(t=>themes.includes(t));
+  const qs = new URLSearchParams(location.search);
+  const preview = {gold:'black-gold',blue:'dark-blue',lime:'dark-gold'}[qs.get('preview')];
+  if (typeof preview === 'string' || saved) document.documentElement.dataset.theme = typeof preview==='string'?preview:saved;
+} catch (_) {}
+</script>
+<link rel="stylesheet" href="site-design.css?v=2">
+<link rel="stylesheet" href="home/style.css?v=421d0bd63e18">
+<link rel="stylesheet" href="home/atmosphere.css?v=930074c0a7e1">
+<link rel="stylesheet" href="home/studio-color.css?v=171e7052838b">
+<link rel="stylesheet" href="home/portrait.css?v=294ebd7ac9a1">
+<link rel="stylesheet" href="home/drives.css?v=c815c745a351">
+<link rel="stylesheet" href="home/edition.css?v=a0e7edbbcb30">
+<link rel="stylesheet" href="home/type.css?v=3f9edd4380a7">
+<link rel="stylesheet" href="art/brand.css?v=f23fdd4a21d1">
 
-.hero-bg{position:fixed;inset:0;z-index:0;pointer-events:none}
-.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:0.5}
-.hero-bg::after{content:"";position:absolute;inset:0;background:var(--hero-veil)}
-body>*:not(.hero-bg):not(.nav){position:relative;z-index:1}
 
-/* ===== 顶部导航 ===== */
-.nav{height:var(--nav-height);flex-shrink:0;display:flex;align-items:center;justify-content:space-between;
-  padding:0 26px;background:var(--nav-bg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  border-bottom:1px solid var(--nav-border);z-index:100}
-.nav-brand{display:flex;align-items:baseline;gap:10px;cursor:pointer;flex-shrink:0}
-.nav-logo{font-size:20px;font-weight:800;letter-spacing:-0.5px;background:var(--gradient);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.nav-slogan{font-size:13px;color:var(--text-muted);letter-spacing:1px}
-.nav-links{display:flex;gap:22px}
-.nav-link{font-size:16px;color:var(--text-dim);font-weight:500;transition:color var(--transition);white-space:nowrap}
-.nav-link:hover{color:var(--accent)}
-.nav-right{display:flex;gap:8px}
-.nav-item{position:relative}
-.nav-btn{display:flex;align-items:center;gap:5px;padding:7px 14px;border-radius:999px;
-  font-size:13px;font-weight:500;color:var(--text-dim);cursor:pointer;border:1px solid var(--border);
-  background:transparent;transition:all var(--transition);white-space:nowrap;font-family:var(--font)}
-.nav-btn:hover,.nav-item.open .nav-btn{color:var(--text);border-color:var(--border-hover)}
-.nav-btn .caret{font-size:9px;opacity:0.6;transition:transform var(--transition)}
-.nav-item:hover .caret,.nav-item.open .caret{transform:rotate(180deg)}
-.drop-panel{position:absolute;top:calc(100% + 10px);right:0;min-width:160px;background:var(--bg-card);
-  border:1px solid var(--border);border-radius:14px;padding:8px;opacity:0;visibility:hidden;
-  transition:all 0.22s var(--ease);z-index:200;box-shadow:0 16px 44px rgba(0,0,0,0.4)}
-.nav-links .drop-panel{right:auto;left:0}
-.nav-item:hover .drop-panel,.nav-item.open .drop-panel{opacity:1;visibility:visible}
-.drop-link{display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:9px 12px;border-radius:9px;font-size:13px;color:var(--text-dim);cursor:pointer;transition:all var(--transition)}
-.drop-link:hover{background:var(--accent-glow);color:var(--text)}
-.drop-link.hot{background:linear-gradient(135deg,var(--accent-glow),rgba(168,130,255,0.04));border:1px solid var(--border-hover);color:var(--accent-strong);font-weight:600}
-.drop-link.hot:hover{background:var(--accent-glow);color:var(--accent)}
-.hot-badge{font-size:10px;font-weight:700;line-height:1;padding:3px 7px;border-radius:999px;background:var(--gradient);color:#fff;letter-spacing:0.3px;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.18)}
 
-/* ===== 主体三栏（窄边栏 + 大舞台 + 信息简报） ===== */
-.stage{flex:1;min-height:0;display:grid;grid-template-columns:minmax(270px,320px) minmax(0,1fr) 268px;gap:20px;padding:18px 24px 20px}
 
-/* ===== 左：5 个分类卡（含子分类） ===== */
-.cat-col{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding-right:2px}
-.panel-label{font-size:14px;font-weight:700;letter-spacing:1.5px;color:var(--text-muted);
-  text-transform:uppercase;display:flex;align-items:center;gap:8px;flex:none}
-.panel-label::after{content:"";flex:1;height:1px;background:var(--border)}
-.cat-card{background:var(--bg-panel);border:1px solid var(--border);border-radius:var(--radius);
-  padding:18px 18px 16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  transition:border-color var(--transition);flex-shrink:0;
-  display:flex;flex-direction:column;justify-content:center}
-.cat-card:hover{border-color:var(--border-hover)}
-.cat-head{display:flex;align-items:center;gap:11px;padding-bottom:10px;margin-bottom:10px;
-  border-bottom:1px solid var(--border);flex:none}
-.cat-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;
-  background:var(--accent-glow);border:1px solid var(--border);color:var(--accent-strong);flex-shrink:0}
-.cat-icon svg{width:21px;height:21px}
-.cat-title{font-size:20px;font-weight:800;letter-spacing:-0.2px}
-.cat-desc{font-size:13px;color:var(--text-muted)}
-.cat-go{margin-left:auto;font-size:14px;color:var(--text-muted);transition:all var(--transition)}
-.cat-card:hover .cat-go{color:var(--accent);transform:translateX(3px)}
-.sub-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;align-content:center}
-.sub-link{font-size:15px;color:var(--text-dim);display:flex;align-items:center;gap:7px;
-  padding:5px 8px;border-radius:7px;transition:all var(--transition);flex:none}
-.sub-link::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:0.55;flex-shrink:0}
-.sub-link.hot{color:var(--accent-strong);font-weight:700;background:var(--accent-glow);border:1px solid var(--border-hover)}
-.sub-link.hot::before{content:"🔥";width:auto;height:auto;border-radius:0;background:none;opacity:1;font-size:12px;animation:pulse-hot 2s ease-in-out infinite}
-@keyframes pulse-hot{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
-.sub-link.hot .hot-badge{margin-left:auto;font-size:9px;font-weight:700;line-height:1;padding:2px 6px;border-radius:999px;background:var(--gradient);color:#fff;letter-spacing:0.3px;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.18)}
-.sub-link:hover{color:var(--accent-strong);background:var(--accent-glow)}
+<link rel="stylesheet" href="art/plates.css?v=f7b928ec57b3">
+<link rel="stylesheet" href="art/sections.css?v=743ae75bcca8">
+<link rel="stylesheet" href="art/harmony.css?v=f998228be784">
 
-/* ===== 右：超大 hero 面板 + 底部工具条 ===== */
-.main-col{min-height:0;display:flex;flex-direction:column;gap:16px;overflow-y:auto}
-.hero-panel{flex:1;min-height:460px;background:var(--bg-panel);border:1px solid var(--border);
-  border-radius:20px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  background-image:var(--hero-inner);display:flex;flex-direction:column;
-  align-items:center;justify-content:center;text-align:center;padding:40px 24px;position:relative;overflow:hidden}
-.hero-panel::before{content:"";position:absolute;inset:-30%;z-index:0;pointer-events:none;
-  background:radial-gradient(circle at 30% 40%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 42%),
-             radial-gradient(circle at 72% 62%,color-mix(in srgb,var(--accent) 6%,transparent),transparent 46%);
-  animation:heroDrift 16s ease-in-out infinite alternate}
-@keyframes heroDrift{to{transform:translate(4%,3%) rotate(3deg)}}
-.hero-panel::after{content:"GARY STUDIO";position:absolute;inset:0;z-index:0;
-  display:flex;align-items:center;justify-content:center;pointer-events:none;white-space:nowrap;
-  font-size:clamp(100px,15vw,230px);font-weight:900;letter-spacing:2px;color:var(--text);opacity:0.028}
-.hero-panel>*{position:relative;z-index:1}
-.hero-stats{display:flex;align-items:center;gap:18px;margin-top:36px;font-size:14.5px;
-  font-weight:600;color:var(--text-muted);flex-wrap:wrap;justify-content:center}
-.hero-stats i{width:3px;height:3px;border-radius:50%;background:var(--text-muted);opacity:0.55}
-.hero-title{font-size:clamp(48px,6.5vw,92px);font-weight:900;letter-spacing:-3px;line-height:1.03;
-  background:var(--gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hero-sub{font-size:clamp(17px,2vw,24px);font-weight:600;color:var(--text-dim);margin-top:14px;letter-spacing:1.5px}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:13px;font-weight:600;
-  color:var(--live);background:color-mix(in srgb,var(--live) 10%,transparent);
-  border:1px solid color-mix(in srgb,var(--live) 28%,transparent);padding:6px 16px;border-radius:20px}
-.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--live);animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{50%{opacity:0.35}}
-
-/* hero 内媒体文字链接 */
-.hero-media{display:flex;align-items:center;gap:14px;margin-top:36px;flex-wrap:wrap;justify-content:center}
-.hm-link{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:600;
-  color:var(--text-dim);padding:10px 22px;border-radius:999px;border:1px solid var(--border);
-  background:transparent;cursor:pointer;transition:all var(--transition);font-family:var(--font)}
-.hm-link svg{width:16px;height:16px}
-.hm-link:hover{color:var(--accent-strong);border-color:var(--border-hover);background:var(--accent-glow);
-  transform:translateY(-2px)}
-.hm-sep{color:var(--text-muted);opacity:0.5;font-size:12px}
-
-/* 底部工具条 */
-.tools-strip{flex-shrink:0}
-.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.sec-title{font-size:13px;font-weight:700;letter-spacing:2px;color:var(--text-muted);white-space:nowrap}
-.sec-line{flex:1;height:1px;background:var(--border)}
-.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.tool-card{background:var(--bg-panel);border:1px solid var(--border);border-radius:var(--radius);
-  padding:20px 20px 18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  transition:transform var(--transition),border-color var(--transition),box-shadow var(--transition);
-  display:flex;flex-direction:column;position:relative}
-.tool-num{position:absolute;top:14px;right:18px;font-size:28px;font-weight:900;
-  color:var(--text-muted);opacity:0.3;line-height:1;pointer-events:none}
-a.tool-card:hover{border-color:var(--border-hover);transform:translateY(-3px);box-shadow:var(--shadow)}
-.tool-card.soon{opacity:0.55;cursor:default}
-.tool-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.tool-icon{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;
-  background:var(--accent-glow);border:1px solid var(--border);color:var(--accent-strong);flex-shrink:0}
-.tool-icon svg{width:22px;height:22px}
-.tool-name{font-size:19px;font-weight:800;letter-spacing:-0.2px}
-.tool-cn{font-size:13.5px;font-weight:600;color:var(--accent-strong);display:block;white-space:nowrap}
-.tool-tag{font-size:14.5px;color:var(--text-muted);line-height:1.5;flex:1}
-.tool-status{font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px}
-.st{display:inline-flex;align-items:center;gap:5px}
-.st::before{content:"";width:6px;height:6px;border-radius:50%}
-.st.live{color:var(--live)}.st.live::before{background:var(--live)}
-.st.soon{color:var(--soon)}.st.soon::before{background:var(--soon)}
-.st-sep{color:var(--text-muted);opacity:0.5}
-
-/* ===== 右缘打赏竖条 + 弹窗 ===== */
-.donate-strip{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:90;
-  writing-mode:vertical-rl;padding:16px 8px;font-size:13px;letter-spacing:3px;cursor:pointer;
-  color:var(--accent);background:var(--bg-card);border:1px solid var(--border);border-right:none;
-  border-radius:10px 0 0 10px;transition:all var(--transition)}
-.donate-strip:hover{color:var(--accent-strong);border-color:var(--border-hover);padding-right:12px}
-
-/* ===== 右：信息简报栏（2026-08-10 新增） ===== */
-.brief-col{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:2px}
-.brief-panel{background:var(--bg-panel);border:1px solid var(--border);border-radius:var(--radius);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:16px 14px 10px;
-  transition:border-color var(--transition)}
-.brief-panel:hover{border-color:var(--border-hover)}
-.brief-title{display:flex;align-items:center;gap:8px;color:var(--accent-strong);
-  font-size:13px;font-weight:800;margin-bottom:6px;letter-spacing:2px}
-.brief-title::after{content:"";flex:1;height:1px;background:var(--border)}
-.brief-list{display:flex;flex-direction:column}
-.brief-item{display:flex;gap:10px;padding:10px 6px;border-radius:9px;cursor:pointer;
-  border-bottom:1px solid var(--border);transition:background var(--transition)}
-.brief-item:last-child{border-bottom:none}
-.brief-item:hover{background:var(--accent-glow)}
-.brief-item .date{color:var(--accent);font-size:10px;flex:0 0 42px;padding-top:2px;
-  font-weight:700;letter-spacing:.03em;font-variant-numeric:tabular-nums}
-.brief-item .txt{color:var(--text-dim);font-size:12px;line-height:1.6}
-.brief-item .txt b{color:var(--text);font-weight:600}
-.brief-item .txt .tag{display:inline-block;background:var(--accent-glow);border:1px solid var(--border);
-  color:var(--accent-strong);font-size:9px;padding:0 6px;border-radius:4px;margin-left:6px;
-  letter-spacing:.06em;vertical-align:middle}
-.brief-more{display:block;text-align:center;color:var(--accent);font-size:12px;text-decoration:none;
-  padding:10px 0 4px;margin-top:4px;border-top:1px solid var(--border);
-  letter-spacing:2px;transition:color var(--transition)}
-.brief-more:hover{color:var(--accent-strong)}
-.brief-loading{color:var(--text-muted);font-size:11px;text-align:center;padding:14px 0}
-.modal-mask{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);
-  display:none;align-items:center;justify-content:center;padding:20px}
-.modal-mask.show{display:flex}
-.modal-card{background:var(--bg-card);border:1px solid var(--border-hover);border-radius:20px;
-  padding:28px;max-width:520px;width:100%;text-align:center;box-shadow:var(--shadow)}
-.modal-title{font-size:20px;font-weight:800;margin-bottom:6px}
-.modal-desc{font-size:13px;color:var(--text-dim);margin-bottom:18px}
-.modal-qr{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-.modal-qr img{width:168px;aspect-ratio:3/4;height:auto;object-fit:contain;background:#fff;
-  padding:8px;border-radius:12px;border:1px solid var(--border)}
-.modal-qr .qr-box{width:168px;aspect-ratio:3/4;height:auto;border-radius:12px;border:1.5px dashed var(--border);
-  display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--text-muted);
-  line-height:1.6;padding:10px}
-.modal-close{margin-top:18px;padding:9px 26px;border-radius:20px;font-size:13px;font-weight:600;
-  border:1px solid var(--accent);background:var(--accent-glow);color:var(--accent);cursor:pointer;
-  transition:all var(--transition);font-family:var(--font)}
-.modal-close:hover{background:var(--accent);color:var(--bg)}
-
-/* 载入渐入 + 分类卡金色侧条 */
-@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.cat-card,.hero-panel,.tool-card{animation:riseIn 0.55s var(--ease) both}
-.cat-card:nth-of-type(1){animation-delay:0.03s}.cat-card:nth-of-type(2){animation-delay:0.08s}
-.cat-card:nth-of-type(3){animation-delay:0.13s}.cat-card:nth-of-type(4){animation-delay:0.18s}
-.cat-card:nth-of-type(5){animation-delay:0.23s}
-.tool-card:nth-child(2){animation-delay:0.06s}.tool-card:nth-child(3){animation-delay:0.12s}
-.tool-card:nth-child(4){animation-delay:0.18s}.tool-card:nth-child(5){animation-delay:0.24s}
-.cat-card{position:relative;overflow:hidden}
-.cat-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
-  background:var(--gradient);opacity:0;transition:opacity var(--transition)}
-.cat-card:hover::before{opacity:1}
-
-@media (max-width:1279px){
-  .tools-grid{grid-template-columns:repeat(2,1fr)}
-}
-/* 中屏：简报栏收窄（1100-1279） */
-@media (max-width:1279px) and (min-width:1024px){
-  .stage{grid-template-columns:minmax(230px,260px) minmax(0,1fr) 230px;gap:14px;padding:14px 16px 16px}
-  .cat-card{padding:14px 16px 12px}
-  .cat-icon{width:36px;height:36px}
-  .cat-title{font-size:17px}
-  .sub-link{font-size:13px}
-  .hero-panel{padding:32px 20px}
-}
-@media (max-width:1023px){
-  body{overflow:auto;height:auto}
-  .stage{grid-template-columns:1fr;padding:14px}
-  .cat-col{overflow:visible}
-  .main-col{overflow:visible}
-  .hero-panel{min-height:52vh}
-  .nav-links{display:none}
-  .nav-slogan{display:none}
-  .brief-col{overflow:visible;order:5}
-  .brief-panel{position:static}
-  .brief-list{display:grid;grid-template-columns:repeat(2,1fr);gap:0 16px}
-  .tools-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media (max-width:640px){
-  .tools-grid{grid-template-columns:1fr}
-  .donate-strip{display:none}
-  .modal-qr img,.modal-qr .qr-box{width:130px}
-}
-@media (max-width:420px){
-  .cat-col{grid-template-columns:1fr}
-  .hero-panel .hero-media{gap:8px}
-  .hm-link{padding:8px 14px;font-size:14px}
-  .nav{padding:0 14px}
-}
-@media (prefers-reduced-motion:reduce){.hero-badge .dot{animation:none}.hero-panel::before{animation:none}}
-</style>
-<script>try{var t=localStorage.getItem("gary-theme");if(!t||["dark-gold","dark-blue","dark-purple","kimi","light-warm","light-cool"].indexOf(t)<0||t.indexOf("light-")===0)t="dark-gold";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","dark-gold")}</script>
-  <link rel="stylesheet" href="site-design.css?v=2">
-</head>
-<body>
-
-<div class="hero-bg"><img src="hero-bg.jpg" alt=""></div>
-
-<!-- ===== 顶部导航 ===== -->
-<header class="nav">
-  <div class="nav-brand" onclick="location.href='index.html'">
-    <span class="nav-logo">GaryAIGC</span>
-    <span class="nav-slogan" data-i18n="slogan">AI 让梦想发光</span>
-  </div>
-  <nav class="nav-links">
-    <div class="nav-item">
-      <a href="index.html" class="nav-link" data-i18n="nav_create">AI创作</a>
-      <div class="drop-panel">
-        <a class="drop-link" href="https://123skills.apps.vibex.cn/?inviteCode=cn-v1085" target="_blank" rel="noopener" data-i18n="sub_c1">Skills</a>
-        <a class="drop-link" href="https://gary-image.apps.vibex.cn/?inviteCode=cn-v1085" target="_blank" rel="noopener" data-i18n="sub_c2">绘画</a>
-        <a class="drop-link" href="#tools" data-i18n="sub_c3">视频</a>
-        <a class="drop-link" href="https://garyframe.apps.vibex.cn/?inviteCode=cn-v1085" target="_blank" rel="noopener" data-i18n="sub_c4">解析视频</a>
+        <link rel="stylesheet" href="art/colour.css?v=e14022935b68">
+<link rel="stylesheet" href="art/echo.css?v=7c6b0df16496">
+<link rel="stylesheet" href="art/atelier.css?v=110adb98263b">
+<link rel="stylesheet" href="art/cinema.css?v=cb241a16e9dc">
+<link rel="stylesheet" href="art/prism.css?v=37d19182ce8b">
+<link rel="stylesheet" href="art/studio-navigation.css?v=99bb6fecdd2e">
+<link rel="stylesheet" href="art/rh-invite.css?v=3d3644dc42f1"></head>
+<body class="studio">
+<div class="sky" aria-hidden="true"></div>
+<main id="ds-main" tabindex="-1">
+  <section class="spotlight" aria-labelledby="slideTitle" >
+    <div class="art" aria-hidden="true"><img id="heroImage" fetchpriority="high" alt=""></div>
+    <div class="heroCopy">
+      <div class="signature" lang="en">GARY STUDIO</div>
+      <div aria-live="polite" aria-atomic="true">
+        <h1 id="slideTitle">视频配套资源库</h1>
+        <p id="slideDesc">跟着教程找文件。素材、工具包、模型和提示词，都在这里。</p>
       </div>
+      <div id="heroActions"></div>
     </div>
-    <div class="nav-item">
-      <a href="benefits.html" class="nav-link" data-i18n="nav_benefits">AI福利</a>
-      <div class="drop-panel">
-        <a class="drop-link" href="benefits.html" data-i18n="sub_b1">无限画布</a>
-        <a class="drop-link hot" href="benefits.html"><span data-i18n="sub_b2">API 平台</span><span class="hot-badge" data-i18n="tag_hot">热门</span></a>
-        <a class="drop-link" href="benefits.html" data-i18n="sub_b3">云端算力</a>
-        <a class="drop-link" href="benefits.html" data-i18n="sub_b4">AI 音乐</a>
-        <a class="drop-link" href="benefits.html" data-i18n="sub_b5">海外镜像</a>
-        <a class="drop-link" href="benefits.html#sidejob" data-i18n="sub_b6">副业赚钱</a>
-      </div>
-    </div>
-    <div class="nav-item">
-      <a href="knowledge.html" class="nav-link" data-i18n="nav_knowledge">知识库文档</a>
-      <div class="drop-panel">
-        <a class="drop-link" href="knowledge.html" data-i18n="sub_k1">AI 绘画</a>
-        <a class="drop-link" href="videos.html#ai-video" data-i18n="sub_k2">AI 视频</a>
-        <a class="drop-link" href="videos.html#comfyui">ComfyUI</a>
-        <a class="drop-link" href="knowledge.html" data-i18n="sub_k4">AI Coding</a>
-      </div>
-    </div>
-    <div class="nav-item">
-      <a href="resources.html" class="nav-link" data-i18n="nav_resources">资源库</a>
-      <div class="drop-panel">
-        <a class="drop-link" href="resources.html" data-i18n="sub_r1">整合包</a>
-        <a class="drop-link" href="resources.html" data-i18n="sub_r2">模型</a>
-        <a class="drop-link" href="resources.html" data-i18n="sub_r3">资源合集</a>
-      </div>
-    </div>
-    <div class="nav-item">
-      <a href="community.html" class="nav-link" data-i18n="nav_community">社区</a>
-      <div class="drop-panel">
-        <a class="drop-link" href="community.html" data-i18n="sub_m1">微信群</a>
-        <a class="drop-link" href="community.html" data-i18n="sub_m2">媒体号</a>
-        <a class="drop-link" href="community.html" data-i18n="sub_m3">商务合作</a>
-      </div>
-    </div>
-    <a href="community.html" class="nav-link" data-i18n="nav_contact">联系我</a>
-  </nav>
-  <div class="nav-right">
-    <div class="nav-item">
-      <button class="nav-btn" type="button"><span data-i18n="ui_theme">主题</span><span class="caret">▼</span></button>
-      <div class="drop-panel">
-        <a class="drop-link" onclick="setTheme('dark-gold')">暗金 Dark Gold</a>
-        <a class="drop-link" onclick="setTheme('dark-blue')">暗蓝 Deep Blue</a>
-        <a class="drop-link" onclick="setTheme('dark-purple')">暗紫 Violet</a>
-        <a class="drop-link" onclick="setTheme('kimi')">Kimi 蓝紫</a>
-        <a class="drop-link" onclick="setTheme('light-warm')">暖白 Warm</a>
-        <a class="drop-link" onclick="setTheme('light-cool')">冷白 Cool</a>
-      </div>
-    </div>
-    <div class="nav-item">
-      <button class="nav-btn" type="button"><span id="langLabel">中文</span><span class="caret">▼</span></button>
-      <div class="drop-panel">
-        <a class="drop-link" onclick="setLang('zh')">中文</a>
-        <a class="drop-link" onclick="setLang('en')">English</a>
-        <a class="drop-link" onclick="setLang('ja')">日本語</a>
-        <a class="drop-link" onclick="setLang('ko')">한국어</a>
-        <a class="drop-link" onclick="setLang('ru')">Русский</a>
-      </div>
-    </div>
-  </div>
-</header>
-
-<!-- ===== 主体 ===== -->
-<main class="stage">
-
-  <!-- 左：全部板块 5 卡 -->
-  <aside class="cat-col">
-    <div class="panel-label"><span data-i18n="sec_categories">全部板块</span></div>
-
-    <div class="cat-card">
-      <a class="cat-head" href="benefits.html">
-        <span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7M7.5 8a2.5 2.5 0 010-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 010 5"/></svg></span>
-        <span><span class="cat-title" data-i18n="cat_bene_t">AI 福利</span><br><span class="cat-desc" data-i18n="cat_bene_d">邀请码与免费额度</span></span>
-        <span class="cat-go">→</span>
-      </a>
-      <div class="cat-feature"><strong>🔥 热门入口</strong><span>无限画布 + API 平台，注册即有福利</span></div>
-      <div class="sub-grid">
-        <a class="sub-link hot" href="benefits.html#canvas" data-i18n="sub_b1"><span>无限画布</span><span class="hot-badge" data-i18n="tag_hot">热门</span></a>
-        <a class="sub-link hot" href="benefits.html#api"><span data-i18n="sub_b2">API 平台</span><span class="hot-badge" data-i18n="tag_hot">热门</span></a>
-        <a class="sub-link" href="benefits.html" data-i18n="sub_b3">云端算力</a>
-        <a class="sub-link" href="benefits.html" data-i18n="sub_b4">AI 音乐</a>
-        <a class="sub-link" href="benefits.html" data-i18n="sub_b5">海外镜像</a>
-        <a class="sub-link" href="benefits.html#sidejob" data-i18n="sub_b6">副业赚钱</a>
-      </div>
-    </div>
-
-    <div class="cat-card">
-      <a class="cat-head" href="knowledge.html">
-        <span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V4a2 2 0 00-2-2H6.5A2.5 2.5 0 004 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg></span>
-        <span><span class="cat-title" data-i18n="cat_know_t">知识库文档</span><br><span class="cat-desc" data-i18n="cat_know_d">教程、实战、避坑指南</span></span>
-        <span class="cat-go">→</span>
-      </a>
-      <div class="cat-feature"><strong>📚 33 篇知识内容</strong><span>最新更新、视频教程与专题分类</span></div>
-      <div class="sub-grid">
-        <a class="sub-link" href="knowledge.html" data-i18n="sub_k1">AI 绘画</a>
-        <a class="sub-link" href="videos.html#ai-video" data-i18n="sub_k2">AI 视频</a>
-        <a class="sub-link" href="videos.html#comfyui">ComfyUI</a>
-        <a class="sub-link" href="knowledge.html" data-i18n="sub_k4">AI Coding</a>
-      </div>
-    </div>
-
-    <div class="cat-card">
-      <a class="cat-head" href="index.html">
-        <span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8L12 2z"/></svg></span>
-        <span><span class="cat-title" data-i18n="cat_create_t">AI 创作</span><br><span class="cat-desc" data-i18n="cat_create_d">自研工具，免部署在线用</span></span>
-        <span class="cat-go">→</span>
-      </a>
-      <div class="cat-feature"><strong>✦ 在线工具</strong><span>图片、视频、解析与 Skills 即开即用</span></div>
-      <div class="sub-grid">
-        <a class="sub-link" href="https://123skills.apps.vibex.cn/?inviteCode=cn-v1085" target="_blank" rel="noopener" data-i18n="sub_c1">Skills</a>
-        <a class="sub-link" href="https://gary-image.apps.vibex.cn/?inviteCode=cn-v1085" target="_blank" rel="noopener" data-i18n="sub_c2">绘画</a>
-        <a class="sub-link" href="#tools" data-i18n="sub_c3">视频</a>
-        <a class="sub-link" href="https://garyframe.apps.vibex.cn/?inviteCode=cn-v1085" target="_blank" rel="noopener" data-i18n="sub_c4">解析视频</a>
-      </div>
-    </div>
-
-    <div class="cat-card">
-      <a class="cat-head" href="resources.html">
-        <span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>
-        <span><span class="cat-title" data-i18n="cat_res_t">资源库</span><br><span class="cat-desc" data-i18n="cat_res_d">整合包、模型、资源合集</span></span>
-        <span class="cat-go">→</span>
-      </a>
-      <div class="cat-feature"><strong>📦 资源直达</strong><span>整合包、模型、素材与最新内容</span></div>
-      <div class="sub-grid">
-        <a class="sub-link" href="resources.html" data-i18n="sub_r1">整合包</a>
-        <a class="sub-link" href="resources.html" data-i18n="sub_r2">模型</a>
-        <a class="sub-link" href="resources.html" data-i18n="sub_r3">资源合集</a>
-        <a class="sub-link" href="knowledge.html#latest" data-i18n="sub_r4">最新内容</a>
-      </div>
-    </div>
-
-    <div class="cat-card">
-      <a class="cat-head" href="community.html">
-        <span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></span>
-        <span><span class="cat-title" data-i18n="cat_com_t">社区</span><br><span class="cat-desc" data-i18n="cat_com_d">交流群、作品与合作</span></span>
-        <span class="cat-go">→</span>
-      </a>
-      <div class="cat-feature"><strong>🤝 一起交流</strong><span>加入社群、关注更新、商务合作</span></div>
-      <div class="sub-grid">
-        <a class="sub-link" href="community.html" data-i18n="sub_m1">微信群</a>
-        <a class="sub-link" href="community.html" data-i18n="sub_m2">媒体号</a>
-        <a class="sub-link" href="community.html" data-i18n="sub_m3">商务合作</a>
-      </div>
-    </div>
-  </aside>
-
-  <!-- 右：超大 hero + 底部工具条 -->
-  <section class="main-col">
-    <div class="hero-panel">
-      <h1 class="hero-title">Gary Studio</h1>
-      <p class="hero-sub" data-i18n="hero_sub">AI 全栈创作平台</p>
-      <span class="hero-badge"><span class="dot"></span><span data-i18n="hero_note">国内版运行中 · 海外版即将上线</span></span>
-      <div class="hero-media">
-        <a class="hm-link" href="https://space.bilibili.com/669645699" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M8 2l4 5 4-5"/></svg>
-          Bilibili
-        </a>
-        <span class="hm-sep">·</span>
-        <a class="hm-link" href="https://www.youtube.com/@GaryAIGC" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg>
-          YouTube
-        </a>
-        <span class="hm-sep">·</span>
-        <button class="hm-link" type="button" id="wechatBtn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
-          <span data-i18n="media_wx_t">微信</span>
-        </button>
-        <span class="hm-sep">·</span>
-        <button class="hm-link" type="button" onclick="document.getElementById('donateModal').classList.add('show')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a3 3 0 010 6h-1M4 8h14v7a4 4 0 01-4 4H8a4 4 0 01-4-4V8z"/><path d="M8 2v2M12 2v2M16 2v2"/></svg>
-          <span data-i18n="ui_donate">打赏作者</span>
-        </button>
-      </div>
-      <div class="hero-stats">
-        <span data-i18n="hs_1">145 期教程</span><i></i>
-        <span data-i18n="hs_2">48 期精选</span><i></i>
-        <span data-i18n="hs_3">7 个自研工具</span><i></i>
-        <span data-i18n="hs_4">5 大板块</span>
-      </div>
-    </div>
-
-    <div class="tools-strip" id="tools">
-      <div class="sec-head"><span class="sec-title" data-i18n="sec_tools">AI 创作工具</span><span class="sec-line"></span></div>
-      <div class="tools-grid">
-        <a class="tool-card" href="https://gary-image.apps.vibex.cn/?inviteCode=cn-v1085" target="_blank" rel="noopener">
-          <span class="tool-num">01</span>
-          <div class="tool-head">
-            <div class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-4.5-4.5L6 21"/></svg></div>
-            <div class="tool-name">Gary Image</div>
-          </div>
-          <div class="tool-tag" data-i18n="tool_image_t">全能图片创作</div>
-          <div class="tool-status"><span class="st live" data-i18n="status_cn_live">国内可用</span><span class="st-sep">/</span><span class="st soon" data-i18n="status_gl_soon">海外即将上线</span></div>
-        </a>
-        <a class="tool-card" href="https://garyframe.apps.vibex.cn/?inviteCode=cn-v1085" target="_blank" rel="noopener">
-          <span class="tool-num">02</span>
-          <div class="tool-head">
-            <div class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 5v4M17 5v4"/></svg></div>
-            <div class="tool-name">Gary Frame <span class="tool-cn" data-i18n="frame_cn">帧工厂</span></div>
-          </div>
-          <div class="tool-tag" data-i18n="tool_frame_t">好用的视频解析，一键生成分镜表格</div>
-          <div class="tool-status"><span class="st live" data-i18n="status_cn_live">国内可用</span><span class="st-sep">/</span><span class="st soon" data-i18n="status_gl_soon">海外即将上线</span></div>
-        </a>
-        <a class="tool-card" href="https://garyvideo.apps.vibex.cn/?inviteCode=cn-v1085" target="_blank" rel="noopener">
-          <span class="tool-num">03</span>
-          <div class="tool-head">
-            <div class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg></div>
-            <div class="tool-name">Gary Video</div>
-          </div>
-          <div class="tool-tag" data-i18n="tool_videos_t">AI 视频创作平台</div>
-          <div class="tool-status"><span class="st live" data-i18n="status_cn_live">国内可用</span><span class="st-sep">/</span><span class="st soon" data-i18n="status_gl_soon">海外即将上线</span></div>
-        </a>
-        <a class="tool-card" href="https://123skills.apps.vibex.cn/?inviteCode=cn-v1085" target="_blank" rel="noopener">
-          <span class="tool-num">04</span>
-          <div class="tool-head">
-            <div class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v3a2 2 0 002 2h3M14 3H7a2 2 0 00-2 2v3m9-5l5 5m-5 12v-3a2 2 0 00-2-2H7m7 5h3a2 2 0 002-2v-3m-9 5l-2 2m7-7a2 2 0 11-4 0 2 2 0 014 0z"/></svg></div>
-            <div class="tool-name">AIGC Skills</div>
-          </div>
-          <div class="tool-tag" data-i18n="tool_skills_t">AI 影视创作工作台 · 123 个分镜 Skill</div>
-          <div class="tool-status"><span class="st live" data-i18n="status_cn_live">国内可用</span><span class="st-sep">/</span><span class="st soon" data-i18n="status_gl_soon">海外即将上线</span></div>
-        </a>
-        <a class="tool-card" href="https://garyhair.apps.vibex.cn/?inviteCode=cn-v1085" target="_blank" rel="noopener">
-          <span class="tool-num">05</span>
-          <div class="tool-head">
-            <div class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M3 21v-2a7 7 0 017-7h4a7 7 0 017 7v2"/><path d="M8 2l2 3M16 2l-2 3"/></svg></div>
-            <div class="tool-name">GaryHair</div>
-          </div>
-          <div class="tool-tag" data-i18n="tool_hair_t">一键换发型 · 证件照生成</div>
-          <div class="tool-status"><span class="st live" data-i18n="status_cn_live">国内可用</span><span class="st-sep">/</span><span class="st soon" data-i18n="status_gl_soon">海外即将上线</span></div>
-        </a>
-        <a class="tool-card" href="gary-prompt/">
-          <span class="tool-num">06</span>
-          <div class="tool-head">
-            <div class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5H5a2 2 0 00-2 2v10a2 2 0 002 2h3M16 5h3a2 2 0 012 2v10a2 2 0 01-2 2h-3M9 9l-2 3 2 3M15 9l2 3-2 3"/><path d="M12 3v3M10.5 4.5h3"/></svg></div>
-            <div class="tool-name">Gary Prompt</div>
-          </div>
-          <div class="tool-tag" data-i18n="tool_prompt_t">AI 视频提示词浏览器侧边栏</div>
-          <div class="tool-status"><span class="st live" data-i18n="tool_prompt_status">v1.8.0 · 免费下载</span></div>
-        </a>
-        <div class="tool-card soon is-building">
-          <span class="tool-num">07</span>
-          <div class="tool-head">
-            <div class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M10 6.5h4a3.5 3.5 0 013.5 3.5v4M6.5 10v4A3.5 3.5 0 0010 17.5h4"/></svg></div>
-            <div class="tool-name">Infinite Canvas</div>
-          </div>
-          <div class="tool-tag" data-i18n="tool_canvas_t">自动化 AI 影视创作无限画布工作台</div>
-          <div class="tool-status"><span class="st soon" data-i18n="tool_canvas_status">开发中 · 敬请期待</span></div>
-        </div>
+    <div class="switcher">
+      <div id="choices" role="group"></div>
+      <div class="steps">
+        <span id="steps" aria-hidden="true"></span>
+        <button id="prev" type="button" data-icon="left"></button>
+        <button id="next" type="button" data-icon="right"></button>
       </div>
     </div>
   </section>
-
-  <!-- 右：最新内容栏（按数据日期自动渲染） -->
-  <aside class="brief-col">
-    <div class="brief-panel">
-      <div class="brief-title">🕘 最新内容</div>
-      <div class="brief-list" id="briefList">
-        <div class="brief-loading">加载中…</div>
-      </div>
-      <a class="brief-more" href="knowledge.html#latest" data-i18n="sub_r4">最新内容 →</a>
-    </div>
-  </aside>
+  <div class="priority" id="entries">
+    <section id="drives" class="hub" tabindex="-1" aria-labelledby="driveTitle">
+      <div class="head"><h2 id="driveTitle" data-t="directory"></h2><div class="directoryLinks"><button type="button" class="more" id="findFiles"><i data-icon="search"></i><span data-t="search"></span></button><a href="resources.html" class="more"><span data-t="allres"></span><i data-icon="right"></i></a></div></div>
+      <div class="driveGrid"></div>
+    </section>
+    <section id="benefits" class="hub" tabindex="-1" aria-labelledby="benefitTitle">
+      <div class="head"><h2 id="benefitTitle" data-t="perks"></h2><a href="benefits.html" class="more"><span data-t="allperks"></span><i data-icon="right"></i></a></div>
+      <div class="partnerGrid"></div>
+      <div id="partners"></div>
+      <p class="disclose" data-t="deal"></p>
+    </section>
+  </div>
+  <section class="shelf" id="picks" aria-labelledby="picksTitle" tabindex="-1">
+    <div class="head"><h2 id="picksTitle" data-t="picks"></h2><a href="knowledge.html" class="more"><span data-t="more3"></span><i data-icon="right"></i></a></div>
+    <div class="features"></div>
+  </section>
+  <div class="journal" id="reading">
+    <section id="latest" tabindex="-1" aria-labelledby="recentTitle">
+      <div class="head"><h2 id="recentTitle" data-t="recent"></h2><div class="filters" role="group"></div></div>
+      <div id="briefList"></div>
+      <div class="end"><button id="expand" type="button"></button><a class="more" href="knowledge.html#latest"><span data-t="learn"></span><i data-icon="right"></i></a></div>
+    </section>
+    <section id="watch" aria-labelledby="videoTitle">
+      <div class="head"><h2 id="videoTitle" data-t="videos"></h2><a href="videos.html" class="more"><span data-t="more"></span><i data-icon="right"></i></a></div>
+      <div id="episodes"></div>
+      <div id="topics"></div>
+    </section>
+  </div>
+  <section class="shelf" id="tools" tabindex="-1" aria-labelledby="toolsTitle">
+    <div class="head"><h2 data-t="tools" id="toolsTitle"></h2></div>
+    <div id="apps"></div>
+  </section>
+  <nav id="library" aria-labelledby="linkTitle"><h2 data-t="links" id="linkTitle"></h2><div id="shortcuts"></div></nav>
 </main>
-
-<!-- 右缘打赏竖条 -->
-<div class="donate-strip" id="donateBtn" data-i18n="ui_donate">打赏作者</div>
-
-<!-- 打赏弹窗 -->
-<div class="modal-mask" id="donateModal">
-  <div class="modal-card">
-    <div class="modal-title" data-i18n="ui_donate_t">请作者喝杯咖啡</div>
-    <div class="modal-desc" data-i18n="ui_donate_d">如果你觉得本站对你有帮助，微信扫码支持一下，任意金额都是鼓励</div>
-    <div class="modal-qr"><img src="wx-pay.jpg" alt="微信收款码"></div>
-    <button class="modal-close" data-close="donateModal" data-i18n="ui_close">关闭</button>
+<footer class="closing">
+  <a href="community.html" class="identity"><strong>Gary Studio</strong><span data-t="communityDesc"></span></a>
+  <div class="media">
+    <a id="bili" target="_blank" rel="noopener">Bilibili</a><a id="yt" target="_blank" rel="noopener">YouTube</a>
+    <button type="button" id="wechatBtn" data-t="wechat"></button>
+    <button type="button" id="donateBtn" class="donate-strip" data-t="support"></button>
   </div>
-</div>
+</footer>
+<dialog id="compare" aria-labelledby="filmTitle">
+  <div class="head"><h2 id="filmTitle" data-t="hero2"></h2><button class="dismiss" type="button" data-icon="x"></button></div>
+  <div class="films" role="group"></div>
+  <video controls playsinline preload="auto"></video>
+  <div class="scene"><button type="button" data-sec="8.4">00:08.4</button><button type="button" data-sec="15.3">00:15.3</button><button type="button" data-sec="17.8">00:17.8</button></div>
+  <p data-t="compareTip"></p>
+  <div class="end"><a class="more" href="zaipai/index.html#compare" data-t="gallery"></a><a class="more" href="articles/one-more-shot.html" data-t="screen"></a></div>
+</dialog>
+<dialog id="wechatModal" aria-labelledby="qrTitle">
+  <div class="head"><h2 id="qrTitle" data-t="qr"></h2><button class="dismiss" type="button" data-icon="x"></button></div>
+  <div class="codes"><img loading="lazy" src="wx1.jpg" alt="WeChat 1"><img loading="lazy" src="wx2.jpg" alt="WeChat 2"></div>
+</dialog>
+<dialog id="searchDialog" aria-labelledby="searchTitle">
+  <div class="head"><h2 id="searchTitle" data-t="source"></h2><button class="dismiss" type="button" data-icon="x"></button></div>
+  <div class="inputRow"><i data-icon="search"></i><input type="search" id="query" autocomplete="off" autofocus><kbd>Esc</kbd></div>
+  <p id="count" role="status"></p><div id="results"></div>
+</dialog>
+<div id="toast" role="status"></div>
+<noscript><p>Gary Studio　<a href="resources.html">资源库</a>　<a href="benefits.html">AI 福利</a>　<a href="knowledge.html">知识库</a>　<a href="videos.html">视频教程</a>　<a href="community.html">社区</a></p></noscript>
+<script src="data/docs.v10.js?v=cfe22c58efd2"></script>
+<script src="data/site-additions.v1.js?v=75f5fb2210bc"></script>
+<script src="data/videos.v2.js?v=820d0be1ffb0"></script>
 
-<!-- 微信弹窗 -->
-<div class="modal-mask" id="wechatModal">
-  <div class="modal-card">
-    <div class="modal-title" data-i18n="media_wx_t">微信</div>
-    <div class="modal-desc" data-i18n="media_wx_d">扫码交流 · 合作</div>
-    <div class="modal-qr">
-      <img src="wx1.jpg" alt="微信二维码 1">
-      <img src="wx2.jpg" alt="微信二维码 2">
-      <div class="qr-box" data-i18n="media_group">企业微信群<br>敬请期待</div>
-    </div>
-    <button class="modal-close" data-close="wechatModal" data-i18n="ui_close">关闭</button>
-  </div>
-</div>
-
-<script src="data/docs.v10.js?v=20260928a"></script>
-<script src="data/site-additions.v1.js?v=20261222b-zpai"></script>
-<script src="data/videos.v2.js?v=20260928c"></script>
-<script>
-/* ================= i18n ================= */
-const I18N = {
-zh:{nav_create:"AI创作",nav_benefits:"AI福利",nav_knowledge:"知识库文档",nav_resources:"资源库",nav_community:"社区",nav_contact:"联系我",
-slogan:"AI 让梦想发光",hero_sub:"AI 全栈创作平台",hero_note:"国内版运行中 · 海外版即将上线",
-sec_categories:"全部板块",sec_tools:"AI 创作工具",ui_theme:"主题",
-ui_donate:"打赏作者",ui_donate_t:"请作者喝杯咖啡",ui_donate_d:"如果你觉得本站对你有帮助，微信扫码支持一下，任意金额都是鼓励",ui_close:"关闭",
-status_cn_live:"国内可用",status_cn_soon:"国内筹备中",status_gl_soon:"海外即将上线",
-cat_bene_t:"AI 福利",cat_bene_d:"邀请码与免费额度",cat_know_t:"知识库文档",cat_know_d:"教程、实战、避坑指南",
-cat_create_t:"AI 创作",cat_create_d:"自研工具，免部署在线用",cat_res_t:"资源库",cat_res_d:"整合包、模型、资源合集",
-cat_com_t:"社区",cat_com_d:"交流群、作品与合作",
-sub_b1:"无限画布",sub_b2:"API 平台",sub_b3:"云端算力",sub_b4:"AI 音乐",sub_b5:"海外镜像",sub_b6:"副业赚钱",tag_hot:"热门",
-sub_k1:"AI 绘画",sub_k2:"AI 视频",sub_k4:"AI Coding",
-sub_c1:"Skills",sub_c2:"绘画",sub_c3:"视频",sub_c4:"解析视频",
-sub_r1:"整合包",sub_r2:"模型",sub_r3:"资源合集",sub_r4:"最新内容",
-sub_m1:"微信群",sub_m2:"媒体号",sub_m3:"商务合作",
-tool_image_t:"全能图片创作台 · 文生图/图生图/反推/海报四合一",tool_frame_t:"好用的视频解析，一键生成分镜表格",frame_cn:"帧工厂",
-tool_videos_t:"AI 视频创作平台",tool_skills_t:"AI 影视创作工作台 · 123 个分镜 Skill",tool_hair_t:"一键换发型 · 证件照生成",tool_prompt_t:"AI 视频提示词浏览器侧边栏",tool_prompt_status:"v1.8.0 · 免费下载",tool_canvas_t:"自动化 AI 影视创作无限画布工作台",tool_canvas_status:"开发中 · 敬请期待",
-hs_1:"145 期教程",hs_2:"48 期精选",hs_3:"7 个自研工具",hs_4:"5 大板块",
-media_wx_t:"微信",media_wx_d:"扫码交流 · 合作",
-media_group:"企业微信群<br>敬请期待"},
-en:{nav_create:"AI Studio",nav_benefits:"AI Deals",nav_knowledge:"Knowledge Docs",nav_resources:"Resources",nav_community:"Community",nav_contact:"Contact",
-slogan:"AI lights up your dreams",hero_sub:"Full-Stack AI Creation Platform",hero_note:"CN live · Global coming soon",
-sec_categories:"All Sections",sec_tools:"AI Creation Tools",ui_theme:"Theme",
-ui_donate:"Support",ui_donate_t:"Buy Me a Coffee",ui_donate_d:"Scan with WeChat. Any amount helps.",ui_close:"Close",
-status_cn_live:"CN · Live",status_cn_soon:"CN · Soon",status_gl_soon:"Global · Soon",
-cat_bene_t:"AI Deals",cat_bene_d:"Invite codes, free credits",cat_know_t:"Knowledge Docs",cat_know_d:"Tutorials and pitfalls",
-cat_create_t:"AI Studio",cat_create_d:"Self-built tools, no setup",cat_res_t:"Resources",cat_res_d:"Bundles, models, packs",
-cat_com_t:"Community",cat_com_d:"Groups and collabs",
-sub_b1:"Infinite Canvas",sub_b2:"API Platforms",sub_b3:"Cloud GPU",sub_b4:"AI Music",sub_b5:"Mirror Sites",sub_b6:"Side Hustles",tag_hot:"HOT",
-sub_k1:"AI Image",sub_k2:"AI Video",sub_k4:"AI Coding",
-sub_c1:"Skills",sub_c2:"Image",sub_c3:"Video",sub_c4:"Video Insight",
-sub_r1:"Bundles",sub_r2:"Models",sub_r3:"Packs",sub_r4:"Latest",
-sub_m1:"WeChat Group",sub_m2:"Media",sub_m3:"Business",
-tool_image_t:"All-in-one image studio · T2I/I2I/reverse/poster",tool_frame_t:"Easy video insight, instant storyboard sheets",frame_cn:"FrameForge",
-tool_videos_t:"AI video creation platform",tool_skills_t:"AI film studio · 123 storyboard skills",tool_hair_t:"One-click hairstyle change & ID photo",tool_prompt_t:"AI video prompt browser sidebar",tool_prompt_status:"v1.8.0 · Free download",tool_canvas_t:"Infinite-canvas workspace for automated AI filmmaking",tool_canvas_status:"In development · Coming soon",
-hs_1:"145 tutorials",hs_2:"48 curated episodes",hs_3:"7 self-built tools",hs_4:"5 sections",
-media_wx_t:"WeChat",media_wx_d:"Scan to connect",
-media_group:"Work WeChat group<br>Coming soon"},
-ja:{nav_create:"AI創作",nav_benefits:"AI特典",nav_knowledge:"ナレッジ文書",nav_resources:"リソース",nav_community:"コミュニティ",nav_contact:"連絡先",
-slogan:"AIで夢を輝かせる",hero_sub:"AIフルスタック創作プラットフォーム",hero_note:"中国版公開中 · 海外版まもなく",
-sec_categories:"全セクション",sec_tools:"AI 創作ツール",ui_theme:"テーマ",
-ui_donate:"応援",ui_donate_t:"コーヒーを奢る",ui_donate_d:"WeChatでスキャン、いくらでも励みになります",ui_close:"閉じる",
-status_cn_live:"中国版公開中",status_cn_soon:"中国版準備中",status_gl_soon:"海外版まもなく",
-cat_bene_t:"AI 特典",cat_bene_d:"招待コードと無料枠",cat_know_t:"ナレッジ文書",cat_know_d:"チュートリアルと落とし穴",
-cat_create_t:"AI 創作",cat_create_d:"自研ツール、すぐ使える",cat_res_t:"リソース",cat_res_d:"パック・モデル・素材集",
-cat_com_t:"コミュニティ",cat_com_d:"グループとコラボ",
-sub_b1:"無限キャンバス",sub_b2:"API プラットフォーム",sub_b3:"クラウド算力",sub_b4:"AI 音楽",sub_b5:"海外ミラー",sub_b6:"副業で稼ぐ",tag_hot:"人気",
-sub_k1:"AI 画像",sub_k2:"AI 動画",sub_k4:"AI Coding",
-sub_c1:"Skills",sub_c2:"画像",sub_c3:"動画",sub_c4:"動画解析",
-sub_r1:"統合パック",sub_r2:"モデル",sub_r3:"素材集",sub_r4:"最新",
-sub_m1:"WeChat 群",sub_m2:"メディア",sub_m3:"ビジネス",
-tool_image_t:"全能画像創作台 · 4 in 1",tool_frame_t:"使いやすい動画解析、分镜表を一键生成",frame_cn:"FrameForge",
-tool_videos_t:"AI 動画創作プラットフォーム",tool_skills_t:"AI 映像創作工作台 · 123 の分鏡 Skill",tool_hair_t:"ワンクリック髪型変更 ·証明写真",tool_prompt_t:"AI動画プロンプト用ブラウザサイドバー",tool_prompt_status:"v1.8.0 · 無料ダウンロード",tool_canvas_t:"AI映像制作を自動化する無限キャンバス",tool_canvas_status:"開発中 · 近日公開",
-hs_1:"145 話の教程",hs_2:"厳選 48 話",hs_3:"自研ツール 7 つ",hs_4:"5 セクション",
-media_wx_t:"WeChat",media_wx_d:"スキャンして交流",
-media_group:"企業WeChat群<br>まもなく"},
-ko:{nav_create:"AI 창작",nav_benefits:"AI 혜택",nav_knowledge:"지식 문서",nav_resources:"리소스",nav_community:"커뮤니티",nav_contact:"문의",
-slogan:"AI로 꿈을 빛나게",hero_sub:"AI 풀스택 창작 플랫폼",hero_note:"중국판 공개 중 · 글로벌판 곧 출시",
-sec_categories:"전체 섹션",sec_tools:"AI 창작 도구",ui_theme:"테마",
-ui_donate:"후원하기",ui_donate_t:"커피 한 잔 사주기",ui_donate_d:"WeChat으로 스캔, 어떤 금액이든 큰 힘이 됩니다",ui_close:"닫기",
-status_cn_live:"중국판 이용 가능",status_cn_soon:"중국판 준비 중",status_gl_soon:"글로벌 곧 출시",
-cat_bene_t:"AI 혜택",cat_bene_d:"초대 코드와 물료 크레딧",cat_know_t:"지식 문서",cat_know_d:"튜토리얼과 주의사항",
-cat_create_t:"AI 창작",cat_create_d:"자체 개발 도구, 설치 불필요",cat_res_t:"리소스",cat_res_d:"통합 팩, 모델, 모음",
-cat_com_t:"커뮤니티",cat_com_d:"그룹과 협업",
-sub_b1:"무한 캔버스",sub_b2:"API 플랫폼",sub_b3:"클우드 연산",sub_b4:"AI 음악",sub_b5:"해외 미러",sub_b6:"부업 수익",tag_hot:"인기",
-sub_k1:"AI 이미지",sub_k2:"AI 영상",sub_k4:"AI Coding",
-sub_c1:"Skills",sub_c2:"이미지",sub_c3:"영상",sub_c4:"영상 분석",
-sub_r1:"통합 팩",sub_r2:"모델",sub_r3:"모음",sub_r4:"최신",
-sub_m1:"WeChat 그룹",sub_m2:"미디어",sub_m3:"비즈니스",
-tool_image_t:"올인원 이미지 스튜디오 · 4 in 1",tool_frame_t:"편한 영상 분석, 스토리보드 표 자동 생성",frame_cn:"FrameForge",
-tool_videos_t:"AI 영상 창작 플랫폼",tool_skills_t:"AI 영상 제작 워크벤치 · 123개 스토리보드 Skill",tool_hair_t:"원클릭 헤어스타일 변경 · 증명사진",tool_prompt_t:"AI 영상 프롬프트 브라우저 사이드바",tool_prompt_status:"v1.8.0 · 무료 다운로드",tool_canvas_t:"AI 영상 제작 자동화 무한 캔버스",tool_canvas_status:"개발 중 · 출시 예정",
-hs_1:"145편 강의",hs_2:"엄선 48편",hs_3:"자체 도구 7개",hs_4:"5개 섹션",
-media_wx_t:"WeChat",media_wx_d:"스캔하여 소통",
-media_group:"기업 WeChat 그룹<br>곧 공개"},
-ru:{nav_create:"AI-студия",nav_benefits:"AI-бонусы",nav_knowledge:"Документы знаний",nav_resources:"Ресурсы",nav_community:"Сообщество",nav_contact:"Контакты",
-slogan:"ИИ зажигает мечты",hero_sub:"Платформа ИИ-творчества полного цикла",hero_note:"Китайская версия работает · Глобальная скоро",
-sec_categories:"Все разделы",sec_tools:"Инструменты ИИ",ui_theme:"Тема",
-ui_donate:"Поддержать",ui_donate_t:"Угостить кофе",ui_donate_d:"Сканируйте в WeChat. Любая сумма помогает.",ui_close:"Закрыть",
-status_cn_live:"CN · доступно",status_cn_soon:"CN · скоро",status_gl_soon:"Global · скоро",
-cat_bene_t:"AI-бонусы",cat_bene_d:"Инвайт-коды и кредиты",cat_know_t:"Документы знаний",cat_know_d:"Уроки и подводные камни",
-cat_create_t:"AI-студия",cat_create_d:"Свои инструменты, без установки",cat_res_t:"Ресурсы",cat_res_d:"Сборки и модели",
-cat_com_t:"Сообщество",cat_com_d:"Группы и сотрудничество",
-sub_b1:"Бесконечный холст",sub_b2:"API-платформы",sub_b3:"Облачные мощности",sub_b4:"AI-музыка",sub_b5:"Зеркала",sub_b6:"Подработка",tag_hot:"ХИТ",
-sub_k1:"ИИ-изображения",sub_k2:"ИИ-видео",sub_k4:"AI Coding",
-sub_c1:"Skills",sub_c2:"Изображения",sub_c3:"Видео",sub_c4:"Анализ видео",
-sub_r1:"Сборки",sub_r2:"Модели",sub_r3:"Пакеты",sub_r4:"Новое",
-sub_m1:"Группа WeChat",sub_m2:"Соцсети",sub_m3:"Сотрудничество",
-tool_image_t:"Студия изображений 4-в-1",tool_frame_t:"Удобный анализ видео, раскадровка в один клик",frame_cn:"FrameForge",
-tool_videos_t:"Платформа ИИ-видео",tool_skills_t:"ИИ-студия видео · 123 скилла раскадровки",tool_hair_t:"Смена причёски в 1 клик · фото на документы",tool_prompt_t:"Боковая панель браузера для видеопромптов",tool_prompt_status:"v1.8.0 · Скачать бесплатно",tool_canvas_t:"Бесконечный холст для автоматизации ИИ-кинопроизводства",tool_canvas_status:"В разработке · Скоро",
-hs_1:"145 уроков",hs_2:"48 выпусков",hs_3:"7 своих инструментов",hs_4:"5 разделов",
-media_wx_t:"WeChat",media_wx_d:"Сканируйте для связи",
-media_group:"Рабочая группа WeChat<br>Скоро"}
-};
-const LANGS = {zh:"中文",en:"English",ja:"日本語",ko:"한국어",ru:"Русский"};
-let LANG = localStorage.getItem("gary-lang") ||
-  ((navigator.language||"zh").toLowerCase().startsWith("zh") ? "zh" :
-   (navigator.language||"").toLowerCase().startsWith("ja") ? "ja" :
-   (navigator.language||"").toLowerCase().startsWith("ko") ? "ko" :
-   (navigator.language||"").toLowerCase().startsWith("ru") ? "ru" : "en");
-const T = k => (I18N[LANG] && I18N[LANG][k]) || I18N.zh[k] || k;
-
-function setLang(l){
-  LANG = l;
-  localStorage.setItem("gary-lang", l);
-  document.documentElement.lang = l === "zh" ? "zh-CN" : l;
-  document.getElementById("langLabel").textContent = LANGS[l];
-  document.querySelectorAll("[data-i18n]").forEach(el => { el.innerHTML = T(el.dataset.i18n); });
-  if (typeof renderBriefList === "function") renderBriefList();
-  closeDrops();
-}
-var THEMES=["dark-gold","dark-blue","dark-purple","kimi","light-warm","light-cool"];
-function setTheme(t){
-  if(THEMES.indexOf(t)<0) t="dark-gold"; /* 无效主题值回退暗金，防旧缓存值导致无样式 */
-  document.documentElement.setAttribute("data-theme", t);
-  localStorage.setItem("gary-theme", t);
-  closeDrops();
-}
-document.querySelectorAll(".nav-item > .nav-btn").forEach(btn => {
-  btn.addEventListener("click", e => {
-    e.stopPropagation();
-    const item = btn.parentElement;
-    const was = item.classList.contains("open");
-    closeDrops();
-    if (!was) item.classList.add("open");
-  });
-});
-document.addEventListener("click", e => { if (!e.target.closest(".nav-item")) closeDrops(); });
-function closeDrops(){ document.querySelectorAll(".nav-item.open").forEach(el => el.classList.remove("open")); }
-
-/* 弹窗 */
-function openModal(id){ document.getElementById(id).classList.add("show"); }
-function closeModal(id){ document.getElementById(id).classList.remove("show"); }
-document.getElementById("donateBtn").addEventListener("click", () => openModal("donateModal"));
-document.getElementById("wechatBtn").addEventListener("click", () => openModal("wechatModal"));
-document.querySelectorAll(".modal-close").forEach(b => b.addEventListener("click", () => closeModal(b.dataset.close)));
-document.querySelectorAll(".modal-mask").forEach(m => m.addEventListener("click", e => { if (e.target === m) m.classList.remove("show"); }));
-document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".modal-mask.show").forEach(m => m.classList.remove("show")); });
-
-/* ===== 最新内容渲染：每篇文章只出现一次，按 date 倒序 ===== */
-function renderBriefList(){
-  var box = document.getElementById("briefList");
-  if (!box) return;
-  if (typeof DOC_DB === "undefined") {
-    box.innerHTML = '<div class="brief-loading">暂无简报</div>';
-    return;
+<script>window.HOME_LINKS = {
+  "image": "https://gary-image.apps.vibex.cn/?inviteCode=cn-v1085",
+  "frame": "https://garyframe.apps.vibex.cn/?inviteCode=cn-v1085",
+  "makeVideo": "https://garyvideo.apps.vibex.cn/?inviteCode=cn-v1085",
+  "skills": "https://123skills.apps.vibex.cn/?inviteCode=cn-v1085",
+  "hair": "https://garyhair.apps.vibex.cn/?inviteCode=cn-v1085",
+  "bili": "https://space.bilibili.com/669645699",
+  "yt": "https://www.youtube.com/@GaryAIGC",
+  "cn": "https://www.runninghub.cn/?inviteCode=cn-v1085",
+  "globalRH": "https://www.runninghub.ai/?inviteCode=rh-v1394",
+  "zz": "https://api.seedance.nz/?s=TW7X",
+  "aix": "https://aix.studio?partnerCode=15121",
+  "silicon": "https://cloud.siliconflow.cn/i/AXWHlns5",
+  "comp": "https://passport.compshare.cn/register?referral_code=Da50tAe48HxG8Eqq8R6yEz&ytag=GPU_YY_YX_bl_laoxuchirou1223",
+  "ren": "https://dt.bd.cn/#/pages/zt/pc/index?path=pages%2Flogin%2Fregister&invite_code=8080145&qd=self_fans_android",
+  "clip": {
+    "href": "https://pan.quark.cn/s/75d80878d264",
+    "code": "vcuj"
+  },
+  "kit": {
+    "href": "https://pan.quark.cn/s/c349026998bd",
+    "code": "4GV5"
+  },
+  "models": {
+    "href": "https://pan.quark.cn/s/d577d1e7a801",
+    "code": ""
+  },
+  "pack": {
+    "href": "https://pan.quark.cn/s/e98d1d2204c7",
+    "code": ""
+  },
+  "prompts": {
+    "href": "https://pan.quark.cn/s/2f86ba05e4dd",
+    "code": ""
+  },
+  "agent": {
+    "href": "https://pan.quark.cn/s/d2c2d246fea5",
+    "code": "tUUd"
   }
-  var additions = typeof SITE_DOC_ADDITIONS !== "undefined" ? SITE_DOC_ADDITIONS : [];
-  var byFile = {};
-  additions.concat(DOC_DB).forEach(function(it){ if (it && it.file) byFile[it.file] = it; });
-  var en = LANG === "en";
-  var arts = Object.keys(byFile).map(function(k){ return byFile[k]; })
-    .filter(function(it){ return it.date; })
-    .map(function(it){ return {date: it.date, t: ((en && it.t_en) || it.t || "").replace(/信息简报$/, ""),
-                                d: (en && it.d_en) || it.d || "", url: it.file || "#"}; });
-  /* 最新视频：跨分类按 date 倒序取前 3 条并入（封顶，避免视频把小字文章挤掉） */
-  var vids = (typeof VIDEO_DB !== "undefined" ? VIDEO_DB.filter(function(v){ return v.date; }) : [])
-    .sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); })
-    .slice(0, 3)
-    .map(function(v){ return {date: v.date, t: "🎬 " + v.t, d: "视频",
-                              url: "https://www.bilibili.com/video/" + v.bv, ext: true}; });
-  var items = arts.concat(vids)
-    .sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); })
-    .slice(0, 8);
-  var html = "";
-  items.forEach(function(it){
-    html += '<a class="brief-item"' + (it.ext ? ' href="' + it.url + '" target="_blank" rel="noopener"' : ' href="' + it.url + '"') + '>'
-      + '<span class="date">' + it.date + '</span>'
-      + '<span class="txt"><b>' + it.t + '</b>' + (it.d ? ' — ' + it.d : '') + '</span>'
-      + '</a>';
-  });
-  box.innerHTML = html;
+};</script>
+<script src="home/i18n.js?v=77cd8eadf967"></script>
+<script src="home/marks.js?v=15f5d61105ee"></script>
+<script src="home/drives.js?v=33d4f22fb2a3"></script>
+<script src="home/harmony.js?v=5a9d11660ae3"></script>
+<script src="home/prism-app.js?v=6c9257de32bd"></script>
+<script src="home/studio-shell.js?v=3b6a4403d006"></script>
+<script>window.studioStart();
+if(new URLSearchParams(location.search).get('search')==='1'){
+  document.getElementById('lookup').click();
+  const here=new URL(location.href);here.searchParams.delete('search');history.replaceState(null,'',here.href);
 }
-renderBriefList();
-
-/* 锚点跳转适配内部滚动容器：桌面端 body 是 100vh 应用壳，窗口不滚动，#tools 在 .main-col 里 */
-/* ≤1023px 单列布局窗口正常滚动，走浏览器默认锚点行为 */
-document.querySelectorAll('a[href^="#"]').forEach(function(a){
-  a.addEventListener("click", function(e){
-    if (!window.matchMedia("(min-width:1024px)").matches) return;
-    var id = a.getAttribute("href").slice(1);
-    var el = id && document.getElementById(id);
-    var col = document.querySelector(".main-col");
-    if (el && col) {
-      e.preventDefault();
-      var top = el.getBoundingClientRect().top - col.getBoundingClientRect().top + col.scrollTop - 16;
-      col.scrollTo({top: top, behavior: "smooth"});
-    }
-  });
-});
-
-/* 滚轮转发：桌面壳布局 html/body 不可滚动，鼠标不在 .main-col 上时转发滚轮量 */
-window.addEventListener("wheel", function(e){
-  if (!window.matchMedia("(min-width:1024px)").matches) return;
-  var col = document.querySelector(".main-col");
-  if (!col || (e.target && e.target.closest && e.target.closest(".main-col"))) return;
-  col.scrollTop += e.deltaY;
-  e.preventDefault();
-}, {passive: false});
-
-/* 带锚点到达（如子页 AI创作 → index.html#tools）：桌面壳布局下窗口不滚动，改滚内部容器 */
-window.addEventListener("load", function(){
-  if (!window.matchMedia("(min-width:1024px)").matches) return;
-  var id = location.hash.slice(1);
-  var el = id && document.getElementById(id);
-  var col = document.querySelector(".main-col");
-  if (el && col) {
-    window.scrollTo(0,0);
-    var top = el.getBoundingClientRect().top - col.getBoundingClientRect().top + col.scrollTop - 16;
-    col.scrollTo({top: top});
-  }
-});
-
-(function(){
-  var saved = localStorage.getItem("gary-theme");
-  /* 进入即暗金（用户要求）：仅暗色主题跨会话记忆，浅色/kimi 刷新回退黑金 */
-  if (saved && THEMES.indexOf(saved) >= 0 && saved.indexOf("dark-") === 0) setTheme(saved);
-  else setTheme("dark-gold");
-  setLang(LANG);
-})();
-</script>
-
-  <script src="site-shell.js?v=2"></script>
-</body>
-</html>
+// Only the comparison shortcuts need realignment after the mobile header is measured.
+if (['#entries','#reading'].includes(location.hash) || (matchMedia('(max-width:560px)').matches && ['#drives','#benefits'].includes(location.hash))) {
+  const section = document.getElementById(location.hash.slice(1));
+  window.addEventListener('load', async () => {
+    await document.fonts.ready;
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    if (section && location.hash==='#'+section.id && section.getBoundingClientRect().top<76 && section.getBoundingClientRect().top>0)
+      section.scrollIntoView({behavior:'instant',block:'start'});
+  },{once:true});
+}
+</script><script src="home/echo-view.js?v=3736b339f4b7"></script>
+<script src="home/atelier.js?v=4afed8366cbf"></script>
+<script src="home/cinema.js?v=39eeb4f57fcb"></script>
+<script type="application/json" id="rh-words">{"headline": ["专属邀请福利", "Invite benefits", "招待特典", "초대 혜택", "Бонусы по приглашению"], "benefit": ["注册领取会员满减券，每日还可领取 30 创作积分。", "Sign up with an invite for membership discount coupons. You can also claim 30 creation credits each day.", "招待で登録すると、会員料金の割引クーポンがもらえます。毎日 30 創作ポイントも受け取れます。", "초대로 가입하면 멤버십 할인 쿠폰을 받을 수 있습니다. 매일 창작 포인트 30점도 받을 수 있습니다.", "Зарегистрируйтесь по приглашению, чтобы получить купоны на скидку на подписку. Каждый день можно забирать 30 баллов для творчества."], "terms": ["具体权益以平台福利中心为准。", "See the RunningHub Benefits Center for current terms.", "特典の詳細は RunningHub の特典センターでご確認ください。", "자세한 조건은 RunningHub 혜택 센터에서 확인하세요.", "Актуальные условия смотрите в центре бонусов RunningHub."], "hint": ["已注册但没填码？复制对应站点的邀请码，能否补填以平台提示为准。", "Already registered without a code? Copy the code for your site and check whether RunningHub lets you add it.", "登録時にコードを入力しなかった場合は、ご利用のサイトのコードをコピーしてください。後から入力できるかはサイトでご確認ください。", "가입할 때 코드를 놓치셨나요? 해당 사이트의 코드를 복사한 뒤 추가 입력이 가능한지 확인하세요.", "Уже зарегистрировались без кода? Скопируйте код своего сайта и проверьте, можно ли добавить его позже."], "cn": ["国内站", "China", "中国版", "중국", "Китай"], "ai": ["海外站", "Global", "海外版", "글로벌", "Global"], "joinCn": ["国内站注册", "Sign up · China", "中国版に登録", "중국 사이트 가입", "Регистрация в Китае"], "joinAi": ["海外站注册", "Sign up · Global", "海外版に登録", "글로벌 사이트 가입", "Регистрация Global"], "title": ["八、邀请注册和签到权益", "8. Sign-up and daily rewards", "8. 招待登録と毎日の特典", "8. 초대 가입 및 일일 혜택", "8. Бонусы за регистрацию и ежедневные награды"], "copy": ["复制邀请码", "Copy invite code", "招待コードをコピー", "초대 코드 복사", "Скопировать код приглашения"], "canvas": ["RHTV 画布与会员套餐", "RHTV canvas and membership plans", "RHTV キャンバスと会員プラン", "RHTV 캔버스 및 멤버십 요금제", "Холст RHTV и тарифы подписки"], "global": ["海外站入口，独立计价", "The global site has separate pricing.", "海外版の料金体系は別です。", "글로벌 사이트 요금은 별도입니다.", "У международного сайта свои тарифы."], "linkDone": ["邀请链接已复制", "Invite link copied", "招待リンクをコピーしました", "초대 링크를 복사했습니다", "Ссылка скопирована"], "manualLink": ["请手动复制邀请链接", "Copy the invite link manually", "招待リンクを手動でコピーしてください", "초대 링크를 직접 복사하세요", "Скопируйте ссылку вручную"], "copyLink": ["复制链接", "Copy link", "リンクをコピー", "링크 복사", "Копировать ссылку"], "ok": ["已复制邀请码", "Invite code copied", "招待コードをコピーしました", "초대 코드를 복사했습니다", "Код приглашения скопирован"], "manual": ["未能自动复制，请手动复制邀请码", "Couldn’t copy automatically. Copy the code manually", "自動コピーできません。コードを手動でコピーしてください", "자동 복사 실패. 코드를 직접 복사하세요", "Скопируйте код вручную"], "close": ["关闭", "Close", "閉じる", "닫기", "Закрыть"], "creator": ["发布 ComfyUI 工作流和 AI 应用，可获得 RH 币收益。", "Publish ComfyUI workflows and AI apps to earn RH coins.", "ComfyUI ワークフローや AI アプリの公開で RH コインを獲得できます。", "ComfyUI 워크플로와 AI 앱을 공개해 RH 코인을 받을 수 있습니다.", "Публикуйте процессы ComfyUI и приложения с ИИ, чтобы получать монеты RH."], "disclosure": ["部分链接含我的邀请码，我可能获得平台奖励。具体权益以各平台说明为准。", "Some links include my invite code and may earn me a reward. Each platform sets its own terms.", "一部のリンクには私の招待コードが含まれ、私に報酬が入る場合があります。特典の条件は各サイトでご確認ください。", "일부 링크에 제 초대 코드가 포함되어 제가 보상을 받을 수 있습니다. 혜택 조건은 각 플랫폼에서 확인하세요.", "В некоторых ссылках есть мой код приглашения. Я могу получить вознаграждение. Условия определяет каждая платформа."], "sponsor": ["合作推荐", "Partner offer", "提携サービス", "제휴 추천", "Партнёрское предложение"], "monthly": ["批量生成视频可查看 RunningHub 会员套餐。", "For batch video generation, see RunningHub’s membership plans.", "動画の一括生成には RunningHub の会員プランをご確認ください。", "여러 영상을 생성하려면 RunningHub 멤버십 요금제를 확인하세요.", "Для пакетной генерации видео посмотрите тарифы RunningHub."], "navInvite": ["注册福利", "Sign-up benefits", "登録特典", "가입 혜택", "Бонусы за регистрацию"], "cloud": ["云端运行 ComfyUI 工作流，无需占用本地显卡。", "Run ComfyUI workflows in the cloud without using your local GPU.", "ローカルの GPU を使わず、クラウドで ComfyUI のワークフローを実行できます。", "로컬 GPU 없이 클라우드에서 ComfyUI 워크플로를 실행할 수 있습니다.", "Запускайте процессы ComfyUI в облаке без нагрузки на видеокарту компьютера."], "offers": ["平台与邀请码", "Platforms and invite codes", "サービスと招待コード", "플랫폼 및 초대 코드", "Платформы и коды приглашения"], "goOffers": ["推广 · 查看费用和邀请码 ↓", "Partner links · Costs and invite codes ↓", "PR · 料金と招待コードを見る ↓", "광고 · 요금 및 초대 코드 보기 ↓", "Реклама · Цены и коды приглашения ↓"], "filmNote": ["以下是我的邀请链接，通过链接注册或消费，我可能收到平台奖励。国内站与海外站的套餐和优惠各自独立。", "I may earn rewards if you sign up or pay through these links. Plans and offers differ between China and Global.", "以下は私の招待リンクです。登録や購入で私が報酬を受け取る場合があります。中国版と海外版ではプランや特典が異なります。", "아래 초대 링크로 가입하거나 결제하면 제가 보상을 받을 수 있습니다. 중국 사이트와 글로벌 사이트는 요금제와 혜택이 다릅니다.", "За регистрацию или покупку по этим ссылкам я могу получить вознаграждение. Тарифы и предложения в Китае и в международной версии различаются."], "memberNote": ["披露：以上包含我的邀请链接，你注册或消费后我可能获得平台奖励或返佣，不影响你的权益和价格。不想用邀请链接，可直接访问 runninghub.cn、runninghub.ai 或 zzai.app。", "Some links include my invite code. I may receive a reward or commission if you sign up or make a purchase. Your benefits and price stay the same. To skip referrals, visit runninghub.cn, runninghub.ai or zzai.app directly.", "上記には私の招待リンクが含まれます。登録や購入により私が報酬を受け取る場合がありますが、料金や特典は変わりません。招待リンクを使わない場合は runninghub.cn、runninghub.ai、zzai.app に直接アクセスしてください。", "위 링크로 가입하거나 결제하면 제가 보상을 받을 수 있습니다. 이용자의 혜택과 가격은 동일합니다. 초대 링크를 원하지 않으면 runninghub.cn, runninghub.ai 또는 zzai.app을 직접 방문하세요.", "За регистрацию или покупку по моим ссылкам я могу получить вознаграждение. Ваши условия и цена не изменятся. Для входа без приглашения откройте runninghub.cn, runninghub.ai или zzai.app напрямую."], "costLink": ["看 RunningHub 会员折算、贞贞 API 试片价和邀请码 ↓", "RunningHub membership costs, ZZAI trial costs and invite codes ↓", "RunningHub 会員料金の換算、ZZAI の試作費用と招待コード ↓", "RunningHub 멤버십 비용, ZZAI 테스트 비용 및 초대 코드 ↓", "Стоимость подписки RunningHub, пробных роликов ZZAI и коды приглашения ↓"], "mark": ["工具推荐 · 含邀请链接", "Tools · Includes referral links", "おすすめツール・招待リンクを含みます", "추천 도구 · 초대 링크 포함", "Инструменты · Есть реферальные ссылки"]}</script><script src="home/rh-invite.js?v=7141a20810cb"></script></body></html>

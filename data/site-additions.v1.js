@@ -2,6 +2,13 @@
 /* 新条目使用真实主题分类；通过校验后再合并到下一版 docs.v*.js。 */
 const SITE_DOC_ADDITIONS = [
   {
+    t: "再拍一张：一场姐弟对话，可灵 4.5 / HappyWan / Seedance 2.6 真人情绪短片三模型实测",
+    file: "articles/one-more-shot.html",
+    cat: "ai-video",
+    date: "2026-12-22",
+    d: "30 秒姐弟对话情绪短片同题实测：五次试拍完整提示词（可复制）与原声成片、三模型同秒截帧对照、双卡/三图/双人首帧输入差异、实扣积分与 0.078 元/秒会员折算，含 RunningHub 与贞贞 API 邀请链接及披露"
+  },
+  {
     t: "《再拍一张》真人情绪短片三模型实测：可灵 4.5 Preview / HappyWan / Seedance 2.6 同题五次试拍",
     file: "zaipai/",
     cat: "ai-video",

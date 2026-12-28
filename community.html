@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark-gold">
+<html data-cinema="community" data-echo="community" lang="zh-CN" data-theme="dark-gold">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -164,8 +164,17 @@ a{color:inherit;text-decoration:none}
 .modal-close:hover{border-color:var(--border-hover);color:var(--text)}
 @media (max-width:767px){.donate-strip{display:none}}
 </style>
-<script>try{var t=localStorage.getItem("gary-theme");if(!t||["dark-gold","dark-blue","dark-purple","light-warm","light-cool"].indexOf(t)<0||t.indexOf("light-")===0)t="dark-gold";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","dark-gold")}</script>
+<script>try {
+          const ids=['black-gold','dark-blue','dark-gold','kimi','light-cool','light-warm','dark-purple'];
+          document.documentElement.dataset.theme=[sessionStorage.getItem('studioPreview'),localStorage.getItem('gary-ui-theme'),localStorage.getItem('gary-theme'),'dark-blue'].find(t=>ids.includes(t));
+        } catch { document.documentElement.dataset.theme='dark-blue'; }</script>
   <link rel="stylesheet" href="site-design.css?v=2">
+<link rel="stylesheet" href="art/sections.css?v=743ae75bcc">
+<link rel="stylesheet" href="art/echo.css?v=7c6b0df16496">
+<link rel="stylesheet" href="art/atelier.css?v=110adb98263b">
+<link rel="stylesheet" href="art/cinema.css?v=cb241a16e9dc">
+<link rel="stylesheet" href="art/prism.css?v=37d19182ce8b">
+<link rel="stylesheet" href="art/studio-navigation.css?v=99bb6fecdd2e">
 </head>
 <body>
 
@@ -247,9 +256,10 @@ a{color:inherit;text-decoration:none}
 <script>
 /* Theme */
 function setTheme(t){
+  if(!document.documentElement.hasAttribute("data-suite"))return;
   if (["dark-gold","dark-blue","dark-purple","light-warm","light-cool"].indexOf(t) < 0) t = "dark-gold";
   document.documentElement.setAttribute('data-theme',t);
-  localStorage.setItem('gary-theme',t);
+  /* Theme persistence belongs to the shared selector. */
   closeUnavDrops();
 }
 (function(){
@@ -287,6 +297,10 @@ function closeUnavDrops(){
   document.addEventListener("keydown",function(e){if(e.key==="Escape")modal.classList.remove("show")});
 })();
 </script>
-  <script src="site-shell.js?v=2"></script>
+  <script src="home/studio-shell.js?v=3b6a4403d006"></script>
+<script src="home/echo-view.js?v=3736b339f4b7"></script>
+<script src="home/echo-language.js?v=2dd74a346ca7"></script>
+<script src="home/atelier.js?v=4afed8366cbf"></script>
+<script src="home/cinema.js?v=39eeb4f57fcb"></script>
 </body>
 </html>

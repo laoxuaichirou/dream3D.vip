@@ -1,0 +1,251 @@
+<!doctype html>
+<html data-echo="library" lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>再拍一张｜一场姐弟对话，三款 AI 视频模型实测</title>
+<meta name="description" content="可灵 4.5 Preview、HappyWan 和 Seedance 2.6，谁能演好听到“特别像妈”之后的停顿？用五次试拍、同秒截图、完整提示词与实扣费用还原创作过程。">
+<meta name="theme-color" content="#191d1a">
+<link rel="stylesheet" href="../assets/one-more-shot/site.css"><script defer src="../assets/one-more-shot/app.js"></script><link rel="stylesheet" href="../site-design.css?v=2">
+<style id="site-shell-adapt">
+/* 共享壳适配(部署副本):钉回被站点壳改写的正文样式;本页配色变量独立命名,颜色无需改 */
+body.ds-enhanced::before,body.ds-enhanced::after{display:none!important}
+body.ds-enhanced{background:var(--paper);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;line-height:1.82}
+body.ds-enhanced header{top:84px}
+@media(max-width:690px){body.ds-enhanced header{top:70px}}
+html{scroll-padding-top:160px}
+@media(max-width:690px){html{scroll-padding-top:130px}}
+body.ds-enhanced .trio{scroll-margin-top:150px}
+@media(max-width:690px){body.ds-enhanced .trio{scroll-margin-top:120px}}
+body.ds-article table{background:transparent}
+body.ds-article th{background:transparent;color:inherit}
+body.ds-article th,body.ds-article td{border-color:var(--line)}
+body.ds-article .note{background-color:transparent}
+body.ds-article :is(.meta,.sub){color:var(--dim)}
+</style>
+<script defer src="../home/studio-shell.js?v=3b6a4403d006"></script>
+<link rel="stylesheet" href="../art/sections.css?v=743ae75bcca8">
+<link rel="stylesheet" href="../art/echo.css?v=7c6b0df16496">
+<link rel="stylesheet" href="../art/prism.css?v=37d19182ce8b">
+<link rel="stylesheet" href="../art/studio-navigation.css?v=99bb6fecdd2e">
+<link rel="stylesheet" href="../art/rh-invite.css?v=3d3644dc42f1"></head>
+<body id="top">
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="iris" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.65"/><g stroke="currentColor" stroke-width="1.65"><path id="blade" d="M10 3.4L20 20.6"/><use href="#blade" transform="rotate(60 16 16)"/><use href="#blade" transform="rotate(120 16 16)"/><use href="#blade" transform="rotate(180 16 16)"/><use href="#blade" transform="rotate(240 16 16)"/><use href="#blade" transform="rotate(300 16 16)"/></g></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 3.9q0-1.5 1.6-.6l13 7.7q1.7 1 0 2l-13 7.7Q6 21.6 6 20Z" fill="currentColor"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="audio" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</defs></svg>
+<header><div class="pwrap mast"><a class="logo" href="#top"><svg><use href="#iris"/></svg>影像手记</a>
+<nav><a href="#compare">成片对照</a><a href="#story">剧本设计</a><a href="#art">人物与场景</a><a href="#tests">五次试拍</a><a href="#cost">成本复盘</a><a href="#offers"><span translate="no" data-rh-t="offers">平台与邀请码</span></a></nav>
+<button id="menu" aria-expanded="false" aria-label="切换目录">目录 <span>☰</span></button></div></header>
+<div class="page-main">
+<div id="hero">
+<div class="scene"><img id="mainPhoto" src="../assets/one-more-shot/media/start.webp" fetchpriority="high" alt="午后照相馆，姐姐拿着照片，弟弟倚着吧台看她"></div>
+<div class="pwrap lead"><div class="kicker"><i></i> AI 情绪短片　/　创作实录</div>
+<h1>再拍一张</h1>
+<div class="quote">“姐，你刚才笑起来，特别像妈。”</div>
+<p>姐弟俩正说笑，弟弟忽然想起了妈妈。<br>我用三款视频模型拍了这场戏，想看看谁能演好<br class="widebreak">笑容消失前的那几秒。</p>
+<div class="actions"><button class="primary" data-play="kling"><svg><use href="#play"/></svg>看可灵成片 <small>00:30</small></button><a href="#story">看制作过程 <svg><use href="#arrow"/></svg></a></div>
+</div>
+<div class="slide"><span id="photoName" aria-live="polite">双人首帧</span><b id="photoCount">01 / 03</b><button id="prev" aria-label="上一张参考图"><svg><use href="#arrow"/></svg></button><button id="next" aria-label="下一张参考图"><svg><use href="#arrow"/></svg></button></div>
+</div>
+<section id="compare" class="pwrap chapter">
+<div class="mark">01　/　成片对照</div>
+<div class="heading"><h2>同一句话，三种表演</h2><p>三条我都能接受。只看成片，我选可灵，其次是 Seedance 2.6，HappyWan 紧随其后。把花费算进去，后两名就换了位置。</p></div>
+<div class="trio">
+<article class="film" data-key="kling"><div class="screen"><video playsinline controls preload="none" poster="../assets/one-more-shot/media/kling.webp" src="../assets/one-more-shot/media/kling.mp4" aria-label="可灵 4.5 Preview 30 秒原声" ></video></div>
+<div class="filmHead"><h3>可灵 4.5 Preview</h3><button class="sound" aria-pressed="true" aria-label="听可灵 4.5 Preview原声"><svg><use href="#audio"/></svg><span>原声</span></button></div>
+<div class="meta"><strong class="spec">1080p · 30 秒</strong> 双人首帧 · 3,600 积分</div><p>这一版最打动我。听见那句话，姐姐脸上的笑还留了一会儿。我觉得这次的表演几乎挑不出毛病。</p><div class="rank">效果 <b>第 1</b> <em></em> 性价比 <b>第 1</b></div>
+</article><article class="film" data-key="seed"><div class="screen"><video playsinline controls preload="none" poster="../assets/one-more-shot/media/seed.webp" src="../assets/one-more-shot/media/seed.mp4" aria-label="Seedance 2.6 30 秒原声" muted></video></div>
+<div class="filmHead"><h3>Seedance 2.6</h3><button class="sound" aria-pressed="false" aria-label="听Seedance 2.6原声"><svg><use href="#audio"/></svg><span>听这版</span></button></div>
+<div class="meta">720p　·　两张定妆卡＋空景　·　6,814 积分</div><p>整体表现排第二。开头有一次切镜让我出戏，加上成本最高，同类短片我大概不会优先用它。</p><div class="rank">效果 <b>第 2</b> <em></em> 性价比 <b>第 3</b></div>
+</article><article class="film" data-key="happy"><div class="screen"><video playsinline controls preload="none" poster="../assets/one-more-shot/media/happy.webp" src="../assets/one-more-shot/media/happy.mp4" aria-label="HappyWan Standard 30 秒原声" muted></video></div>
+<div class="filmHead"><h3>HappyWan Standard</h3><button class="sound" aria-pressed="false" aria-label="听HappyWan Standard原声"><svg><use href="#audio"/></svg><span>听这版</span></button></div>
+<div class="meta">720p　·　两张定妆卡　·　2,250 积分</div><p>人物一致性和对提示词的遵循都不错。比及格线高出一截，和另外两版差距不大，尤其适合先试戏。</p><div class="rank">效果 <b>第 3</b> <em></em> 性价比 <b>第 2</b></div>
+</article>
+</div>
+<div class="transport">
+<div class="rail"><button id="together" class="dark"><svg><use href="#play"/></svg>三版同播</button><button id="allStop">全部暂停</button><button id="rewind">回看 2 秒</button><button id="speed" aria-pressed="false">半速</button><button id="focusMode" aria-pressed="false">收起评价</button><span id="speaker" role="status">原声 · 可灵 4.5</span></div>
+<div class="cues"><span>按表演跳转</span><div id="cueList"></div></div></div>
+<p class="note">选一句台词，三版会从各自对应的镜头播放。按「听这版」换原声，听姐姐从笑问到轻声说“是吗”时，音色有没有变。三版参考图和分辨率不同，排名只代表我对这几条成片的判断。</p>
+<div class="frameStudy" id="stillStudy"><div class="studyHead"><h3>把三条片子停在同一秒</h3><span>成片截帧 · 点击放大</span></div>
+<div class="studyBar" role="group" aria-label="选择成片时间点"><button type="button" aria-pressed="false" data-still="bro" aria-controls="still-bro"><small>05.68 s</small>弟弟反打</button><button type="button" aria-pressed="false" data-still="sis" aria-controls="still-sis"><small>08.40 s</small>姐姐笑问</button><button type="button" aria-pressed="true" data-still="hold" aria-controls="still-hold"><small>15.30 s</small>听到“妈”</button><button type="button" aria-pressed="false" data-still="reply" aria-controls="still-reply"><small>17.80 s</small>准备回答</button></div><div class="stillPane" id="still-sis" hidden><div class="shots"><figure><button type="button" class="pic" data-zoom="kling-sis"><img src="../assets/one-more-shot/media/kling-sis.webp" loading="lazy" alt="可灵 4.5 · 08.40 s"></button><figcaption>可灵 4.5 · 08.40 s</figcaption></figure><figure><button type="button" class="pic" data-zoom="seed-sis"><img src="../assets/one-more-shot/media/seed-sis.webp" loading="lazy" alt="Seedance 2.6 · 08.40 s"></button><figcaption>Seedance 2.6 · 08.40 s</figcaption></figure><figure><button type="button" class="pic" data-zoom="happy-sis"><img src="../assets/one-more-shot/media/happy-sis.webp" loading="lazy" alt="HappyWan · 08.40 s"></button><figcaption>HappyWan · 08.40 s</figcaption></figure></div><p>看她问“那你一直看着我笑什么”时的眼周和嘴角。可灵和 HappyWan 都能看到明显的笑意，Seedance 保留了更多侧身动作。</p><div class="frameActions"><button data-cue="2"><svg><use href="#play"/></svg>三版原声对照</button><button data-ref="woman-card">对照姐姐定妆卡 ↗</button></div></div><div class="stillPane" id="still-bro" hidden><div class="shots"><figure><button type="button" class="pic" data-zoom="kling-bro"><img src="../assets/one-more-shot/media/kling-bro.webp" loading="lazy" alt="可灵 4.5 · 05.68 s"></button><figcaption>可灵 4.5 · 05.68 s</figcaption></figure><figure><button type="button" class="pic" data-zoom="seed-bro"><img src="../assets/one-more-shot/media/seed-bro.webp" loading="lazy" alt="Seedance 2.6 · 05.68 s"></button><figcaption>Seedance 2.6 · 05.68 s</figcaption></figure><figure><button type="button" class="pic" data-zoom="happy-bro"><img src="../assets/one-more-shot/media/happy-bro.webp" loading="lazy" alt="HappyWan · 05.68 s"></button><figcaption>HappyWan · 05.68 s</figcaption></figure></div><p>同一句玩笑，三个机位离弟弟有多近？看他的眉眼和下颌，再看前景里姐姐的肩膀有没有挡住他的嘴。</p><div class="frameActions"><button data-cue="1"><svg><use href="#play"/></svg>三版原声对照</button><button data-ref="man-card">对照弟弟定妆卡 ↗</button></div></div><div class="stillPane" id="still-hold"><div class="shots"><figure><button type="button" class="pic" data-zoom="kling-hold"><img src="../assets/one-more-shot/media/kling-hold.webp" loading="lazy" alt="可灵 4.5 · 15.30 s"></button><figcaption>可灵 4.5 · 15.30 s</figcaption></figure><figure><button type="button" class="pic" data-zoom="seed-hold"><img src="../assets/one-more-shot/media/seed-hold.webp" loading="lazy" alt="Seedance 2.6 · 15.30 s"></button><figcaption>Seedance 2.6 · 15.30 s</figcaption></figure><figure><button type="button" class="pic" data-zoom="happy-hold"><img src="../assets/one-more-shot/media/happy-hold.webp" loading="lazy" alt="HappyWan · 15.30 s"></button><figcaption>HappyWan · 15.30 s</figcaption></figure></div><p>弟弟刚说完那句话。三张脸上都还有笑意。可灵保留了轻轻扬起的嘴角，HappyWan 的眼神已经定住。再往后看，谁把接不上话的那一刻演得最自然？</p><div class="frameActions"><button data-cue="4"><svg><use href="#play"/></svg>三版原声对照</button><button data-ref="start">对照双人首帧 ↗</button></div></div><div class="stillPane" id="still-reply" hidden><div class="shots"><figure><button type="button" class="pic" data-zoom="kling-reply"><img src="../assets/one-more-shot/media/kling-reply.webp" loading="lazy" alt="可灵 4.5 · 17.80 s"></button><figcaption>可灵 4.5 · 17.80 s</figcaption></figure><figure><button type="button" class="pic" data-zoom="seed-reply"><img src="../assets/one-more-shot/media/seed-reply.webp" loading="lazy" alt="Seedance 2.6 · 17.80 s"></button><figcaption>Seedance 2.6 · 17.80 s</figcaption></figure><figure><button type="button" class="pic" data-zoom="happy-reply"><img src="../assets/one-more-shot/media/happy-reply.webp" loading="lazy" alt="HappyWan · 17.80 s"></button><figcaption>HappyWan · 17.80 s</figcaption></figure></div><p>从上一组切到这里，看笑容怎么退下去。三条片子开口的时间略有不同，点下方的原声按钮，听完“是吗”再判断这段停顿。</p><div class="frameActions"><button data-cue="4"><svg><use href="#play"/></svg>三版原声对照</button><button data-ref="woman-card">对照姐姐定妆卡 ↗</button></div></div></div></section>
+<section id="story" class="shade"><div class="pwrap chapter">
+<div class="mark">02　/　剧本设计</div>
+<div class="heading"><h2>先笑，再让笑停住</h2><p>姐姐打趣弟弟又偷偷给她修了脸，正等着他接一句玩笑。没想到弟弟说，她笑起来像妈妈。那两秒接不上话的空白，是我最想拍好的地方。</p></div>
+<div class="sequence"><figure><button class="pic" data-zoom="kling-face"><img loading="lazy" src="../assets/one-more-shot/media/kling-face.webp" alt="可灵成片，笑意还在"></button><figcaption><b>15.04 s</b>笑意还在</figcaption></figure><figure><button class="pic" data-zoom="kling-pause"><img loading="lazy" src="../assets/one-more-shot/media/kling-pause.webp" alt="可灵成片，一时接不上话"></button><figcaption><b>17.32 s</b>一时接不上话</figcaption></figure><figure><button class="pic" data-zoom="kling-tear"><img loading="lazy" src="../assets/one-more-shot/media/kling-tear.webp" alt="可灵成片，低头，眼泪落下"></button><figcaption><b>22.87 s</b>低头，眼泪落下</figcaption></figure></div>
+<div class="lesson"><div><h3>回看时，我看这三处</h3><ol class="checks">
+<li><b>表演</b>前半段她应该真的开心。要是笑着说话时眼睛已经哭红，后面的转折就没了。</li>
+<li><b>音色与口型</b>有一句“是吗”很轻。听她收住笑以后，声音还是不是同一个人，再看弟弟有没有抢着动嘴。</li>
+<li><b>人脸一致性</b>先记住定妆卡上的眉眼、鼻梁和下颌，再对照全景、反打、低头和结尾的侧脸。</li>
+</ol><button class="textlink" data-play="kling" data-time="12.7"><svg><use href="#play"/></svg>从“特别像妈”前开始看</button></div>
+<div class="script"><h3>30 秒的九句对白</h3><p class="note">按创作时的分镜计时。最后一段，姐姐先说“没事”，再邀请弟弟合照。</p>
+<div class="line"><time>00–04</time><b>姐</b><span>你是不是又偷偷给我修脸了？</span></div><div class="line"><time>04–07</time><b>弟</b><span>你想多了，我哪有那闲工夫。</span></div><div class="line"><time>07–10</time><b>姐</b><span>那你一直看着我笑什么？</span></div><div class="line"><time>10–15</time><b>弟</b><span>姐……你刚才笑起来，特别像妈。</span></div><div class="beat"><time>15–17</time><b>停</b><span>两秒静默。嘴角留在上一拍，眼神停住。</span></div><div class="line"><time>17–19</time><b>姐</b><span>是吗……</span></div><div class="line"><time>19–23</time><b>姐</b><span>我都快忘了，她笑起来是什么样了。</span></div><div class="line"><time>23–25</time><b>弟</b><span>姐，我不是故意……</span></div><div class="line"><time>25–30</time><b>姐</b><span>没事。再拍一张吧，这回你也来。</span></div></div></div>
+</div></section><section id="art" class="pwrap chapter"><div class="mark">03　/　人物与场景</div>
+<div class="heading"><h2>两个人怎么站，镜头怎么切？</h2><p>先定姐弟俩的视线。姐姐看照片，弟弟看她笑。等她抬头，两人才对上眼。手里这张相纸，也给了姐姐一个在哽咽时低下头的理由。</p></div>
+<div class="sub"><h3>同一对角色，试三种光线</h3><span>点击图片看大图</span></div>
+<div class="sequence settings"><figure><button class="pic" data-zoom="try-a"><img loading="lazy" src="../assets/one-more-shot/media/try-a.webp" alt="A　日光房 · 窗边的光很干净"></button><figcaption>A　日光房 · 窗边的光很干净</figcaption></figure><figure><button class="pic" data-zoom="try-b"><img loading="lazy" src="../assets/one-more-shot/media/try-b.webp" alt="B　蓝调照相馆 · 深色柜台和暖灯"></button><figcaption>B　蓝调照相馆 · 深色柜台和暖灯</figcaption></figure><figure><button class="pic" data-zoom="try-c"><img loading="lazy" src="../assets/one-more-shot/media/try-c.webp" alt="C　午后复古摄影棚 · 选定"></button><figcaption>C　午后复古摄影棚 · 选定</figcaption></figure></div>
+<p class="para">我喜欢 C 的灰绿色幕布和斜天窗，但两个人并排站着还是有点像拍定妆照。最后把木吧台拉到他们身后，让弟弟单肘撑着台面，另一只手插袋。双人全景里姐姐在左，弟弟在右。过姐姐肩拍弟弟，反打时保留弟弟的一点蓝色衣肩。说完“特别像妈”再切回姐姐，让她在一个连续特写里演完停顿、收住笑和低头。</p>
+<div class="materials"><div class="pair"><figure><button class="pic" data-zoom="woman-card"><img loading="lazy" src="../assets/one-more-shot/media/woman-card.webp" alt="姐姐 · 定妆卡"></button><figcaption>姐姐 · 定妆卡</figcaption></figure><figure><button class="pic" data-zoom="man-card"><img loading="lazy" src="../assets/one-more-shot/media/man-card.webp" alt="弟弟 · 定妆卡"></button><figcaption>弟弟 · 定妆卡</figcaption></figure></div><div class="land"><figure><button class="pic" data-zoom="start"><img loading="lazy" src="../assets/one-more-shot/media/start.webp" alt="双人首帧 · 固定动作、服装和距离"></button><figcaption>双人首帧 · 固定动作、服装和距离</figcaption></figure><figure><button class="pic" data-zoom="room"><img loading="lazy" src="../assets/one-more-shot/media/room.webp" alt="照相馆空景 · 移去人物，保留同一机位"></button><figcaption>照相馆空景 · 移去人物，保留同一机位</figcaption></figure></div></div>
+<div class="miniNote"><b>定妆卡和场景图各管什么？</b><p>定妆卡的正侧脸用来核对五官，全身和背面交代服装与比例。做情绪戏时，我尽量让定妆照神态放松、眼周干爽，把什么时候哭留给表演。空景给出空间、机位和光线。姐姐卡上穿的是牛仔短裤，成片想要米白短裤，我在提示词里单独点明了颜色。只用一张图时，双人首帧还要交代两个人的朝向和动作。</p></div>
+<details class="fold"><summary>复用这套人物和场景的设计方法 <small>三段图像提示词示例</small></summary>
+<p>下面是按定稿整理的复现示例，方便换成自己的故事。五次视频生成的原始提示词在下一节。</p>
+<div class="copyrow"><b>定妆卡</b><button data-copy="art0">复制示例</button></div><pre id="art0">分别制作两张同一角色的多视图照片。中性灰背景，均匀柔光，正脸、侧脸、全身正面和背面。保持骨相、眉眼和发际线一致，表情自然放松，眼周干爽。姐姐黑长直、薄刘海、珍珠耳钉、米白无袖针织衫。弟弟自然微卷短发、浅蓝敞衫、白 T、浅蓝牛仔裤、休闲鞋。</pre><div class="copyrow"><b>双人起始帧</b><button data-copy="art1">复制示例</button></div><pre id="art1">横幅 16:9，初夏午后的复古照相馆，平视全身双人景。姐弟都在木吧台前，相距约一米。左侧姐姐米白高腰短裤、棕色细腰带，双手捏照片自然低眼微笑。右侧弟弟背靠柜台，左肘搭台面，右手插袋，转头看她。颈肩衔接自然，头身比例协调，双脚入画。灰绿摄影幕布，右侧砖墙和老相机，天窗勾亮发丝，面部中性柔光。</pre><div class="copyrow"><b>独立空景</b><button data-copy="art2">复制示例</button></div><pre id="art2">沿用已选双人图的机位和光线，移去姐弟、手里的照片及两个人的投影。补齐柜台木纹、抽屉、幕布和地面。左侧吊灯、台面信封、右侧红砖墙与脚架相机保持原位置。吧台前留出两人站立的空间。</pre></details></section><section id="tests" class="darkZone"><div class="pwrap chapter"><div class="mark">04　/　五次试拍</div><div class="heading"><h2>五次试拍，我改了什么？</h2><p>原本想直接测 Seedance 2.6。考虑到试错成本，先用 HappyWan 验证剧本，再试可灵的两种首帧，最后补齐三张图跑 2.6。每轮都保留了实际输入、原声结果和完整提示词。</p></div>
+<div class="toolIntro" id="tryTools">
+<div class="promoLabel"><b>可灵 4.5 Preview · 480p 每秒多少钱？</b><a href="#offers"><span translate="no" data-rh-t="goOffers">推广 · 查看费用和邀请码 ↓</span></a></div>
+<div class="toolCols"><div><h3>长期用，选 RunningHub</h3>
+<div class="unitRate"><strong>约 0.15～0.18 元/秒</strong><span>畅享版年费折算</span></div>
+<p>畅享版年费 1,389～3,999 元，用足每月积分，单价和贞贞 API 差不多。用量大的话，按当时的大师版 C 价格用足积分，每秒约 <b>0.078 元</b>，不到 8 分钱。</p>
+<div><a href="https://www.runninghub.cn?inviteCode=cn-v1085" target="_blank" rel="sponsored noopener noreferrer"><span translate="no" data-rh-t="joinCn">国内站注册</span></a><a href="https://www.runninghub.ai?inviteCode=rh-v1394" target="_blank" rel="sponsored noopener noreferrer"><span translate="no" data-rh-t="joinAi">海外站注册</span></a></div><div class="rh-box rh-codes" translate="no"><div class="rh-reward"><span translate="no" data-rh-t="benefit">注册领取会员满减券，每日还可领取 30 创作积分。</span><span translate="no" data-rh-t="terms" class="rh-terms">具体权益以平台福利中心为准。</span></div><div class="rh-row"><span translate="no" data-rh-t="copy" class="rh-caption">复制邀请码</span><div class="rh-pair"><button type="button" class="rh-key" data-rh-code="cn-v1085" data-rh-site="cn" aria-label="复制国内站邀请码 cn-v1085"><span translate="no" data-rh-t="cn">国内站</span><code dir="ltr">cn-v1085</code><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="rh-paper"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16a2 2 0 0 1-1-2V6a3 3 0 0 1 3-3h8a2 2 0 0 1 2 1"/></g><path class="rh-check" d="m4 12 5 5L20 6"/></svg></button><button type="button" data-rh-site="cn" data-rh-url="https://www.runninghub.cn?inviteCode=cn-v1085" class="rh-share"><span translate="no" data-rh-t="copyLink">复制链接</span></button></div><div class="rh-pair"><button type="button" class="rh-key" data-rh-code="rh-v1394" data-rh-site="ai" aria-label="复制海外站邀请码 rh-v1394"><span translate="no" data-rh-t="ai">海外站</span><code dir="ltr">rh-v1394</code><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="rh-paper"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16a2 2 0 0 1-1-2V6a3 3 0 0 1 3-3h8a2 2 0 0 1 2 1"/></g><path class="rh-check" d="m4 12 5 5L20 6"/></svg></button><button type="button" data-rh-site="ai" data-rh-url="https://www.runninghub.ai?inviteCode=rh-v1394" class="rh-share"><span translate="no" data-rh-t="copyLink">复制链接</span></button></div></div></div></div>
+<div><h3>用量不大，选贞贞 API</h3>
+<div class="unitRate"><strong>约 0.16 元/秒</strong><span>个人经验价</span></div>
+<p><b>不用开会员，按次付费。</b>模型全，我用下来也很稳定，每月用量不大时更划算。</p>
+<div><a href="https://www.zzai.app/?s=TW7X" target="_blank" rel="sponsored noopener noreferrer">打开贞贞 API 邀请链接 ↗</a></div></div></div>
+</div>
+<nav class="takes"><a href="#take-early">01　提前哭了</a><a href="#take-happy">02　漏了空景</a><a href="#take-grid">03　拼图失败</a><a href="#take-kling">04　单张首帧</a><a href="#take-seed">05　补齐三图</a></nav>
+<article class="take" id="take-early">
+<div class="takeTop"><div><div class="tag">TAKE 01　/　HappyWan Standard</div><h3>为什么她还在笑，眼睛却红了？</h3></div><span>全能参考　·　480p　·　30 秒　·　1,140 积分</span></div>
+<div class="flow">
+<div class="ins"><h4>输入图 <span>× 3</span></h4><div class="tiles n3"><figure><button class="pic" data-zoom="start"><img loading="lazy" src="../assets/one-more-shot/media/start.webp" alt="1　双人开场"></button><figcaption>1　双人开场</figcaption></figure><figure><button class="pic" data-zoom="wet"><img loading="lazy" src="../assets/one-more-shot/media/wet.webp" alt="2　姐姐含泪特写"></button><figcaption>2　姐姐含泪特写</figcaption></figure><figure><button class="pic" data-zoom="man"><img loading="lazy" src="../assets/one-more-shot/media/man.webp" alt="3　弟弟过肩特写"></button><figcaption>3　弟弟过肩特写</figcaption></figure></div></div>
+<div class="result"><h4>原声结果 <span>00:30</span></h4><button class="watch" data-play="early" aria-label="播放第 1 条原声视频"><img loading="lazy" src="../assets/one-more-shot/media/early.webp" alt="HappyWan Standard 试片画面"><span><svg><use href="#play"/></svg></span></button><button class="textlink" data-play="early" data-time="7"><svg><use href="#play"/></svg>看玩笑时的眼周</button></div>
+<div class="assessment"><h4>我的回看</h4><p>第一遍我把开场、情绪高潮和反打角度都给了模型，想把镜头和脸一起管住。结果 7 到 9 秒她还在开玩笑，眼周已经红了。约 14.9 秒再切回她，像是已经哭过。片子能用，但表演把后面的事提前说了。</p><p>姐姐的参考特写本身就带泪意，提示词又把“笑意多停半秒”和“泛起水光”紧挨着写。两处都有可能影响结果。下一版我同时撤下这张图、把停顿拆开写。</p></div></div>
+<div class="sideNote"><div class="pair"><figure><button type="button" class="pic" data-zoom="early-laugh"><img src="../assets/one-more-shot/media/early-laugh.webp" loading="lazy" alt="首版 08.40 s · 眼周已泛红"></button><figcaption>首版 08.40 s · 眼周已泛红</figcaption></figure><figure><button type="button" class="pic" data-zoom="happy-sis"><img src="../assets/one-more-shot/media/happy-sis.webp" loading="lazy" alt="第二版 08.40 s · 还在笑问"></button><figcaption>第二版 08.40 s · 还在笑问</figcaption></figure></div><div><h4>同一句玩笑，两种眼神</h4><p>把两条片子同时停在第 8.4 秒。第一版像刚哭过，第二版才像在等弟弟接着开玩笑。第二次换了图、改了词，也换了分辨率，单凭这两条还分不清哪一项影响最大。</p></div></div>
+<div class="editPair"><div><span>首版提示词节选</span><blockquote>笑意多停半秒，目光闪动，下眼睑泛起水光。</blockquote></div><div><span>第二版提示词节选</span><blockquote>她捏照片的手突然停了。嘴角还留着上一刻的弧度，嘴唇微张，眼睛定在他脸上，像没听懂。肤色和眼周保持上一镜状态。整整两秒安静，只听室内底噪。</blockquote></div></div>
+<p class="editLesson">我把“下眼睑泛起水光”往后挪，留出两秒，让她先听懂这句话。等她低头说到“她笑起来是什么样了”，声音才开始发紧。</p><details class="fold"><summary>展开第 1 次完整实投提示词 <small>HappyWan Standard　/　30 秒</small></summary>
+<div class="copyrow"><span>保留实际提交的图号、台词与节奏</span><button data-copy="p-early">复制全文</button></div><pre id="p-early">@图片1 定开场，@图片2 定姐姐，@图片3 定弟弟。30秒，16:9，真人剧情电影，午后复古摄影棚。只出现一对成年亲姐弟。以图片1的双人全景开场并保持服装与站位。图片2锁定姐姐脸型、刘海、左眼下小痣、珍珠耳钉及反打角度。图片3锁定弟弟眉眼、鼻梁、卷发及过肩角度。全程同两张脸。右上天窗的暖金光勾亮发丝，面部柔和通透，皮肤有真实纹理。木吧台后是灰绿幕布、红砖墙、老相机。机位始终在顾客侧，姐姐居左看右，弟弟居右看左，过肩前景只留边缘虚影。对话看对方，嘴部清楚。
+0–4秒，双人全景缓推。姐姐米白针织衫高腰短裤，双手拿着同一张照片，笑着低头端详，末尾抬眼，轻快调侃：“你是不是又偷偷给我修脸了？”弟弟蓝衬衫牛仔裤，背靠吧台，左肘搭台，右手插袋，交叠双腿看她。
+4–7秒，切过姐姐肩拍弟弟，左边虚化黑发。他倚着吧台扬起嘴角：“你想多了，我哪有那闲工夫。”
+7–10秒，反打姐姐，右边虚化蓝肩。她挑眉笑问：“那你一直看着我笑什么？”等他回答。
+10–15秒，切弟弟面部特写。他看着她的笑，眼神忽然停住，笑意渐收，轻声：“姐……”停半秒，“你刚才笑起来，特别像妈。”
+15–22秒，妈字落下立刻切姐姐面部特写，连续缓推。笑意多停半秒，目光闪动，下眼睑泛起水光。她轻吸气：“是吗……”低眼看照片，声音略带鼻音：“我都快忘了，她笑起来是什么样了。”尾音微颤，抿住嘴，忍住泪。
+22–25秒，切弟弟中近景。他收紧眉心，左肘撑着吧台稍微直起身，迟疑道：“姐，我不是故意……”话停在半截。
+25–30秒，切回双人中近景。姐姐轻摇头接话：“没事。”瞥一眼老相机，抬眼看他，含泪微笑：“再拍一张吧，这回你也来。”弟弟轻轻点头。相视停留。
+原生普通话同期声。姐姐清亮柔和，弟弟温暖中低音，各自音色始终稳定。仅说引号内本人台词，口型逐字同步，听者闭口自然反应。安静室内底噪、纸张轻响、呼吸声，无配乐、旁白、字幕、水印。</pre></details>
+</article><article class="take" id="take-happy">
+<div class="takeTop"><div><div class="tag">TAKE 02　/　HappyWan Standard</div><h3>漏了背景图，照相馆还在</h3></div><span>全能参考　·　720p　·　30 秒　·　2,250 积分</span></div>
+<div class="flow">
+<div class="ins"><h4>输入图 <span>× 2</span></h4><div class="tiles n2"><figure><button class="pic" data-zoom="woman-card"><img loading="lazy" src="../assets/one-more-shot/media/woman-card.webp" alt="1　姐姐定妆"></button><figcaption>1　姐姐定妆</figcaption></figure><figure><button class="pic" data-zoom="man-card"><img loading="lazy" src="../assets/one-more-shot/media/man-card.webp" alt="2　弟弟定妆"></button><figcaption>2　弟弟定妆</figcaption></figure></div></div>
+<div class="result"><h4>原声结果 <span>00:30</span></h4><button class="watch" data-play="happy" aria-label="播放第 2 条原声视频"><img loading="lazy" src="../assets/one-more-shot/media/happy-face.webp" alt="HappyWan Standard 试片画面"><span><svg><use href="#play"/></svg></span></button><button class="textlink" data-play="happy" data-time="0"><svg><use href="#play"/></svg>看文字还原的照相馆</button></div>
+<div class="assessment"><h4>我的回看</h4><p>原本想让两张中性定妆卡和空景一起工作。这次实际只传了姐弟两张卡，漏了背景图。好在提示词写了灰绿色幕布、木吧台、砖墙、斜天窗和脚架相机，也交代了谁靠吧台、谁拿照片。</p><p>两个人的台词接得顺，切到特写也认得出是同一对姐弟。单看这个结果，我愿意继续用 HappyWan 试戏。</p></div></div>
+
+<div class="sideNote"><div class="pair"><figure><button type="button" class="pic" data-zoom="early-room"><img src="../assets/one-more-shot/media/early-room.webp" loading="lazy" alt="首版 01.50 s · 有双人首帧"></button><figcaption>首版 01.50 s · 有双人首帧</figcaption></figure><figure><button type="button" class="pic" data-zoom="happy-room"><img src="../assets/one-more-shot/media/happy-room.webp" loading="lazy" alt="第二版 01.50 s · 只有定妆卡"></button><figcaption>第二版 01.50 s · 只有定妆卡</figcaption></figure></div><div><h4>漏掉空景后，哪些东西还在？</h4><p>两版都有木吧台、天窗和脚架相机，姐姐在左，弟弟在右。第二版光线偏冷，两人的距离也变了。如果要接着拍下一场，我会把空景补回去，再按图号核查站位。</p></div></div><details class="fold"><summary>展开第 2 次完整实投提示词 <small>HappyWan Standard　/　30 秒</small></summary>
+<div class="copyrow"><span>保留实际提交的图号、台词与节奏</span><button data-copy="p-happy">复制全文</button></div><pre id="p-happy">@图片1是姐姐，@图片2 是弟弟。定妆图用于身份和身材，女装短裤颜色按下文。两张定妆卡各代表同一人的不同视角，从第一帧就进入单一连续的真人电影空间，画面只有一位姐姐和一位弟弟。30秒，16:9。按自然普通话演出，保留真实皮肤和细微眼神。
+初夏午后的阁楼照相馆。深色木吧台横贯背景，左后方灰绿色摄影幕布和黄铜灯，右后方红砖墙、木脚架相机，右上天窗只在发丝边缘打出金光。柔和中性窗光照脸，肤色自然。两人都在吧台朝顾客的一侧，间距约一米。姐姐在画左，黑长直薄刘海、珍珠耳钉、米白无袖针织上衣、米白高腰短裤配棕色细腰带、白球鞋，双手捏着一张横向小照片。弟弟在画右，浅蓝敞衫白T恤、牛仔裤、运动鞋，背靠吧台，左肘搭台面，右手插袋。两人交谈只看对方。平视同轴正反打，姐姐看右，弟弟看左，肩膀只占边角，嘴型清楚。
+0–4秒 双人全景。轻松的日常玩笑，姐姐低头看照片，露齿笑，抬眼打趣：“你是不是又偷偷给我修脸了？”
+4–7秒 过姐姐肩拍弟弟。他懒洋洋地笑：“你想多了，我哪有那闲工夫。”
+7–10秒 反打姐姐。她正玩得开心，眼白清亮，眼周干爽，面颊与开场同色。扬眉笑问：“那你一直看着我笑什么？”她看着他等一句玩笑。
+10–15秒 过肩切弟弟特写。他本想接着逗她，视线停在她笑起来的眼睛上，收住笑，轻声：“姐……你刚才笑起来，特别像妈。”
+15–23秒 妈字落音后切姐姐，一个连续面部特写，按以下次序演完。
+15–17秒 她捏照片的手突然停了。嘴角还留着上一刻的弧度，嘴唇微张，眼睛定在他脸上，像没听懂。肤色和眼周保持上一镜状态。整整两秒安静，只听室内底噪。
+17–19秒 她才慢慢合上嘴，笑容一点点消失，眼神沉下来。轻轻眨一次眼，低声问：“是吗……”
+19–23秒 她低头看相纸，轻吸气：“我都快忘了，她笑起来是什么样了。”说到最后几个字声音才发紧，下眼睑开始积起泪光。话说完，一滴泪从一侧眼角滑下。
+23–25秒 切弟弟近景。他撑着吧台直起一点身子，急着解释：“姐，我不是故意……”
+25–30秒 切双人中近景。姐姐轻摇头接话：“没事。”瞥一眼相机，抬头望向弟弟，挤出一点笑：“再拍一张吧，这回你也来。”弟弟轻轻点头。
+姐姐清亮柔和，弟弟温暖中低音，两人各自音色贯穿始终。只说角色对应的完整台词，听者闭口。同期声保留纸张摩擦、呼吸和短暂静默。无配乐、旁白、字幕、拼贴、分屏或定妆卡文字。</pre></details>
+</article><article class="take" id="take-grid">
+<div class="takeTop"><div><div class="tag">TAKE 03　/　可灵 4.5 Preview</div><h3>把所有图拼成一张，行吗？</h3></div><span>单首帧　·　480p　·　5 秒　·　150 积分</span></div>
+<div class="flow">
+<div class="ins"><h4>输入图 <span>× 1</span></h4><div class="tiles n1"><figure><button class="pic" data-zoom="grid-input"><img loading="lazy" src="../assets/one-more-shot/media/grid-input.webp" alt="1　六格拼图，整张作为首帧"></button><figcaption>1　六格拼图，整张作为首帧</figcaption></figure></div></div>
+<div class="result"><h4>原声结果 <span>00:05</span></h4><button class="watch" data-play="grid" aria-label="播放第 3 条原声视频"><img loading="lazy" src="../assets/one-more-shot/media/grid.webp" alt="可灵 4.5 Preview 试片画面"><span><svg><use href="#play"/></svg></span></button><button class="textlink" data-play="grid" data-time="0"><svg><use href="#play"/></svg>从第一帧看拼图如何动</button></div>
+<div class="assessment"><h4>我的回看</h4><p>这次选的可灵入口用单首帧。我想把两人的正侧脸、双人构图、空景一次交给它。为避开两套短裤的冲突，左右只放脸，服装看中间上方的双人图。先跑 5 秒，只说第一句。</p><p>我的结论是这条不能用。开头六格一起动，约 1.6 秒后，上面中间那格才放大铺满。看起来几乎只用了那格，两张脸在整段里也没稳住。把拼图开头剪掉，仍然解决不了人脸问题。我停在了 5 秒。</p></div></div>
+
+<details class="fold"><summary>展开第 3 次完整实投提示词 <small>可灵 4.5 Preview　/　5 秒</small></summary>
+<div class="copyrow"><span>保留实际提交的图号、台词与节奏</span><button data-copy="p-grid">复制全文</button></div><pre id="p-grid">开场直接呈现上排正中那一格的吧台双人全景，铺满整幅16:9银幕。首图为同一场戏的六格参考。左列上下是同一位姐姐的正脸与侧脸，右列上下是同一位弟弟的正脸与侧脸，分别在过肩反打和面部特写中保持五官一致。上排正中只定服装、身材、站位与动作，下排正中只定照相馆陈设和光线。始终只有一位姐姐、一位弟弟，同处一个真实空间。直接切入实景，分格线、灰底头像、重复人物、照片墙和拼图动画都不进入表演。5秒，16:9，真人电影。全程单一镜头，画面稳定。
+姐姐在左，白色无袖针织衫、米白短裤，双手拿着同一张照片。弟弟在右，浅蓝敞衫白T、牛仔裤，背倚吧台，左肘搭台。两人同在木吧台前。右后方有木脚架相机和斜天窗，午后窗光柔和。
+0–1秒 已是满屏双人实景。姐姐低头看照片，轻笑出声。
+1–4秒 她抬眼看向右边的弟弟，开心地打趣：“你是不是又偷偷给我修脸了？”普通话原声，清亮自然，口型同步。
+4–5秒 弟弟看向姐姐，闭口扬起嘴角。她笑着等他接话。自然环境声，无字幕、旁白、音乐。</pre></details>
+</article><article class="take" id="take-kling">
+<div class="takeTop"><div><div class="tag">TAKE 04　/　可灵 4.5 Preview</div><h3>退回一张真正的开场图</h3></div><span>双人首帧　·　<strong class="spec">1080p · 30 秒</strong>　·　3,600 积分（约 36 元）</span></div>
+<div class="flow">
+<div class="ins"><h4>输入图 <span>× 1</span></h4><div class="tiles n1"><figure><button class="pic" data-zoom="start"><img loading="lazy" src="../assets/one-more-shot/media/start.webp" alt="1　双人吧台真人首帧"></button><figcaption>1　双人吧台真人首帧</figcaption></figure></div></div>
+<div class="result"><h4>原声结果 <span>00:30</span></h4><button class="watch" data-play="kling" aria-label="播放第 4 条原声视频"><img loading="lazy" src="../assets/one-more-shot/media/kling.webp" alt="可灵 4.5 Preview 试片画面"><span><svg><use href="#play"/></svg></span></button><button class="textlink" data-play="kling" data-time="12.7"><svg><use href="#play"/></svg>看约三秒的回答前停顿</button></div>
+<div class="assessment"><h4>我的回看</h4><p>直接用那张姐姐低头看照片、弟弟靠着吧台的双人全景，把完整的九句对白和每段表演写进去。两个人的空间关系已经在画面里，提示词就能把篇幅留给谁在说、谁在听、听完怎么变。</p><p>这是我最喜欢的一版。姐姐的笑容没有在切镜时突然消失，眼神先停住，随后才慢慢收住笑。原图里她低着头，正脸信息其实有限，不能说每个五官都还原了。即便这样，整场戏的完成度依然最好。</p></div></div>
+<aside><strong>一个还没验证的想法</strong><p>如果入口只能给首帧，我想先做一张两个人都正脸面向镜头的图，让五官充分露出来。再用提示词让他们转回彼此，进入对话。要是开头看镜头太生硬，后期就把这几秒剪掉。这个方法我没试过，这次胜出的可灵版用的仍然是低头那张图。</p></aside>
+<details class="fold"><summary>展开第 4 次完整实投提示词 <small>可灵 4.5 Preview　/　30 秒</small></summary>
+<div class="copyrow"><span>保留实际提交的图号、台词与节奏</span><button data-copy="p-kling">复制全文</button></div><pre id="p-kling">以首帧这张真人双人全景直接开场，30秒，16:9，人物身份严格按首帧。正反打与特写延续各自的脸型、眉眼间距、鼻梁、唇形和发际线。表情变化时保持同一张脸，皮肤有自然纹理。保留首帧身材比例、发型、衣着、场景和站位。画面始终只有这一对成年亲姐弟。人物在说话，生成可听的普通话原声对白和环境声，口型同步，镜头按对白自然切换。
+初夏午后的阁楼照相馆。木吧台、灰绿幕布、黄铜吊灯、红砖墙和右后方木脚架相机位置固定。右上天窗是发丝轮廓光，面部柔和中性光。姐弟站在吧台同一侧，相距约一米，吧台在两人身后。姐姐在左，黑长直薄刘海、珍珠耳钉、米白无袖针织上衣、米白高腰短裤和棕色细腰带，双手捏住同一张小照片。弟弟在右，浅蓝敞衫白T、牛仔裤、运动鞋，背靠吧台，左肘搭台，右手插袋。目光交接时姐姐看右，弟弟看左。平视过肩正反打，保持轴线，前景虚肩不遮住脸和嘴，切回双人保持左右不变。
+0–4秒 双人全景。轻松的日常玩笑，姐姐低头看照片，露齿笑，抬眼打趣：“你是不是又偷偷给我修脸了？”
+4–7秒 过姐姐肩拍弟弟。他懒洋洋地笑：“你想多了，我哪有那闲工夫。”
+7–10秒 反打姐姐。她正玩得开心，眼白清亮，眼周干爽，面颊与开场同色。扬眉笑问：“那你一直看着我笑什么？”她看着他等一句玩笑。
+10–15秒 过肩切弟弟特写。他本想接着逗她，视线停在她笑起来的眼睛上，收住笑，轻声：“姐……你刚才笑起来，特别像妈。”
+15–23秒 妈字落音后切姐姐，一个连续面部特写，按以下次序演完。
+15–17秒 她像突然忘了要接的话。嘴角还留着上一刻的弧度，嘴唇微张，眼睛定在他脸上，像没听懂。肤色和眼周保持上一镜状态。整整两秒安静，只听室内底噪。
+17–19秒 她才慢慢合上嘴，笑容一点点消失，眼神沉下来。轻轻眨一次眼，低声问：“是吗……”
+19–23秒 她低头看相纸，轻吸气：“我都快忘了，她笑起来是什么样了。”说到最后几个字声音才发紧，下眼睑开始积起泪光。话说完，一滴泪从一侧眼角滑下。
+23–25秒 切弟弟近景。他撑着吧台直起一点身子，急着解释：“姐，我不是故意……”
+25–30秒 切双人中近景。姐姐轻摇头接话：“没事。”瞥一眼相机，抬头望向弟弟，挤出一点笑：“再拍一张吧，这回你也来。”弟弟轻轻点头。
+姐姐清亮柔和，弟弟温暖中低音，两人各自音色贯穿始终。只说角色对应的完整台词，听者闭口。同期声保留纸张摩擦、呼吸和短暂静默。无配乐、旁白、字幕、拼贴、分屏或定妆卡文字。</pre></details>
+</article><article class="take" id="take-seed">
+<div class="takeTop"><div><div class="tag">TAKE 05　/　Seedance 2.6</div><h3>补齐空景与两张定妆卡</h3></div><span>全能参考　·　720p　·　30 秒　·　6,814 积分</span></div>
+<div class="flow">
+<div class="ins"><h4>输入图 <span>× 3</span></h4><div class="tiles n3"><figure><button class="pic" data-zoom="room"><img loading="lazy" src="../assets/one-more-shot/media/room.webp" alt="1　吧台空景"></button><figcaption>1　吧台空景</figcaption></figure><figure><button class="pic" data-zoom="woman-card"><img loading="lazy" src="../assets/one-more-shot/media/woman-card.webp" alt="2　姐姐定妆"></button><figcaption>2　姐姐定妆</figcaption></figure><figure><button class="pic" data-zoom="man-card"><img loading="lazy" src="../assets/one-more-shot/media/man-card.webp" alt="3　弟弟定妆"></button><figcaption>3　弟弟定妆</figcaption></figure></div></div>
+<div class="result"><h4>原声结果 <span>00:30</span></h4><button class="watch" data-play="seed" aria-label="播放第 5 条原声视频"><img loading="lazy" src="../assets/one-more-shot/media/seed.webp" alt="Seedance 2.6 试片画面"><span><svg><use href="#play"/></svg></span></button><button class="textlink" data-play="seed" data-time="2.6"><svg><use href="#play"/></svg>回看开头第一次切镜</button></div>
+<div class="assessment"><h4>我的回看</h4><p>图 1 固定照相馆和光线，图 2、图 3 分别固定姐姐与弟弟。第一帧就让两人入画。上一次漏传背景让我多做了一项检查，逐张对照提示词里的图号，再核实顺序和数量。</p><p>九句对白完整，听到“妈”之后能等一等再开口，成片我排第二。不过开头有一处切镜让我觉得有点崩。再算上这次的花费，这类片子我个人大概不会选它。下面留了开头第一次切换前后的画面，方便你自己看。</p></div></div>
+<div class="sideNote"><div class="pair"><figure><button class="pic" data-zoom="seed-out"><img loading="lazy" src="../assets/one-more-shot/media/seed-out.webp" alt="03.70 s · 双人全景"></button><figcaption>03.70 s · 双人全景</figcaption></figure><figure><button class="pic" data-zoom="seed-in"><img loading="lazy" src="../assets/one-more-shot/media/seed-in.webp" alt="04.07 s · 过肩反打"></button><figcaption>04.07 s · 过肩反打</figcaption></figure></div><div><h4>看切点时，先盯住一处</h4><p>把视线放在弟弟的肩膀、手肘和吧台上，反复看切换前后。再看说话时嘴形有没有跟上。这里展示的是一个回看位置，具体哪里让你出戏，可以有不同判断。</p></div></div>
+<details class="fold"><summary>展开第 5 次完整实投提示词 <small>Seedance 2.6　/　30 秒</small></summary>
+<div class="copyrow"><span>保留实际提交的图号、台词与节奏</span><button data-copy="p-seed">复制全文</button></div><pre id="p-seed">@图片1 只定午后照相馆的空间和光线，@图片2 是姐姐，@图片3 是弟弟。每张定妆卡各角度是同一个人，锁定脸和身材，姐姐短裤按下文的米白色。开场姐弟已在画中。真人电影，30秒，16:9，自然普通话。
+镜头在顾客区正对木吧台。两人都站在吧台前，吧台在两人身后，间距约一米。姐姐在画左三分之一，身后是灰绿幕布，身体朝右，双手捏一张横向小照片。黑长直薄刘海，珍珠耳钉，米白无袖针织上衣、米白高腰短裤、棕色细腰带、白球鞋。弟弟在画右三分之一，位于三脚架相机左前方，背倚吧台，左肘搭台，右手插袋，转头向左看姐姐。浅蓝敞衫白T、牛仔裤、运动鞋。右上天窗勾亮发丝，面部中性柔光。平视，过肩反打不越轴，姐姐看右，弟弟看左，切回双人时左右不换位，虚肩只占边角，嘴型清楚。
+0–4秒 双人全景。轻松的日常玩笑，姐姐低头看照片，露齿笑，抬眼打趣：“你是不是又偷偷给我修脸了？”
+4–7秒 过姐姐肩拍弟弟。他懒洋洋地笑：“你想多了，我哪有那闲工夫。”
+7–10秒 反打姐姐。她正玩得开心，眼白清亮，眼周干爽，面颊与开场同色。扬眉笑问：“那你一直看着我笑什么？”她看着他等一句玩笑。
+10–15秒 过肩切弟弟特写。他本想接着逗她，视线停在她笑起来的眼睛上，收住笑，轻声：“姐……你刚才笑起来，特别像妈。”
+15–23秒 妈字落音后切姐姐，一个连续面部特写，按以下次序演完。
+15–17秒 她像突然忘了要接的话。嘴角还留着上一刻的弧度，嘴唇微张，眼睛定在他脸上，像没听懂。肤色和眼周保持上一镜状态。整整两秒安静，只听室内底噪。
+17–19秒 她才慢慢合上嘴，笑容一点点消失，眼神沉下来。轻轻眨一次眼，低声问：“是吗……”
+19–23秒 她低头看相纸，轻吸气：“我都快忘了，她笑起来是什么样了。”说到最后几个字声音才发紧，下眼睑开始积起泪光。话说完，一滴泪从一侧眼角滑下。
+23–25秒 切弟弟近景。他撑着吧台直起一点身子，急着解释：“姐，我不是故意……”
+25–30秒 切双人中近景。姐姐轻摇头接话：“没事。”瞥一眼相机，抬头望向弟弟，挤出一点笑：“再拍一张吧，这回你也来。”弟弟轻轻点头。
+姐姐清亮柔和，弟弟温暖中低音，两人各自音色贯穿始终。只说角色对应的完整台词，听者闭口。同期声保留纸张摩擦、呼吸和短暂静默。无配乐、旁白、字幕、拼贴、分屏或定妆卡文字。</pre></details>
+</article></div></section>
+<section class="pwrap chapter" id="cost"><div class="mark">05　/　成本复盘</div><div class="heading"><h2>下一次，我会怎么花积分？</h2><p>先用 HappyWan 看对白和节奏能不能成立。确定要这一场戏，再把原本就能用作开场的双人图交给可灵。这是我这次看完五条片子后的选择。</p></div>
+<aside class="priceFocus"><div><h3>可灵 4.5 Preview · 双人首帧</h3><p><b>1080p</b> · 30 秒</p></div><div><p><b>3,600</b> 积分</p><span>约 36 元</span></div></aside>
+<p class="costContext">同拍 30 秒，为什么没列可灵 720p？我在 RHTV 重新打开这条 <b>可灵 4.5 Preview</b> 单首帧的设置，只能选 <b>480p 和 1080p</b>，没有 720p 报价。480p 当时的报价是 900 积分，约 9 元。最终我选了 1080p，实扣 3,600 积分。<a href="#offers"><span translate="no" data-rh-t="costLink">看 RunningHub 会员折算、贞贞 API 试片价和邀请码 ↓</span></a></p>
+<div class="costGrid"><div class="tableWrap"><table><caption>RHTV 视频生成费用 · 按 100 积分约合 1 元换算</caption><thead><tr><th>试拍</th><th>规格</th><th>预估积分</th><th>实扣积分</th></tr></thead><tbody><tr><th><a href="#take-early">HappyWan 首版</a></th><td>480p · 30 秒</td><td>1,140</td><td>1,140<small>约 11.40 元</small></td></tr><tr><th><a href="#take-happy">HappyWan 双卡</a></th><td>720p · 30 秒</td><td>2,250</td><td>2,250<small>约 22.50 元</small></td></tr><tr><th><a href="#take-grid">可灵拼图</a></th><td>480p · 5 秒</td><td>150</td><td>150<small>约 1.50 元</small></td></tr><tr class="klingCost"><th><a href="#take-kling">可灵双人首帧</a></th><td><strong>1080p</strong> · 30 秒</td><td>3,600</td><td>3,600<small>约 36.00 元</small></td></tr><tr><th><a href="#take-seed">Seedance 三图</a></th><td>720p · 30 秒</td><td>6,804</td><td>6,814<small>约 68.14 元</small></td></tr></tbody><tfoot><tr><th colspan="2">合计 · 五次生成</th><td>13,944</td><td>13,954<small>约 139.54 元</small></td></tr></tfoot></table>
+<p class="note">Seedance 2.6 比预估多扣了 10 积分。表内仅统计这五次视频生成，不含制图与剪辑。实际价格以使用时的平台结算为准。</p></div>
+<div class="finalNote"><h3>我的两份排名</h3><h4>只看成片</h4><p>可灵 <span>›</span> Seedance 2.6 <span>›</span> HappyWan</p><h4>再考虑性价比</h4><p>可灵 <span>›</span> HappyWan <span>›</span> Seedance 2.6</p><hr><p class="why">可灵这条是 1080p，HappyWan 那条是 720p。按基准换算，两条相差 13.50 元。看完姐姐那几秒的停顿和表情，我觉得这笔钱花得值。</p></div></div>
+<section id="offers" aria-labelledby="offerTitle">
+<div class="mark">06　/　<span translate="no" data-rh-t="mark">工具推荐 · 含邀请链接</span></div>
+<div class="heading"><h2 id="offerTitle">长期用和偶尔用，怎么选？</h2><p>这次用可灵 4.5 Preview 试拍 480p，5 秒实扣 150 积分，按基准价算是 0.30 元/秒。下面的年费单价都按每月用足积分折算。</p></div>
+<div class="unitGrid" role="group" aria-label="可灵 4.5 Preview 480p 每秒价格对照">
+<div><span>RunningHub · 畅享版 A / B / C</span><strong>约 0.15～0.18 元/秒</strong><small>年费 1,389～3,999 元，B、C 两档约 0.153 元/秒</small></div>
+<div><span>RunningHub · 大师版 C</span><strong>约 0.078 元/秒</strong><small>当时折合约 2.6 折，0.30 × 26% = 0.078</small></div>
+<div><span>贞贞 API · 免会员，按次付费</span><strong>约 0.16 元/秒</strong><small>我的使用经验，具体以任务结算为准</small></div>
+</div>
+<div class="offersGrid">
+<article class="rhOffer">
+<h3>长期用，选 RunningHub</h3>
+<p>以 2026 年 12 月 22 日记录的国内站年度大师版 C 为例，用足每月积分后，平均每积分约 <b>0.0026 元</b>，相当于基准价的 <b>2.6 折</b>。</p>
+<div class="rateList" aria-label="同为30秒，按不同积分成本换算">
+<div class="rateHead"><span>30 秒 · 单条</span><span>基准换算</span><span>约 2.6 折</span></div>
+<div><span><b>HappyWan</b><small>720p · 实扣 2,250 积分</small></span><span>¥22.50</span><b>¥5.85</b></div>
+<div><span><b>可灵 4.5 Preview</b><small>1080p · 实扣 3,600 积分</small></span><span>¥36.00</span><b>¥9.36</b></div>
+<div><span><b>可灵 4.5 Preview</b><small>480p · 曾报价 900 积分</small></span><span>¥9.00</span><b>¥2.34</b></div>
+</div>
+<p class="bill">HappyWan 720p 和可灵 1080p 两条入选片按基准合计 58.50 元。如果用足这档会员积分，摊下来约 <b>15.21 元</b>。480p 只查过价，没跑这条 30 秒。</p>
+<details class="terms"><summary>年费要付多少？每月有多少积分？</summary><p>国内站畅享版 A 年付 1,389 元，每月 19,300 积分。B 年付 2,799 元，每月 45,800 积分。C 年付 3,999 元，每月 65,200 积分。按每秒 30 积分算，A 每秒约 0.18 元，B 和 C 每秒都约 0.153 元。</p><p>我查价时，大师版 C 一次付 15,999 元，当时共计 15 个月，每月发 409,000 积分。用 15,999 元除以 15 个月的总积分，约为 0.0026 元／积分。表中按这个近似单价计算。</p><p>积分按月发放，页面提示有效期 31 天，到期未用的会清零。实际用得少，单条成本就高。扣掉的积分数不变，不能在折算价上再打一次折。查价日期为 2026 年 12 月 22 日，开通前先核对当期权益。</p></details>
+
+</article>
+<article class="zzOffer">
+<h3>用量不大，选贞贞 API</h3>
+<p>我用 Hermes 接 <b>ZZAI 贞贞 API</b> 做图、拍视频。模型全，价格划算，调用也很稳定。偶尔有个想法想试一试，按次付费就够了。</p>
+<p>下面两组是我在贞贞 API 的历史实扣。《再拍一张》的五次试拍都在 RHTV 完成，费用单独统计。</p>
+<div class="sampleBills">
+<div><span>Seedance 2.5 Flash<small>文生视频 · 480p · 5 秒</small></span><b>¥2.228</b></div>
+<div><span>MiniMax H3<small>两条成功任务 · 每条实扣</small></span><b>¥2.10</b></div>
+</div>
+<div class="memory"><h4>同样试拍 5 秒</h4><p>可灵 4.5 Preview 选 480p，按我的经验，贞贞 API 一条约 <b>0.80 元</b>。RunningHub 大师版 C 按当时的价格用足积分，一条约 <b>0.39 元</b>。</p></div>
+<p class="bill">贞贞 API 模型页显示的是预估价。查实际花费时，我看任务日志里的「实际扣费」。</p>
+
+</article>
+</div>
+<div class="rh-box rh-overview" translate="no"><strong>RunningHub</strong><div class="rh-reward"><span translate="no" data-rh-t="benefit">注册领取会员满减券，每日还可领取 30 创作积分。</span><span translate="no" data-rh-t="terms" class="rh-terms">具体权益以平台福利中心为准。</span></div><div translate="no" data-rh-t="hint" class="rh-hint">已注册但没填码？复制对应站点的邀请码，能否补填以平台提示为准。</div></div><p translate="no" data-rh-t="filmNote" class="note disclosure">以下是我的邀请链接，通过链接注册或消费，我可能收到平台奖励。国内站与海外站的套餐和优惠各自独立。</p>
+<div class="inviteGrid"><article class="inviteCard"><a href="https://www.runninghub.cn?inviteCode=cn-v1085" target="_blank" rel="sponsored noopener noreferrer"><strong>RunningHub <span translate="no" data-rh-t="cn">国内站</span></strong><span aria-hidden="true">↗</span></a><p translate="no" data-rh-t="canvas">RHTV 画布与会员套餐</p><section class="rh-box rh-film" translate="no"><div class="rh-row"><span translate="no" data-rh-t="copy" class="rh-caption">复制邀请码</span><button type="button" class="rh-key" data-rh-code="cn-v1085" data-rh-site="cn" aria-label="复制国内站邀请码 cn-v1085"><span translate="no" data-rh-t="cn">国内站</span><code dir="ltr">cn-v1085</code><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="rh-paper"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16a2 2 0 0 1-1-2V6a3 3 0 0 1 3-3h8a2 2 0 0 1 2 1"/></g><path class="rh-check" d="m4 12 5 5L20 6"/></svg></button></div></section>
+<div class="shareUrl"><code>https://www.runninghub.cn?inviteCode=cn-v1085</code><button type="button" data-rh-url data-rh-site="cn" translate="no" data-rh-t="copyLink">复制链接</button></div></article><article class="inviteCard"><a href="https://www.runninghub.ai?inviteCode=rh-v1394" target="_blank" rel="sponsored noopener noreferrer"><strong>RunningHub <span translate="no" data-rh-t="ai">海外站</span></strong><span aria-hidden="true">↗</span></a><p translate="no" data-rh-t="global">海外站入口，独立计价</p><section class="rh-box rh-film" translate="no"><div class="rh-row"><span translate="no" data-rh-t="copy" class="rh-caption">复制邀请码</span><button type="button" class="rh-key" data-rh-code="rh-v1394" data-rh-site="ai" aria-label="复制海外站邀请码 rh-v1394"><span translate="no" data-rh-t="ai">海外站</span><code dir="ltr">rh-v1394</code><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="rh-paper"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16a2 2 0 0 1-1-2V6a3 3 0 0 1 3-3h8a2 2 0 0 1 2 1"/></g><path class="rh-check" d="m4 12 5 5L20 6"/></svg></button></div></section>
+<div class="shareUrl"><code>https://www.runninghub.ai?inviteCode=rh-v1394</code><button type="button" data-rh-url data-rh-site="ai" translate="no" data-rh-t="copyLink">复制链接</button></div></article><article class="inviteCard"><a href="https://www.zzai.app/?s=TW7X" target="_blank" rel="sponsored noopener noreferrer"><strong>ZZAI 贞贞 API</strong><span aria-hidden="true">↗</span></a><p>图片、视频与 API</p><div><span>邀请码</span><code>TW7X</code><button type="button" data-invite="TW7X" aria-label="复制ZZAI 贞贞 API邀请码">复制码</button></div><div class="shareUrl"><code>https://www.zzai.app/?s=TW7X</code><button type="button" data-copyurl aria-label="复制ZZAI 贞贞 API邀请链接">复制链接</button></div></article></div>
+</section>
+
+</section></div>
+<footer><div class="pwrap"><a class="logo" href="#top"><svg><use href="#iris"/></svg>影像手记</a><a href="#top">回到顶部 ↑</a></div></footer>
+<dialog id="viewer" aria-labelledby="caption"><div class="viewHead"><span id="caption"></span><button id="closeView" aria-label="关闭预览">×</button></div><div id="mediaSlot"></div></dialog>
+<div role="status" id="toast"></div>
+<script type="application/json" id="rh-words">{"headline": ["专属邀请福利", "Invite benefits", "招待特典", "초대 혜택", "Бонусы по приглашению"], "benefit": ["注册领取会员满减券，每日还可领取 30 创作积分。", "Sign up with an invite for membership discount coupons. You can also claim 30 creation credits each day.", "招待で登録すると、会員料金の割引クーポンがもらえます。毎日 30 創作ポイントも受け取れます。", "초대로 가입하면 멤버십 할인 쿠폰을 받을 수 있습니다. 매일 창작 포인트 30점도 받을 수 있습니다.", "Зарегистрируйтесь по приглашению, чтобы получить купоны на скидку на подписку. Каждый день можно забирать 30 баллов для творчества."], "terms": ["具体权益以平台福利中心为准。", "See the RunningHub Benefits Center for current terms.", "特典の詳細は RunningHub の特典センターでご確認ください。", "자세한 조건은 RunningHub 혜택 센터에서 확인하세요.", "Актуальные условия смотрите в центре бонусов RunningHub."], "hint": ["已注册但没填码？复制对应站点的邀请码，能否补填以平台提示为准。", "Already registered without a code? Copy the code for your site and check whether RunningHub lets you add it.", "登録時にコードを入力しなかった場合は、ご利用のサイトのコードをコピーしてください。後から入力できるかはサイトでご確認ください。", "가입할 때 코드를 놓치셨나요? 해당 사이트의 코드를 복사한 뒤 추가 입력이 가능한지 확인하세요.", "Уже зарегистрировались без кода? Скопируйте код своего сайта и проверьте, можно ли добавить его позже."], "cn": ["国内站", "China", "中国版", "중국", "Китай"], "ai": ["海外站", "Global", "海外版", "글로벌", "Global"], "joinCn": ["国内站注册", "Sign up · China", "中国版に登録", "중국 사이트 가입", "Регистрация в Китае"], "joinAi": ["海外站注册", "Sign up · Global", "海外版に登録", "글로벌 사이트 가입", "Регистрация Global"], "title": ["八、邀请注册和签到权益", "8. Sign-up and daily rewards", "8. 招待登録と毎日の特典", "8. 초대 가입 및 일일 혜택", "8. Бонусы за регистрацию и ежедневные награды"], "copy": ["复制邀请码", "Copy invite code", "招待コードをコピー", "초대 코드 복사", "Скопировать код приглашения"], "canvas": ["RHTV 画布与会员套餐", "RHTV canvas and membership plans", "RHTV キャンバスと会員プラン", "RHTV 캔버스 및 멤버십 요금제", "Холст RHTV и тарифы подписки"], "global": ["海外站入口，独立计价", "The global site has separate pricing.", "海外版の料金体系は別です。", "글로벌 사이트 요금은 별도입니다.", "У международного сайта свои тарифы."], "linkDone": ["邀请链接已复制", "Invite link copied", "招待リンクをコピーしました", "초대 링크를 복사했습니다", "Ссылка скопирована"], "manualLink": ["请手动复制邀请链接", "Copy the invite link manually", "招待リンクを手動でコピーしてください", "초대 링크를 직접 복사하세요", "Скопируйте ссылку вручную"], "copyLink": ["复制链接", "Copy link", "リンクをコピー", "링크 복사", "Копировать ссылку"], "ok": ["已复制邀请码", "Invite code copied", "招待コードをコピーしました", "초대 코드를 복사했습니다", "Код приглашения скопирован"], "manual": ["未能自动复制，请手动复制邀请码", "Couldn’t copy automatically. Copy the code manually", "自動コピーできません。コードを手動でコピーしてください", "자동 복사 실패. 코드를 직접 복사하세요", "Скопируйте код вручную"], "close": ["关闭", "Close", "閉じる", "닫기", "Закрыть"], "creator": ["发布 ComfyUI 工作流和 AI 应用，可获得 RH 币收益。", "Publish ComfyUI workflows and AI apps to earn RH coins.", "ComfyUI ワークフローや AI アプリの公開で RH コインを獲得できます。", "ComfyUI 워크플로와 AI 앱을 공개해 RH 코인을 받을 수 있습니다.", "Публикуйте процессы ComfyUI и приложения с ИИ, чтобы получать монеты RH."], "disclosure": ["部分链接含我的邀请码，我可能获得平台奖励。具体权益以各平台说明为准。", "Some links include my invite code and may earn me a reward. Each platform sets its own terms.", "一部のリンクには私の招待コードが含まれ、私に報酬が入る場合があります。特典の条件は各サイトでご確認ください。", "일부 링크에 제 초대 코드가 포함되어 제가 보상을 받을 수 있습니다. 혜택 조건은 각 플랫폼에서 확인하세요.", "В некоторых ссылках есть мой код приглашения. Я могу получить вознаграждение. Условия определяет каждая платформа."], "sponsor": ["合作推荐", "Partner offer", "提携サービス", "제휴 추천", "Партнёрское предложение"], "monthly": ["批量生成视频可查看 RunningHub 会员套餐。", "For batch video generation, see RunningHub’s membership plans.", "動画の一括生成には RunningHub の会員プランをご確認ください。", "여러 영상을 생성하려면 RunningHub 멤버십 요금제를 확인하세요.", "Для пакетной генерации видео посмотрите тарифы RunningHub."], "navInvite": ["注册福利", "Sign-up benefits", "登録特典", "가입 혜택", "Бонусы за регистрацию"], "cloud": ["云端运行 ComfyUI 工作流，无需占用本地显卡。", "Run ComfyUI workflows in the cloud without using your local GPU.", "ローカルの GPU を使わず、クラウドで ComfyUI のワークフローを実行できます。", "로컬 GPU 없이 클라우드에서 ComfyUI 워크플로를 실행할 수 있습니다.", "Запускайте процессы ComfyUI в облаке без нагрузки на видеокарту компьютера."], "offers": ["平台与邀请码", "Platforms and invite codes", "サービスと招待コード", "플랫폼 및 초대 코드", "Платформы и коды приглашения"], "goOffers": ["推广 · 查看费用和邀请码 ↓", "Partner links · Costs and invite codes ↓", "PR · 料金と招待コードを見る ↓", "광고 · 요금 및 초대 코드 보기 ↓", "Реклама · Цены и коды приглашения ↓"], "filmNote": ["以下是我的邀请链接，通过链接注册或消费，我可能收到平台奖励。国内站与海外站的套餐和优惠各自独立。", "I may earn rewards if you sign up or pay through these links. Plans and offers differ between China and Global.", "以下は私の招待リンクです。登録や購入で私が報酬を受け取る場合があります。中国版と海外版ではプランや特典が異なります。", "아래 초대 링크로 가입하거나 결제하면 제가 보상을 받을 수 있습니다. 중국 사이트와 글로벌 사이트는 요금제와 혜택이 다릅니다.", "За регистрацию или покупку по этим ссылкам я могу получить вознаграждение. Тарифы и предложения в Китае и в международной версии различаются."], "memberNote": ["披露：以上包含我的邀请链接，你注册或消费后我可能获得平台奖励或返佣，不影响你的权益和价格。不想用邀请链接，可直接访问 runninghub.cn、runninghub.ai 或 zzai.app。", "Some links include my invite code. I may receive a reward or commission if you sign up or make a purchase. Your benefits and price stay the same. To skip referrals, visit runninghub.cn, runninghub.ai or zzai.app directly.", "上記には私の招待リンクが含まれます。登録や購入により私が報酬を受け取る場合がありますが、料金や特典は変わりません。招待リンクを使わない場合は runninghub.cn、runninghub.ai、zzai.app に直接アクセスしてください。", "위 링크로 가입하거나 결제하면 제가 보상을 받을 수 있습니다. 이용자의 혜택과 가격은 동일합니다. 초대 링크를 원하지 않으면 runninghub.cn, runninghub.ai 또는 zzai.app을 직접 방문하세요.", "За регистрацию или покупку по моим ссылкам я могу получить вознаграждение. Ваши условия и цена не изменятся. Для входа без приглашения откройте runninghub.cn, runninghub.ai или zzai.app напрямую."], "costLink": ["看 RunningHub 会员折算、贞贞 API 试片价和邀请码 ↓", "RunningHub membership costs, ZZAI trial costs and invite codes ↓", "RunningHub 会員料金の換算、ZZAI の試作費用と招待コード ↓", "RunningHub 멤버십 비용, ZZAI 테스트 비용 및 초대 코드 ↓", "Стоимость подписки RunningHub, пробных роликов ZZAI и коды приглашения ↓"], "mark": ["工具推荐 · 含邀请链接", "Tools · Includes referral links", "おすすめツール・招待リンクを含みます", "추천 도구 · 초대 링크 포함", "Инструменты · Есть реферальные ссылки"]}</script><script src="../home/rh-invite.js?v=7141a20810cb"></script></body></html>

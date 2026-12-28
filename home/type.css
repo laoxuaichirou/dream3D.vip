@@ -1,0 +1,209 @@
+/* The text-first candidate is loaded only by the two review entry points. */
+@media (max-width:560px) {
+  html[data-design=new][data-theme=dark-blue] body.studio {
+    --base:#0b141f;--nav:#0b1520f5;--plane-quiet:#152331;
+    --title:#f5f8fc;--txt:#ecf1f7;--secondary:#c5d4e5;--muted:#a7bace;
+    --accent:#a7d4ff;--glint:#cde7ff;--hint:#b1cee7;
+    --vendor1:linear-gradient(108deg,#234361,#274c6c 48%,#295678);
+    --vendor2:linear-gradient(108deg,#252e48,#303958 72%,#353f61);
+    --action:#d9efff;--desc:#c2d7e9;
+    --drive1:#2d4f6c;--drive2:#253d53;--drive3:#1c3645;
+    --drive4:#222f45;--drive5:#1e283b;--drive6:#182939;
+    --tool1:#1d3245;--tool2:#192a3c;--tool3:#162434;
+    --sheet:#142232;--soft-rule:#c5def521;--code:#cee8ff;
+    --surface-ink:#e9f4ff;--surface-sub:#bfd0e1;
+  }
+  html[data-design=new][data-theme=black-gold] body.studio {
+    --base:#171411;--nav:#191512f5;--plane-quiet:#261f1a;
+    --title:#fff8ec;--txt:#f7efe5;--secondary:#ddcebf;--muted:#bfafa2;
+    --accent:#f0c88c;--glint:#ffe1af;--hint:#eac999;
+    --vendor1:linear-gradient(109deg,#503922,#684725 58%,#78532b);
+    --vendor2:linear-gradient(109deg,#3a2825,#4e3230 72%,#583937);
+    --action:#ffebc6;--desc:#f1d9bd;
+    --drive1:#664929;--drive2:#4d3a29;--drive3:#433429;
+    --drive4:#412e29;--drive5:#342623;--drive6:#322b23;
+    --tool1:#403225;--tool2:#382b23;--tool3:#2f251e;
+    --sheet:#29211c;--soft-rule:#ffe6c423;--code:#ffe3b1;
+    --surface-ink:#fff5e7;--surface-sub:#e2cdb8;
+  }
+
+  html[data-design=new] body.studio.ds-enhanced {
+    --stack:clamp(30px,8.5vw,45px);
+    --inset:clamp(13px,4.1vw,19px);
+    --gap:clamp(9px,2.6vw,14px);
+    --round:clamp(13px,3.8vw,18px);
+    --heading:clamp(22px,5.95vw,27px);
+    --item:clamp(15px,4.21vw,18px);
+    --note:clamp(12px,3.25vw,14px);
+    --mist:.115;
+    /* The name itself is the home link, also when the header switches language. */
+    & .ds-nav-shell .ds-nav {width:calc(100% - var(--gutter) - var(--gutter) + 8px);margin-left:var(--gutter)}
+    & .ds-brand {min-height:44px;width:max-content;gap:0}
+    & .ds-nav-shell .ds-brand-mark,
+    & .ds-brand-copy small,
+    & #benefits .vendor>i,
+    & #ds-main #drives .drive .openDrive i,
+    & #searchDialog #results .openDrive i,
+    & #findFiles svg, & #findFiles i,
+    & #apps .app i {display:none}
+    & .ds-nav-shell .ds-brand .ds-brand-copy {display:block}
+    & .ds-nav-shell .ds-brand-copy strong {
+      font:800 clamp(16px,4.6vw,21px)/1.12 "Segoe UI",Arial,sans-serif;
+      letter-spacing:.035em;color:var(--title);text-transform:uppercase;white-space:nowrap
+    }
+    & .ds-brand-copy strong span {font-weight:400;color:var(--accent);letter-spacing:.045em}
+    & .ds-brand:hover .ds-brand-copy strong {color:var(--glint)}
+    & .signature:before {content:none}
+    & .heroCopy .signature {letter-spacing:.205em;font-size:10.5px;font-weight:650}
+    & #slideTitle {letter-spacing:-.025em;font-weight:740;margin:6px 0}
+    & #heroActions .primary {border-radius:12px}
+    & #heroActions .copy b {margin-inline-start:3px;letter-spacing:.03em}
+    & #choices button {font-size:14px;font-weight:500}
+    & #choices button[aria-pressed=true] {font-weight:680}
+    & #choices button[aria-pressed=true]:after {left:25%;right:25%}
+    & main .head h2,& main #library h2 {
+      color:var(--title);font-size:var(--heading);font-weight:730;letter-spacing:-.025em;line-height:1.36;
+      text-shadow:none;text-wrap:balance
+    }
+    & main .head .more {font-size:13px;color:var(--hint);font-weight:500}
+    & .priority {margin-top:22px;gap:26px}
+    & .head,& #tools .head,& #benefits .head,& #ds-main #drives .head {margin:0 0 11px}
+    & #benefits .partnerGrid {gap:var(--gap)}
+    & #benefits .vendor {
+      display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;
+      padding:14px var(--inset);min-height:85px;border-radius:var(--round);
+      background:var(--vendor1);border:0;text-shadow:none
+    }
+    & #benefits .vendor:not(.rh) {background:var(--vendor2)}
+    & #benefits .vendor>div:not(.offers) {grid-column:1;grid-row:1}
+    & #benefits .vendor h3 {
+      font-size:clamp(18px,4.85vw,22px);letter-spacing:-.015em;font-weight:680;line-height:1.35;
+      color:var(--title)
+    }
+    & #benefits .vendor .provider-link {gap:3px;min-width:0;max-width:100%}
+    & #benefits .vendor .provider-link:after {inset:-8px 0 -11px}
+    & #benefits .vendor .provider-link svg {color:var(--desc);width:14px;height:14px;flex-shrink:0}
+    & #benefits .vendor p {font-size:var(--note);line-height:1.44;color:var(--desc);margin:5px 0 0;font-weight:400;letter-spacing:.01em}
+    & #benefits .vendor .offers {grid-column:2;grid-row:1;gap:0 14px;align-items:center}
+    & #benefits .vendor .offers a:nth-child(n) {
+      font-size:13px;font-weight:600;gap:2px;line-height:1.4;color:var(--action)
+    }
+    & #benefits .vendor .offers a:nth-child(2) {color:var(--surface-ink);font-weight:500}
+    & #benefits .vendor .offers a svg {width:13px;height:13px}
+    & #benefits #partners {margin-top:6px}
+    & #benefits #partners a {font-weight:550;font-size:13.5px;min-height:44px}
+    & #benefits .disclose {color:var(--muted);font-size:12px;line-height:1.6;text-wrap:balance}
+    /* Equal hit areas; the first two downloads have the strongest tones. */
+    & #ds-main #drives, & #searchDialog #results {
+      --ico:0px;--indent:0px;
+      & .driveGrid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+      & .drive.clip {--tile:var(--drive1)}
+      & .drive.kit {--tile:var(--drive2)}
+      & .drive.pack {--tile:var(--drive3)}
+      & .drive.models {--tile:var(--drive4)}
+      & .drive.prompts {--tile:var(--drive5)}
+      & .drive.agent {--tile:var(--drive6)}
+      & .drive::before,& .drive::after {content:none}
+      & .drive:nth-child(n) {
+        min-height:94px;padding:15px var(--inset) 14px;align-items:flex-start;
+        display:flex;flex-direction:column;gap:0;justify-content:flex-start;
+        background:linear-gradient(117deg,#ffffff07,transparent 78%),var(--tile,var(--sheet));
+        border:0;box-shadow:none;border-radius:var(--round);margin:0;isolation:isolate;
+      }
+      & .drive .openDrive {min-width:0;max-width:100%;min-height:25px;gap:0}
+      & .drive .openDrive::after {border-radius:var(--round)}
+      & .drive .openDrive>svg {display:none}
+      & .drive .openDrive strong {font-size:var(--item);line-height:1.4;letter-spacing:0;color:var(--surface-ink);font-weight:650}
+      & .drive small,& .drive small.pw {
+        margin:7px 0 0;font-size:var(--note);color:var(--surface-sub);line-height:1.5;
+        max-width:100%;overflow-wrap:anywhere
+      }
+      & .drive small.pw {font-size:12px;margin-top:1px}
+      & .drive .copy {
+        display:inline-flex;align-items:center;margin:0 0 -6px;gap:7px;
+        min-height:44px;padding:0 0 7px;max-width:100%;font-size:var(--note);line-height:1.4;
+        color:var(--surface-sub);font-weight:400
+      }
+      & .drive .copy b {font:650 15px/1.45 Consolas,monospace;letter-spacing:.035em;color:var(--code);margin-inline-start:3px}
+      & .drive .copy svg {width:15px;height:15px;flex:none;color:var(--code)}
+      & .drive:focus-within {outline:2px solid var(--glint);outline-offset:2px}
+      & .drive .copy:focus-visible {outline:2px solid var(--glint);outline-offset:1px}
+    }
+    & #ds-main #drives .directoryLinks {gap:16px}
+    & #findFiles {gap:0;min-width:44px;justify-content:center;-webkit-tap-highlight-color:transparent}
+    & #findFiles:active {color:var(--title);text-decoration:underline}
+    & #searchDialog #results .driveGrid {grid-template-columns:repeat(auto-fit,minmax(min(100%,139px),1fr))}
+    & #searchDialog #results .drive {--inset:12px;--item:15px}
+    /* Article and video covers already separate the content. Keep their edges clean. */
+    & #picks .feature small {font-size:11px;letter-spacing:.115em;font-weight:600;margin:12px 0 5px}
+    & #picks .feature h3 {display:block;margin:0;font-size:var(--item);font-weight:600;line-height:1.5;text-wrap:balance}
+    & #picks .feature:first-child h3 {font-size:clamp(16px,4.92vw,22px);font-weight:680;letter-spacing:-.01em}
+    & #picks .features {gap:22px 14px}
+    & #reading .filters button {font-weight:500}
+    & #reading .filters button[aria-pressed=true] {color:var(--accent);font-weight:650}
+    & #latest .head {margin-bottom:11px}
+    & #briefList {
+      background:var(--sheet);padding:2px var(--inset);border-radius:var(--round);border:0;
+    }
+    & #briefList .post {padding:16px 0;border-color:var(--soft-rule)}
+    & #briefList .post:last-child {border:0}
+    & #briefList .postLink strong {font-size:clamp(15px,4.05vw,17px);font-weight:510;line-height:1.56;color:var(--txt)}
+    & #briefList .postLink small {color:var(--hint);font-size:12px;font-weight:500}
+    & #briefList .postLink time {color:var(--muted);font-family:Consolas,monospace;letter-spacing:0;font-size:12px}
+    & #briefList .companion {color:var(--accent)}
+    &:lang(zh) #briefList .post:has(.companion) .companion {align-self:end;min-width:58px;margin-bottom:-12px}
+    & #episodes {gap:18px}
+    & #episodes .episode strong {font-size:clamp(14px,3.85vw,17px);font-weight:570}
+    & #episodes .episode time {font:12px/1.45 Consolas,monospace;letter-spacing:0}
+    & #tools {margin-top:26px}
+    & #apps {gap:var(--gap)}
+    & #apps .app:nth-child(n) {
+      display:flex;align-items:center;min-height:81px;padding:14px var(--inset);
+      background:var(--tool1);border:0;border-radius:var(--round);box-shadow:none
+    }
+    & #apps .app:nth-child(3),& #apps .app:nth-child(4) {background:var(--tool2)}
+    & #apps .app:nth-child(5),& #apps .app:nth-child(6) {background:var(--tool3)}
+    & #apps .app strong {font-size:var(--item);color:var(--surface-ink);line-height:1.4;font-weight:650;letter-spacing:-.01em}
+    & #apps .app small {margin-top:5px;color:var(--surface-sub);font-size:var(--note);line-height:1.45}
+    & #apps .app.soon {background:none;min-height:51px;padding-block:5px}
+    & #apps .app.soon strong {font-weight:500;font-size:15px;color:var(--muted)}
+    & #apps .app.soon small {margin:0;color:var(--muted);font-size:12px}
+    & #library {margin-top:20px}
+    & #library h2 {font-size:20px}
+    & #shortcuts a {font-size:13.5px;min-height:44px}
+    & .closing .identity strong {font-weight:680;letter-spacing:-.03em}
+    & .closing .media :is(button,a) {color:var(--accent)}
+    &:not(:lang(zh)) {
+      & #choices button {font-size:12px}
+      & #benefits .vendor {grid-template-columns:minmax(0,1fr);padding-block:15px 4px}
+      & #benefits .vendor .offers {grid-column:1;grid-row:2;justify-content:flex-start;gap:0 20px}
+      & #ds-main #drives .drive .openDrive {align-items:flex-start}
+      & #ds-main #drives .drive .openDrive strong {font-size:clamp(14px,4vw,17px)}
+      & #ds-main #drives .copy span {min-width:0;overflow-wrap:anywhere}
+      & main .head h2 {font-size:clamp(19px,5vw,23px)}
+    }
+    @media (max-width:369px) {
+      & #choices button {font-size:12px}
+      & #benefits .vendor {--inset:11px;column-gap:4px}
+      & #benefits .vendor h3 {font-size:16px}
+      & #benefits .vendor p {font-size:11.75px}
+      & #benefits .vendor .offers {gap:0 11px}
+      & #benefits .vendor .offers a:nth-child(n) {font-size:12.5px;gap:1px}
+      & #benefits .vendor .offers a svg {width:11px;height:11px}
+      & #benefits #partners a {font-size:12px}
+      & #ds-main #drives .directoryLinks {gap:8px}
+      & #ds-main #drives .drive:nth-child(n) {padding-inline:11px}
+      & #ds-main #drives .drive .openDrive strong {font-size:14.5px}
+      & #ds-main #drives .drive small.pw {font-size:11.5px}
+      & #ds-main #drives .more {font-size:12px}
+      & #apps .app:nth-child(n) {padding-inline:11px}
+    }
+    @media (hover:hover) {
+      & #ds-main #drives .drive:hover,& #benefits .vendor:hover,& #apps a:hover {filter:brightness(1.1)}
+      & #ds-main #drives .drive .openDrive:hover strong {text-decoration:underline;text-underline-offset:4px}
+    }
+    @media (forced-colors:active) {
+      & #ds-main #drives .drive:nth-child(n),& #benefits .vendor,& #apps .app:nth-child(n) {outline:1px solid CanvasText}
+    }
+  }
+}

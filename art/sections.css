@@ -1,0 +1,143 @@
+/* Shared visual preferences of this local review. Keep the existing sections and page actions. */
+html[data-suite][data-theme=black-gold] {
+  --ds-ink:#171310;--ds-ink-2:#201a15;--ds-panel:#241d18eb;--ds-panel-solid:#261e19;
+  --ds-panel-hi:#35291e;--ds-signal:#ffd48e;--ds-signal-2:#f6bd79;--ds-text:#fff6e9;--ds-copy:#dac9b6;
+  --ds-line:#e8c99635;--ds-line-hi:#edcc8666;--ds-muted:#bda996;
+}
+html[data-suite][data-theme=dark-blue] {
+  --ds-ink:#0a1522;--ds-ink-2:#101d2c;--ds-panel:#142435eb;--ds-panel-solid:#132336;
+  --ds-panel-hi:#1c3248;--ds-signal:#99d4ff;--ds-signal-2:#84bbf2;--ds-text:#f2f8ff;--ds-copy:#c1d3e4;
+  --ds-line:#a9d4fc30;--ds-line-hi:#aedbff69;--ds-muted:#a5bdd4;
+}
+html[data-suite][data-theme=dark-gold] {--ds-signal:#cfe687;--ds-signal-2:#a4d4a9;--ds-muted:#a3b8b0}
+html[data-suite][data-theme=dark-purple] {--ds-signal:#d6afff;--ds-signal-2:#c6b8f3;--ds-muted:#beabc9}
+html[data-suite][data-theme=light-warm] {--ds-signal:#a64319;--ds-muted:#725948}
+html[data-suite][data-theme=light-cool] {--ds-signal:#1559a6;--ds-muted:#506c82}
+html[data-suite][data-theme=kimi] {--ds-signal:#5747be;--ds-muted:#605a80}
+html[data-suite] {
+  scroll-padding-top:85px;
+  --word:url("gary-night.svg");--word-size:contain;
+  & body.ds-enhanced .ds-theme-menu button span:nth-child(2) {min-width:0;white-space:normal;overflow-wrap:anywhere}
+  &:lang(ru) body.ds-enhanced .ds-theme-menu {grid-template-columns:1fr;width:min(236px,90vw);max-height:72vh;overflow:auto}
+  &:lang(ru) body.ds-enhanced .ds-theme-menu button {min-height:40px}
+  @media(max-width:560px) {
+    &:lang(ru) body.ds-enhanced .ds-nav-shell .ds-theme-menu {right:0;left:auto;width:min(218px,65vw)}
+  }
+  & body.ds-enhanced .ds-nav-shell {
+    & .ds-brand-mark, & .ds-brand-copy small {display:none}
+    & .ds-brand-copy {
+      display:block;position:relative;width:clamp(105px,11.3vw,151px);height:44px;
+      background:var(--word) left center/var(--word-size) no-repeat
+    }
+    & .ds-brand-copy strong {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+    & .ds-brand {gap:0;min-width:0}
+    & :focus-visible {outline:2px solid var(--ds-signal);outline-offset:2px}
+  }
+  & body.ds-core {
+    & .featured-top .hero-card::before {content:none}
+    & .featured-top .highlight {color:var(--ds-signal);border-color:var(--ds-line);background:var(--ds-panel-hi)}
+    & .ds-nav-shell .ds-control, & .ds-nav-shell .ds-menu-toggle {border:0;box-shadow:none;background:none}
+    & .ds-nav-shell .ds-control:hover,& .ds-nav-shell .ds-menu-toggle:hover {background:var(--ds-panel-hi)}
+    & .container, &>.page-header {width:min(1280px,92vw);margin-inline:auto}
+    & .container, & .ds-nav, & .contact, & .page-header, & .res-card, & .hero-card, & .hub-card,
+    & .ds-theme-menu, & .ds-lang-menu, & .ds-links {
+      transition-property:color,opacity,visibility,background-color,border-color,box-shadow,transform
+    }
+    & .page-header .chip-nav {margin-top:18px}
+    & .page-header .container {width:100%;padding:0}
+    & .hub-grid>* {min-width:0;overflow-wrap:anywhere}
+    & .hub-card :is(strong,span) {white-space:normal}
+    & .contact {gap:clamp(16px,3vw,40px)}
+    & .brief-search {flex-wrap:wrap}
+    & .brief-search input {min-width:100px;max-width:100%}
+    & .section-title {min-width:0;overflow-wrap:anywhere}
+    & [id]:target {scroll-margin-top:15px}
+    & .page-header {
+      max-width:100%;padding:clamp(22px,3.7vw,48px);border-radius:22px;margin-block:12px 28px;
+      box-shadow:0 12px 30px -21px #0005;
+      background:radial-gradient(ellipse 60% 200% at 100% 0%,color-mix(in srgb,var(--ds-signal) 13%,transparent),transparent 85%),var(--ds-panel-solid)
+    }
+    & .page-header::before,& .page-header::after,& .section-title h2::before {content:none}
+    & .page-header h1,& .contact h1 {
+      font-family:var(--ds-font);font-weight:730;letter-spacing:-.03em;line-height:1.2;
+      font-size:clamp(29px,4.1vw,54px);text-wrap:balance;overflow-wrap:anywhere
+    }
+    & .page-header h1 span {color:var(--ds-text)}
+    & .page-header p {text-wrap:pretty;line-height:1.65}
+    & .page-header .note {white-space:normal;overflow-wrap:anywhere}
+    & .section-title {flex-wrap:wrap;row-gap:6px}
+    & .section-title h2 {font-size:clamp(20px,2.1vw,26px);font-family:var(--ds-font);letter-spacing:-.02em;overflow-wrap:anywhere}
+    & .section-title .sub,& .section-title .count {white-space:normal;max-width:100%}
+    & .section-title .icon {display:none}
+    & .ds-links a.is-active:after {border-radius:3px}
+    & :is(.contact,.hero-card,.res-card,.brief-card,.featured-card,.list-card,.doc-list,.video-card,.info-card) {border-color:var(--ds-line)}
+    & .contact-row {flex-wrap:wrap}
+    & .contact-text,& .contact-qr,& .contact-row>* {min-width:0;max-width:100%;overflow-wrap:anywhere}
+    & .contact-row .k {width:auto;min-width:3.5em}
+    & .res-btn,& .btn {white-space:normal;overflow-wrap:anywhere}
+    & .page-header .note {color:var(--ds-copy)}
+    &>.ds-nav-shell {inset:0 0 auto;background:color-mix(in srgb,var(--ds-ink) 96%,transparent);border-bottom:1px solid var(--ds-line)}
+    & .ds-nav,& .ds-nav.is-scrolled {width:min(1280px,92vw);margin:auto;height:72px;position:relative;gap:12px;box-shadow:none;background:none;border:0;border-radius:0;padding:0;backdrop-filter:none}
+    & .ds-controls {gap:8px}
+    & .ds-control,& .ds-menu-toggle {display:inline-flex;justify-content:center;align-items:center;min-width:0;width:40px;height:40px;padding:0;border-radius:50%}
+    & .ds-menu-toggle {display:none}
+    & .ds-control>span {display:none}
+    & .ds-control svg,& .ds-menu-toggle svg {width:19px;height:19px}
+    & .ds-links {gap:8px}
+    & .ds-links a {font-size:14px;padding:9px 14px}
+    & .ds-links a.is-active {background:none;color:var(--ds-signal)}
+    & .ds-links a.is-active:after {width:20px;height:3px;bottom:0;background:var(--ds-signal)}
+    & .ds-theme-menu,& .ds-lang-menu {background:var(--ds-panel-solid)}
+  }
+  @media (901px <= width <= 1269px) {
+    & body.ds-core .ds-links {gap:2px}
+    & body.ds-core .ds-links a {padding:9px 6px;font-size:12px}
+    & body.ds-core .ds-controls {gap:4px}
+  }
+  @media (1111px <= width <= 1269px) {
+    & body.ds-core .ds-links {gap:3px}
+    & body.ds-core .ds-links a {padding:10px;font-size:13px}
+  }
+  @media (901px <= width <= 1400px) {
+    &:not(:lang(zh)) body.ds-enhanced .ds-nav-shell .ds-links {gap:1px}
+    &:not(:lang(zh)) body.ds-enhanced .ds-nav-shell .ds-links a {font-size:12px;padding:8px 5px}
+  }
+  @media (901px <= width <= 1070px) {
+    &:not(:lang(zh)) body.ds-enhanced .ds-nav-shell {
+      & .ds-nav {gap:5px}
+      & .ds-controls {gap:0}
+      & .ds-brand-copy {width:92px}
+      & .ds-links a {padding-inline:4px}
+    }
+  }
+  @media (max-width:900px) {
+    & body.ds-core .ds-nav {height:64px}
+    & body.ds-core .ds-menu-toggle {display:inline-flex}
+    & body.ds-core .ds-links {top:calc(100% + 3px);left:0;right:0}
+    & body.ds-core .ds-links a {padding:13px 8px;font-size:14px}
+    & body.ds-core .ds-links a.is-active {background:var(--ds-panel-hi)}
+  }
+  @media(max-width:560px) {
+    & body.ds-core .ds-nav-shell .ds-lang-menu {right:-32px}
+    &:not(:lang(ru)) body.ds-core .ds-nav-shell .ds-theme-menu {right:-70px;width:min(280px,87vw)}
+    & body.ds-core>.donate-strip {position:relative;inset:auto;display:flex;margin:18px auto 32px;width:max-content;max-width:92vw}
+    & body.ds-core .contact-qr {gap:12px;flex-wrap:wrap}
+    & body.ds-core .contact-qr .qr-item {flex:1;min-width:108px}
+    & body.ds-core .qr-item img {max-width:100%}
+    & body.ds-core .page-header .chip-nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+    & body.ds-core .page-header .chip-nav .chip {
+      padding:7px 5px;min-width:0;white-space:normal;overflow-wrap:anywhere;
+      display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.35;min-height:42px;font-size:12px
+    }
+    & body.ds-enhanced .ds-nav-shell .ds-brand-copy {width:clamp(103px,34vw,151px)}
+    & body.ds-core .ds-nav {height:61px;gap:4px}
+    & body.ds-core .ds-controls {gap:2px}
+    & body.ds-core .ds-control,& body.ds-core .ds-menu-toggle {width:clamp(35px,10.6vw,44px)}
+  }
+  @media(forced-colors:active) {
+    & body.ds-enhanced .ds-nav-shell .ds-brand-copy strong {position:static;clip-path:none;width:auto;height:auto;overflow:visible}
+  }
+}
+html[data-suite]:is([data-theme^=light],[data-theme=kimi]) body.ds-enhanced .ds-nav-shell .ds-nav .ds-brand .ds-brand-copy {
+  background:url('gary-original.png') center/100% auto no-repeat
+}

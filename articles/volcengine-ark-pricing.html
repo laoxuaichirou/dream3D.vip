@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html data-echo="library" lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -103,7 +103,11 @@ body.ds-enhanced{
 body.ds-enhanced::before,body.ds-enhanced::after{display:none !important}
 body.ds-enhanced .hero{padding-top:26px}
 </style>
-</head>
+<link rel="stylesheet" href="../art/sections.css?v=743ae75bcca8">
+<link rel="stylesheet" href="../art/echo.css?v=7c6b0df16496">
+<link rel="stylesheet" href="../art/prism.css?v=37d19182ce8b">
+<link rel="stylesheet" href="../art/studio-navigation.css?v=99bb6fecdd2e">
+<link rel="stylesheet" href="../art/rh-invite.css?v=3d3644dc42f1"></head>
 <body>
 <div class="wrap">
 
@@ -141,7 +145,8 @@ body.ds-enhanced .hero{padding-top:26px}
   </div>
   <p class="muted">高峰时段加价一倍：周一至周五 09:00–12:00、14:00–18:00（北京时间）。其余时间全按闲时算，把批量任务排在晚上，等于直接五折。</p>
   <div class="callout">
-    <p><strong>本文所有官方单价都只能当「标准参考线」。</strong>官方按量适合测一条、偶尔用；长期成批出片换成云端包月，同一模型同一分辨率能低到 1/8（详见生视频章节的折算表）。判断依据不是单价，是你一个月到底要出多少秒。</p>
+    <p><strong>本文所有官方单价都只能当「标准参考线」。</strong>比较按量付费和包月时，先估算自己每月要生成多少秒视频。
+</p>
   </div>
 </section>
 
@@ -247,37 +252,22 @@ body.ds-enhanced .hero{padding-top:26px}
     <p><strong>输入含视频时有「最低 token 用量」限制</strong>：估算用量低于下限就按下限收钱。准确金额以 API 返回的 <code>usage.completion_tokens</code> 为准，别自己拿秒数乘单价当定论。</p>
   </div>
 
-  <!-- ===== 活动区块 开始：双十一 · 2026-11-15 到期（换活动只改这一段）===== -->
-  <h3>但官方价只是「标准参考线」，不是长期出片的最优解</h3>
-  <p>上面这套是按量后付费的单价，适合「偶尔测一条」。真正长期出视频的人，走云端包月渠道的单位成本能压到官方的几分之一——同一张 Seedance 2.5、同样 720P，包月档折后价如下（2026 双十一活动，<strong>2026-11-15 到期</strong>）：</p>
-  <div class="table-wrap">
-  <table>
-    <thead><tr><th>档位</th><th class="num">活动价</th><th class="num">原价</th><th class="num">Seedance 2.5 · 720P</th><th class="num">对比官方 ¥1.51/s</th><th class="num">回本需出片</th></tr></thead>
-    <tbody>
-      <tr><td>优享版</td><td class="num">3,399</td><td class="num">7,499</td><td class="num">¥0.733/s</td><td class="num">约 1/2</td><td class="num">≈ 73 分钟</td></tr>
-      <tr><td>进阶版</td><td class="num">5,899</td><td class="num">14,999</td><td class="num">¥0.641/s</td><td class="num">约 1/2.4</td><td class="num">≈ 113 分钟</td></tr>
-      <tr><td>创作版</td><td class="num">8,799</td><td class="num">25,999</td><td class="num">¥0.554/s</td><td class="num">约 1/2.7</td><td class="num">≈ 153 分钟</td></tr>
-      <tr><td>超能版</td><td class="num">9,999</td><td class="num">33,999</td><td class="num">¥0.492/s</td><td class="num">约 1/3</td><td class="num">≈ 164 分钟</td></tr>
-      <tr><td><strong>超能版 Plus</strong></td><td class="num">16,999</td><td class="num">59,999</td><td class="num best">¥0.18/s（有参）</td><td class="num best">约 1/8.4</td><td class="num">≈ 213 分钟</td></tr>
-    </tbody>
-  </table>
-  </div>
-  <p class="muted">另有折上立减 ¥300–3,000（随档位），实际到手更低于表内活动价；「有参」指带参考素材（视频/参考图）的模式。回本时长按「包月价 ÷（官方秒价 − 包月秒价）」折算，只算与官方按量相比省下的差额，不含其他消耗。</p>
-  <div class="ad">
-    <span class="tag">合作推荐 · 双十一</span>
-    <h4>RunningHub 包月 — 同一张 Seedance 2.5，720P 低至 ¥0.18/秒</h4>
-    <p>五档包月（¥3,399 起），2.5 720P 折后 ¥0.733 一直到 ¥0.18/秒（Plus 档·有参），另有折上立减 ¥300–3,000。<strong>活动 2026-11-15 到期</strong>，到期恢复原价。</p>
-    <div class="acts">
-  <a class="cta" href="https://www.runninghub.cn/?inviteCode=cn-v1085" target="_blank" rel="noopener">国内站 runninghub.cn</a>
-  <a class="ghost" href="https://www.runninghub.ai/?inviteCode=rh-v1394" target="_blank" rel="noopener">国际站 runninghub.ai</a>
+  
+<div class="ad">
+    <span translate="no" data-rh-t="sponsor" class="tag">合作推荐</span><h4>RunningHub</h4>
+<div class="rh-box rh-short" translate="no"><div class="rh-reward"><strong translate="no" data-rh-t="headline">专属邀请福利</strong><span translate="no" data-rh-t="benefit">注册领取会员满减券，每日还可领取 30 创作积分。</span><span translate="no" data-rh-t="terms" class="rh-terms">具体权益以平台福利中心为准。</span></div><div class="rh-row"><span translate="no" data-rh-t="copy" class="rh-caption">复制邀请码</span><div class="rh-pair"><button type="button" class="rh-key" data-rh-code="cn-v1085" data-rh-site="cn" aria-label="复制国内站邀请码 cn-v1085"><span translate="no" data-rh-t="cn">国内站</span><code dir="ltr">cn-v1085</code><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="rh-paper"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16a2 2 0 0 1-1-2V6a3 3 0 0 1 3-3h8a2 2 0 0 1 2 1"/></g><path class="rh-check" d="m4 12 5 5L20 6"/></svg></button><button type="button" data-rh-site="cn" data-rh-url="https://www.runninghub.cn/?inviteCode=cn-v1085" class="rh-share"><span translate="no" data-rh-t="copyLink">复制链接</span></button></div><div class="rh-pair"><button type="button" class="rh-key" data-rh-code="rh-v1394" data-rh-site="ai" aria-label="复制海外站邀请码 rh-v1394"><span translate="no" data-rh-t="ai">海外站</span><code dir="ltr">rh-v1394</code><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="rh-paper"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16a2 2 0 0 1-1-2V6a3 3 0 0 1 3-3h8a2 2 0 0 1 2 1"/></g><path class="rh-check" d="m4 12 5 5L20 6"/></svg></button><button type="button" data-rh-site="ai" data-rh-url="https://www.runninghub.ai/?inviteCode=rh-v1394" class="rh-share"><span translate="no" data-rh-t="copyLink">复制链接</span></button></div></div></div><div class="acts">
+  <a class="cta" href="https://www.runninghub.cn/?inviteCode=cn-v1085" target="_blank" rel="noopener"><span translate="no" data-rh-t="joinCn">国内站注册</span></a>
+  <a class="ghost" href="https://www.runninghub.ai/?inviteCode=rh-v1394" target="_blank" rel="noopener"><span translate="no" data-rh-t="joinAi">海外站注册</span></a>
     </div>
-    <p class="note">含邀请链接，你注册我可能得到返佣，不影响你的价格；档位价格以站内当期页面为准。</p>
+    <p class="note"><span translate="no" data-rh-t="disclosure">部分链接含我的邀请码，我可能获得平台奖励。具体权益以各平台说明为准。</span>
+</p>
   </div>
 
-  <!-- ===== 活动区块 结束 ===== -->
+  
 
   <div class="callout">
-    <p><strong>怎么选：</strong>偶尔出一条、要先试效果 → 走官方按量（Seedance 2.0-mini 720P ¥0.50/s 最省，或 2.5 的 480p ¥0.67/s）；<strong>长期、成批出片</strong> → 包月云端渠道，一分钟 720P 从 ¥90.6 降到 ¥10.8 起（Plus 档），出一部十分钟的成片就够回本。</p>
+    <p><strong>怎么选：</strong>偶尔出一条、要先试效果 → 走官方按量（Seedance 2.0-mini 720P ¥0.50/s 最省，或 2.5 的 480p ¥0.67/s）；<strong>长期、成批出片</strong> → 用每月实际生成的秒数分摊套餐费用，再和同规格的按量价格比较。
+</p>
   </div>
 </section>
 
@@ -331,7 +321,8 @@ body.ds-enhanced .hero{padding-top:26px}
   <div class="card"><h4>硬推理（写方案、审代码、长逻辑链）→ Kimi K3.1 Pro</h4><p>全表最贵（输出 ¥68/百万），一次复杂推理几分钱到几毛钱。当「关键时刻的手」，别当日常腿。</p></div>
   <div class="card"><h4>超长文档低成本处理 → 豆包 Seed 2.0 Mini</h4><p>32K 内输入只要 ¥0.20/百万，是目前能拿到的最低档。分段读文档、批量抽取信息用它。</p></div>
   <div class="card"><h4>出图 → 先比价，再决定用哪家</h4><p>Seedream 5.0 Flash ¥0.12/张属于中低价位，不是最便宜的那档。本机实测 GPT Image 2.6 低价版 1K（支持 GIF）约 ¥0.044/张，单张差价约 2.7 倍——批量出图时这个倍数很实在。需要精细控制和图层拆分时才上 Seedream Pro（¥0.30/张）。</p></div>
-  <div class="card"><h4>出视频 → 官方价当基准，长期走包月</h4><p>官方按量只用来「测一条、看效果」：草稿镜头用 Seedance 2.0-mini（720p ¥0.50/秒），定稿再上更高分辨率。真要长期出片就得换包月云端渠道——同样 Seedance 2.5 720P，官方 ¥1.51/秒，包月档折后 ¥0.733 到 ¥0.18/秒，差 2–8 倍。判断标准很简单：<strong>一个月出得够不够回本线那一两小时</strong>。</p></div>
+  <div class="card"><h4>出视频，按实际用量比较</h4><p>把试拍、重做和定稿的秒数都算进去。比较同一模型和分辨率时，还要看套餐里的积分是否够用，剩余积分能否结转。</p>
+</div>
 </section>
 
 <section id="s7">
@@ -349,17 +340,18 @@ model:    deepseek-v4-1-flash-economy-261017</code></pre>
 <div class="ad">
   <span class="tag">合作推荐</span>
   <h4>两条路，按你的用法选</h4>
-  <p><strong>长期成批出视频 → RunningHub 包月</strong>：Seedance 2.5 720P 折后 ¥0.733 起、Plus 档低至 ¥0.18/秒，双十一活动 2026-11-15 到期。<br>
+  <p><span translate="no" data-rh-t="monthly">批量生成视频可查看 RunningHub 会员套餐。</span>
+<br>
   <strong>走 API 自己搭链路 → 贞贞 API</strong>：接口稳定、价格划算，GPT Image 2.6 低价版 1K 支持 GIF 约 ¥0.044/张，生图生视频一站搞定。</p>
-  <div class="acts">
-    <a class="cta" href="https://www.runninghub.cn/?inviteCode=cn-v1085" target="_blank" rel="noopener">RH 国内站</a>
-    <a class="ghost" href="https://www.runninghub.ai/?inviteCode=rh-v1394" target="_blank" rel="noopener">RH 国际站</a>
+  <div class="rh-box rh-short" translate="no"><div class="rh-reward"><strong translate="no" data-rh-t="headline">专属邀请福利</strong><span translate="no" data-rh-t="benefit">注册领取会员满减券，每日还可领取 30 创作积分。</span><span translate="no" data-rh-t="terms" class="rh-terms">具体权益以平台福利中心为准。</span></div><div class="rh-row"><span translate="no" data-rh-t="copy" class="rh-caption">复制邀请码</span><div class="rh-pair"><button type="button" class="rh-key" data-rh-code="cn-v1085" data-rh-site="cn" aria-label="复制国内站邀请码 cn-v1085"><span translate="no" data-rh-t="cn">国内站</span><code dir="ltr">cn-v1085</code><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="rh-paper"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16a2 2 0 0 1-1-2V6a3 3 0 0 1 3-3h8a2 2 0 0 1 2 1"/></g><path class="rh-check" d="m4 12 5 5L20 6"/></svg></button><button type="button" data-rh-site="cn" data-rh-url="https://www.runninghub.cn/?inviteCode=cn-v1085" class="rh-share"><span translate="no" data-rh-t="copyLink">复制链接</span></button></div><div class="rh-pair"><button type="button" class="rh-key" data-rh-code="rh-v1394" data-rh-site="ai" aria-label="复制海外站邀请码 rh-v1394"><span translate="no" data-rh-t="ai">海外站</span><code dir="ltr">rh-v1394</code><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="rh-paper"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16a2 2 0 0 1-1-2V6a3 3 0 0 1 3-3h8a2 2 0 0 1 2 1"/></g><path class="rh-check" d="m4 12 5 5L20 6"/></svg></button><button type="button" data-rh-site="ai" data-rh-url="https://www.runninghub.ai/?inviteCode=rh-v1394" class="rh-share"><span translate="no" data-rh-t="copyLink">复制链接</span></button></div></div></div><div class="acts">
+    <a class="cta" href="https://www.runninghub.cn/?inviteCode=cn-v1085" target="_blank" rel="noopener"><span translate="no" data-rh-t="joinCn">国内站注册</span></a>
+    <a class="ghost" href="https://www.runninghub.ai/?inviteCode=rh-v1394" target="_blank" rel="noopener"><span translate="no" data-rh-t="joinAi">海外站注册</span></a>
     <a class="ghost" href="https://api.seedance.nz/?s=TW7X" target="_blank" rel="noopener">贞贞 API</a>
   </div>
-  <p class="note">均含邀请链接，你注册/下单我可能得到返佣，不影响你的价格。</p>
+  <p class="note"><span translate="no" data-rh-t="disclosure">部分链接含我的邀请码，我可能获得平台奖励。具体权益以各平台说明为准。</span>
+</p>
 </div>
-  <p class="note">含邀请链接，你注册我可能得到返佣，不影响你的价格。</p>
-</div>
+  
 
 <footer>
   <p><strong>口径说明</strong>：价格为火山方舟官方价格页 2026-11-05 版本；「实测」指本机 2026-11-06 实际调用结果（含账单与耗时）。</p>
@@ -398,6 +390,6 @@ c.addEventListener('click',function(){m.classList.remove('show')});
 m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('show')});
 })();
 </script>
-<script src="../site-shell.js?v=2"></script>
-</body>
+<script src="../home/studio-shell.js?v=3b6a4403d006"></script>
+<script type="application/json" id="rh-words">{"headline": ["专属邀请福利", "Invite benefits", "招待特典", "초대 혜택", "Бонусы по приглашению"], "benefit": ["注册领取会员满减券，每日还可领取 30 创作积分。", "Sign up with an invite for membership discount coupons. You can also claim 30 creation credits each day.", "招待で登録すると、会員料金の割引クーポンがもらえます。毎日 30 創作ポイントも受け取れます。", "초대로 가입하면 멤버십 할인 쿠폰을 받을 수 있습니다. 매일 창작 포인트 30점도 받을 수 있습니다.", "Зарегистрируйтесь по приглашению, чтобы получить купоны на скидку на подписку. Каждый день можно забирать 30 баллов для творчества."], "terms": ["具体权益以平台福利中心为准。", "See the RunningHub Benefits Center for current terms.", "特典の詳細は RunningHub の特典センターでご確認ください。", "자세한 조건은 RunningHub 혜택 센터에서 확인하세요.", "Актуальные условия смотрите в центре бонусов RunningHub."], "hint": ["已注册但没填码？复制对应站点的邀请码，能否补填以平台提示为准。", "Already registered without a code? Copy the code for your site and check whether RunningHub lets you add it.", "登録時にコードを入力しなかった場合は、ご利用のサイトのコードをコピーしてください。後から入力できるかはサイトでご確認ください。", "가입할 때 코드를 놓치셨나요? 해당 사이트의 코드를 복사한 뒤 추가 입력이 가능한지 확인하세요.", "Уже зарегистрировались без кода? Скопируйте код своего сайта и проверьте, можно ли добавить его позже."], "cn": ["国内站", "China", "中国版", "중국", "Китай"], "ai": ["海外站", "Global", "海外版", "글로벌", "Global"], "joinCn": ["国内站注册", "Sign up · China", "中国版に登録", "중국 사이트 가입", "Регистрация в Китае"], "joinAi": ["海外站注册", "Sign up · Global", "海外版に登録", "글로벌 사이트 가입", "Регистрация Global"], "title": ["八、邀请注册和签到权益", "8. Sign-up and daily rewards", "8. 招待登録と毎日の特典", "8. 초대 가입 및 일일 혜택", "8. Бонусы за регистрацию и ежедневные награды"], "copy": ["复制邀请码", "Copy invite code", "招待コードをコピー", "초대 코드 복사", "Скопировать код приглашения"], "canvas": ["RHTV 画布与会员套餐", "RHTV canvas and membership plans", "RHTV キャンバスと会員プラン", "RHTV 캔버스 및 멤버십 요금제", "Холст RHTV и тарифы подписки"], "global": ["海外站入口，独立计价", "The global site has separate pricing.", "海外版の料金体系は別です。", "글로벌 사이트 요금은 별도입니다.", "У международного сайта свои тарифы."], "linkDone": ["邀请链接已复制", "Invite link copied", "招待リンクをコピーしました", "초대 링크를 복사했습니다", "Ссылка скопирована"], "manualLink": ["请手动复制邀请链接", "Copy the invite link manually", "招待リンクを手動でコピーしてください", "초대 링크를 직접 복사하세요", "Скопируйте ссылку вручную"], "copyLink": ["复制链接", "Copy link", "リンクをコピー", "링크 복사", "Копировать ссылку"], "ok": ["已复制邀请码", "Invite code copied", "招待コードをコピーしました", "초대 코드를 복사했습니다", "Код приглашения скопирован"], "manual": ["未能自动复制，请手动复制邀请码", "Couldn’t copy automatically. Copy the code manually", "自動コピーできません。コードを手動でコピーしてください", "자동 복사 실패. 코드를 직접 복사하세요", "Скопируйте код вручную"], "close": ["关闭", "Close", "閉じる", "닫기", "Закрыть"], "creator": ["发布 ComfyUI 工作流和 AI 应用，可获得 RH 币收益。", "Publish ComfyUI workflows and AI apps to earn RH coins.", "ComfyUI ワークフローや AI アプリの公開で RH コインを獲得できます。", "ComfyUI 워크플로와 AI 앱을 공개해 RH 코인을 받을 수 있습니다.", "Публикуйте процессы ComfyUI и приложения с ИИ, чтобы получать монеты RH."], "disclosure": ["部分链接含我的邀请码，我可能获得平台奖励。具体权益以各平台说明为准。", "Some links include my invite code and may earn me a reward. Each platform sets its own terms.", "一部のリンクには私の招待コードが含まれ、私に報酬が入る場合があります。特典の条件は各サイトでご確認ください。", "일부 링크에 제 초대 코드가 포함되어 제가 보상을 받을 수 있습니다. 혜택 조건은 각 플랫폼에서 확인하세요.", "В некоторых ссылках есть мой код приглашения. Я могу получить вознаграждение. Условия определяет каждая платформа."], "sponsor": ["合作推荐", "Partner offer", "提携サービス", "제휴 추천", "Партнёрское предложение"], "monthly": ["批量生成视频可查看 RunningHub 会员套餐。", "For batch video generation, see RunningHub’s membership plans.", "動画の一括生成には RunningHub の会員プランをご確認ください。", "여러 영상을 생성하려면 RunningHub 멤버십 요금제를 확인하세요.", "Для пакетной генерации видео посмотрите тарифы RunningHub."], "navInvite": ["注册福利", "Sign-up benefits", "登録特典", "가입 혜택", "Бонусы за регистрацию"], "cloud": ["云端运行 ComfyUI 工作流，无需占用本地显卡。", "Run ComfyUI workflows in the cloud without using your local GPU.", "ローカルの GPU を使わず、クラウドで ComfyUI のワークフローを実行できます。", "로컬 GPU 없이 클라우드에서 ComfyUI 워크플로를 실행할 수 있습니다.", "Запускайте процессы ComfyUI в облаке без нагрузки на видеокарту компьютера."], "offers": ["平台与邀请码", "Platforms and invite codes", "サービスと招待コード", "플랫폼 및 초대 코드", "Платформы и коды приглашения"], "goOffers": ["推广 · 查看费用和邀请码 ↓", "Partner links · Costs and invite codes ↓", "PR · 料金と招待コードを見る ↓", "광고 · 요금 및 초대 코드 보기 ↓", "Реклама · Цены и коды приглашения ↓"], "filmNote": ["以下是我的邀请链接，通过链接注册或消费，我可能收到平台奖励。国内站与海外站的套餐和优惠各自独立。", "I may earn rewards if you sign up or pay through these links. Plans and offers differ between China and Global.", "以下は私の招待リンクです。登録や購入で私が報酬を受け取る場合があります。中国版と海外版ではプランや特典が異なります。", "아래 초대 링크로 가입하거나 결제하면 제가 보상을 받을 수 있습니다. 중국 사이트와 글로벌 사이트는 요금제와 혜택이 다릅니다.", "За регистрацию или покупку по этим ссылкам я могу получить вознаграждение. Тарифы и предложения в Китае и в международной версии различаются."], "memberNote": ["披露：以上包含我的邀请链接，你注册或消费后我可能获得平台奖励或返佣，不影响你的权益和价格。不想用邀请链接，可直接访问 runninghub.cn、runninghub.ai 或 zzai.app。", "Some links include my invite code. I may receive a reward or commission if you sign up or make a purchase. Your benefits and price stay the same. To skip referrals, visit runninghub.cn, runninghub.ai or zzai.app directly.", "上記には私の招待リンクが含まれます。登録や購入により私が報酬を受け取る場合がありますが、料金や特典は変わりません。招待リンクを使わない場合は runninghub.cn、runninghub.ai、zzai.app に直接アクセスしてください。", "위 링크로 가입하거나 결제하면 제가 보상을 받을 수 있습니다. 이용자의 혜택과 가격은 동일합니다. 초대 링크를 원하지 않으면 runninghub.cn, runninghub.ai 또는 zzai.app을 직접 방문하세요.", "За регистрацию или покупку по моим ссылкам я могу получить вознаграждение. Ваши условия и цена не изменятся. Для входа без приглашения откройте runninghub.cn, runninghub.ai или zzai.app напрямую."], "costLink": ["看 RunningHub 会员折算、贞贞 API 试片价和邀请码 ↓", "RunningHub membership costs, ZZAI trial costs and invite codes ↓", "RunningHub 会員料金の換算、ZZAI の試作費用と招待コード ↓", "RunningHub 멤버십 비용, ZZAI 테스트 비용 및 초대 코드 ↓", "Стоимость подписки RunningHub, пробных роликов ZZAI и коды приглашения ↓"], "mark": ["工具推荐 · 含邀请链接", "Tools · Includes referral links", "おすすめツール・招待リンクを含みます", "추천 도구 · 초대 링크 포함", "Инструменты · Есть реферальные ссылки"]}</script><script src="../home/rh-invite.js?v=7141a20810cb"></script></body>
 </html>

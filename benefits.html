@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark-gold">
+<html data-cinema="benefits" data-echo="benefits" lang="zh-CN" data-theme="dark-gold">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -269,9 +269,18 @@ a{color:inherit;text-decoration:none}
 .modal-close:hover{border-color:var(--border-hover);color:var(--text)}
 @media (max-width:767px){.donate-strip{display:none}}
 </style>
-<script>try{var t=localStorage.getItem("gary-theme");if(!t||["dark-gold","dark-blue","dark-purple","kimi","light-warm","light-cool"].indexOf(t)<0||t.indexOf("light-")===0)t="dark-gold";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","dark-gold")}</script>
+<script>try {
+          const ids=['black-gold','dark-blue','dark-gold','kimi','light-cool','light-warm','dark-purple'];
+          document.documentElement.dataset.theme=[sessionStorage.getItem('studioPreview'),localStorage.getItem('gary-ui-theme'),localStorage.getItem('gary-theme'),'dark-blue'].find(t=>ids.includes(t));
+        } catch { document.documentElement.dataset.theme='dark-blue'; }</script>
   <link rel="stylesheet" href="site-design.css?v=2">
-</head>
+<link rel="stylesheet" href="art/sections.css?v=743ae75bcc">
+<link rel="stylesheet" href="art/echo.css?v=7c6b0df16496">
+<link rel="stylesheet" href="art/atelier.css?v=110adb98263b">
+<link rel="stylesheet" href="art/cinema.css?v=cb241a16e9dc">
+<link rel="stylesheet" href="art/prism.css?v=37d19182ce8b">
+<link rel="stylesheet" href="art/studio-navigation.css?v=99bb6fecdd2e">
+<link rel="stylesheet" href="art/rh-invite.css?v=3d3644dc42f1"></head>
 <body>
 
 <!-- ===== 统一胶囊导航（全站一致） ===== -->
@@ -303,9 +312,10 @@ a{color:inherit;text-decoration:none}
 <div class="container">
 
   <div class="page-header">
-    <h1>🎁 <span>AI福利</span></h1>
+    <h1><span>AI福利</span></h1>
     <p>各平台专属注册福利 · 邀请码 · 优惠汇总</p>
-    <p class="note">⚠ 所有链接含个人邀请码，双方均可获得额外福利。资源仅供学习交流，不做商业宣传。</p>
+    <p class="note"><span translate="no" data-rh-t="disclosure">部分链接含我的邀请码，我可能获得平台奖励。具体权益以各平台说明为准。</span>
+</p>
   </div>
 
 
@@ -322,24 +332,17 @@ a{color:inherit;text-decoration:none}
         <h3>RunningHub</h3>
         <div class="sub">模型接入速度、性价比、功能都是 Top！主推 <strong>RHTV 无限画布</strong>与 <strong>VibeX 云端 Coding</strong>（一句话生成项目，内置 Hermes），ComfyUI 在线工作流和 AI 应用同样强大。适配 GPT-Image-2、Nano Banana Pro、Seedance 等上百个模型。</div>
         <div class="highlights">
-          <span class="highlight">🎨 RHTV 无限画布</span>
-          <span class="highlight">🚀 VibeX 云端 Coding</span>
-          <span class="highlight">⚡ 模型最多</span>
-          <span class="highlight">💰 性价比之王</span>
-          <span class="highlight">🔧 ComfyUI 在线</span>
-          <span class="highlight">🔄 工作流社区</span>
+          <span class="highlight">RHTV 无限画布</span>
+          <span class="highlight">VibeX 云端 Coding</span>
+          <span class="highlight">模型最多</span>
+          <span class="highlight">性价比之王</span>
+          <span class="highlight">ComfyUI 在线</span>
+          <span class="highlight">工作流社区</span>
         </div>
-        <div class="info-row">
-          <span>🎁 <strong>专属福利：1000 RH币</strong> + 每日登录送 100 币（长期）</span>
-          <span>❌ 自己注册：仅 500 点</span>
-        </div>
-        <div class="info-row">
-          <span>📌 邀请码：国内站 <strong translate="no" class="notranslate">cn-v1085</strong> <button class="btn-copy" id="rhCodeCopy" type="button" translate="no">复制邀请码</button> · 海外站 <strong translate="no" class="notranslate">rh-v1394</strong></span>
-          <span>📌 两站独立，均可注册领福利</span>
-        </div>
-        <div class="actions">
-          <a class="btn primary" href="https://www.runninghub.cn/?inviteCode=cn-v1085" target="_blank" rel="noopener">🇨🇳 国内站</a>
-          <a class="btn" href="https://www.runninghub.ai/?inviteCode=rh-v1394" target="_blank" rel="noopener">🌍 海外站（审核宽松）</a>
+        <div class="rh-box rh-full" translate="no"><div class="rh-reward"><strong translate="no" data-rh-t="headline">专属邀请福利</strong><span translate="no" data-rh-t="benefit">注册领取会员满减券，每日还可领取 30 创作积分。</span><span translate="no" data-rh-t="terms" class="rh-terms">具体权益以平台福利中心为准。</span></div><div class="rh-row"><span translate="no" data-rh-t="copy" class="rh-caption">复制邀请码</span><button type="button" class="rh-key" data-rh-code="cn-v1085" data-rh-site="cn" aria-label="复制国内站邀请码 cn-v1085"><span translate="no" data-rh-t="cn">国内站</span><code dir="ltr">cn-v1085</code><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="rh-paper"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16a2 2 0 0 1-1-2V6a3 3 0 0 1 3-3h8a2 2 0 0 1 2 1"/></g><path class="rh-check" d="m4 12 5 5L20 6"/></svg></button><button type="button" class="rh-key" data-rh-code="rh-v1394" data-rh-site="ai" aria-label="复制海外站邀请码 rh-v1394"><span translate="no" data-rh-t="ai">海外站</span><code dir="ltr">rh-v1394</code><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="rh-paper"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16a2 2 0 0 1-1-2V6a3 3 0 0 1 3-3h8a2 2 0 0 1 2 1"/></g><path class="rh-check" d="m4 12 5 5L20 6"/></svg></button></div><div translate="no" data-rh-t="hint" class="rh-hint">已注册但没填码？复制对应站点的邀请码，能否补填以平台提示为准。</div></div>
+<div class="actions">
+          <a class="btn primary" href="https://www.runninghub.cn/?inviteCode=cn-v1085" target="_blank" rel="noopener"><span translate="no" data-rh-t="joinCn">国内站注册</span></a>
+          <a class="btn" href="https://www.runninghub.ai/?inviteCode=rh-v1394" target="_blank" rel="noopener"><span translate="no" data-rh-t="joinAi">海外站注册</span></a>
         </div>
       </div>
     </div>
@@ -376,13 +379,13 @@ a{color:inherit;text-decoration:none}
       <div class="featured-card">
         <div class="rank">5</div>
         <h3>贞贞的AI工坊</h3>
-        <div class="desc">一站式 AI 生成 API：视频（即梦 Seedance）、图片、音频 TTS 与语言模型，异步任务按量计费，即开即用。</div>
+        <div translate="no" data-rh-t="zzIntro" class="desc">价格低，模型多，API 调用稳定。用 H3、Seedance 做视频，用 GPT Image 2.6 生图。还支持语音合成和语言模型，按量计费。</div>
         <div class="bonus">🎁 注册即享 API 额度</div>
-        <div class="bonus">📌 邀请码：<strong translate="no" class="notranslate">TW7X</strong></div>
+        <div class="bonus" translate="no"><span translate="no" data-rh-t="zzCode">邀请码</span> <strong translate="no" class="notranslate">TW7X</strong></div>
         <br>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <a class="btn" href="https://api.seedance.nz/?s=TW7X" target="_blank" rel="noopener">立即注册 →</a>
-          <a class="btn" href="zhenzhen-promo.html">查看详情 →</a>
+          <a translate="no" data-rh-t="zzPrices" class="btn" href="zhenzhen-promo.html">查看模型与价格 →</a>
         </div>
       </div>
     </div>
@@ -405,11 +408,8 @@ a{color:inherit;text-decoration:none}
       <div class="featured-card">
         <div class="rank">荐</div>
         <h3>RunningHub</h3>
-        <div class="desc">创作变现两不误：发布工作流和 AI 应用可获得 RH币收益，邀请好友双方各得 1000 RH币。平台模型全、流量大，会做 ComfyUI 工作流就能赚。</div>
-        <div class="bonus">🎁 工作流分成 · 邀请返佣 · 每日登录送币</div>
-        <div class="bonus">📌 邀请码：国内站 <strong translate="no" class="notranslate">cn-v1085</strong> / 海外站 <strong translate="no" class="notranslate">rh-v1394</strong></div>
-                <br>
-                <a class="btn" href="https://www.runninghub.cn/?inviteCode=cn-v1085" target="_blank" rel="noopener">注册 RunningHub →</a>
+        <div translate="no" data-rh-t="creator" class="desc">发布 ComfyUI 工作流和 AI 应用，可获得 RH 币收益。</div><div class="rh-box rh-short" translate="no"><div class="rh-reward"><strong translate="no" data-rh-t="headline">专属邀请福利</strong><span translate="no" data-rh-t="benefit">注册领取会员满减券，每日还可领取 30 创作积分。</span><span translate="no" data-rh-t="terms" class="rh-terms">具体权益以平台福利中心为准。</span></div><div class="rh-row"><span translate="no" data-rh-t="copy" class="rh-caption">复制邀请码</span><button type="button" class="rh-key" data-rh-code="cn-v1085" data-rh-site="cn" aria-label="复制国内站邀请码 cn-v1085"><span translate="no" data-rh-t="cn">国内站</span><code dir="ltr">cn-v1085</code><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="rh-paper"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16a2 2 0 0 1-1-2V6a3 3 0 0 1 3-3h8a2 2 0 0 1 2 1"/></g><path class="rh-check" d="m4 12 5 5L20 6"/></svg></button><button type="button" class="rh-key" data-rh-code="rh-v1394" data-rh-site="ai" aria-label="复制海外站邀请码 rh-v1394"><span translate="no" data-rh-t="ai">海外站</span><code dir="ltr">rh-v1394</code><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="rh-paper"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16a2 2 0 0 1-1-2V6a3 3 0 0 1 3-3h8a2 2 0 0 1 2 1"/></g><path class="rh-check" d="m4 12 5 5L20 6"/></svg></button></div></div>
+<a class="btn" href="https://www.runninghub.cn/?inviteCode=cn-v1085" target="_blank" rel="noopener"><span translate="no" data-rh-t="joinCn">国内站注册</span></a><a class="btn" href="https://www.runninghub.ai/?inviteCode=rh-v1394" target="_blank" rel="noopener"><span translate="no" data-rh-t="joinAi">海外站注册</span></a>
       </div>
 
       <div class="featured-card">
@@ -429,9 +429,8 @@ a{color:inherit;text-decoration:none}
     <div class="list-grid">
       <div class="list-card">
         <div class="rank">1</div>
-        <div class="info"><h3>RunningHub</h3><div class="desc">ComfyUI 在线画布 · 工作流一键运行 · 模型最多</div></div>
-        <span class="bonus">1000 RH币</span>
-        <a class="btn" href="https://www.runninghub.cn/?inviteCode=cn-v1085" target="_blank" rel="noopener">进入</a>
+        <div class="info"><h3>RunningHub</h3><div class="desc">ComfyUI 在线画布 · 工作流一键运行 · 模型最多</div><div class="rh-box rh-catalog" translate="no"><div class="rh-reward"><span translate="no" data-rh-t="benefit">注册领取会员满减券，每日还可领取 30 创作积分。</span><span translate="no" data-rh-t="terms" class="rh-terms">具体权益以平台福利中心为准。</span></div><div class="rh-row"><span translate="no" data-rh-t="copy" class="rh-caption">复制邀请码</span><button type="button" class="rh-key" data-rh-code="cn-v1085" data-rh-site="cn" aria-label="复制国内站邀请码 cn-v1085"><span translate="no" data-rh-t="cn">国内站</span><code dir="ltr">cn-v1085</code><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="rh-paper"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16a2 2 0 0 1-1-2V6a3 3 0 0 1 3-3h8a2 2 0 0 1 2 1"/></g><path class="rh-check" d="m4 12 5 5L20 6"/></svg></button><button type="button" class="rh-key" data-rh-code="rh-v1394" data-rh-site="ai" aria-label="复制海外站邀请码 rh-v1394"><span translate="no" data-rh-t="ai">海外站</span><code dir="ltr">rh-v1394</code><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="rh-paper"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16a2 2 0 0 1-1-2V6a3 3 0 0 1 3-3h8a2 2 0 0 1 2 1"/></g><path class="rh-check" d="m4 12 5 5L20 6"/></svg></button></div></div></div>
+        <a class="btn" href="https://www.runninghub.cn/?inviteCode=cn-v1085" target="_blank" rel="noopener"><span translate="no" data-rh-t="joinCn">国内站注册</span></a><a class="btn" href="https://www.runninghub.ai/?inviteCode=rh-v1394" target="_blank" rel="noopener"><span translate="no" data-rh-t="joinAi">海外站注册</span></a>
       </div>
       <div class="list-card">
         <div class="rank">2</div>
@@ -489,7 +488,7 @@ a{color:inherit;text-decoration:none}
       </div>
       <div class="list-card">
         <div class="rank">6</div>
-        <div class="info"><h3>贞贞的AI工坊</h3><div class="desc">视频 · 图片 · 音频 TTS · 语言模型，一站式 AI API 中转</div></div>
+        <div class="info"><h3>贞贞的AI工坊</h3><div translate="no" data-rh-t="zzList" class="desc">价格低，模型多，调用稳定。支持视频、图片、语音合成和语言模型 API。</div></div>
         <span class="bonus">注册即享额度</span>
         <a class="btn" href="https://api.seedance.nz/?s=TW7X" target="_blank" rel="noopener">进入</a>
       </div>
@@ -635,9 +634,10 @@ function goHome() { location.href='index.html' }
 
 /* ===== 主题切换 ===== */
 function setTheme(t){
+  if(!document.documentElement.hasAttribute("data-suite"))return;
   if (["dark-gold","dark-blue","dark-purple","kimi","light-warm","light-cool"].indexOf(t) < 0) t = "dark-gold";
   document.documentElement.setAttribute("data-theme", t);
-  localStorage.setItem("gary-theme", t);
+  /* Theme persistence belongs to the shared selector. */
   closeUnavDrops();
 }
 /* ===== 导航下拉（触屏点击支持） ===== */
@@ -679,7 +679,12 @@ document.querySelectorAll(".list-card a.btn[href^='http'], .featured-card a.btn[
   b.className = "btn-copy";
   b.type = "button";
   b.textContent = "复制链接";
-  b.addEventListener("click", function(e){
+  if (/^www\.runninghub\.(cn|ai)$/.test(a.hostname)) {
+    b.dataset.rhUrl = a.href;
+    b.dataset.rhSite = a.hostname.endsWith(".cn") ? "cn" : "ai";
+    b.dataset.rhT = "copyLink";
+    b.translate = false;
+  } else b.addEventListener("click", function(e){
     e.preventDefault();
     e.stopPropagation();
     var url = a.href;
@@ -704,31 +709,6 @@ document.querySelectorAll(".list-card a.btn[href^='http'], .featured-card a.btn[
 });
 try{setLang(localStorage.getItem('gary-lang')||'zh');}catch(e){setLang('zh');}
 
-/* ===== 一键复制 RunningHub 邀请码 ===== */
-(function(){
-  var btn = document.getElementById("rhCodeCopy");
-  if (!btn) return;
-  btn.addEventListener("click", function(e){
-    e.preventDefault(); e.stopPropagation();
-    var code = "cn-v1085";
-    function done(){
-      btn.textContent = "已复制 ✓";
-      btn.classList.add("copied");
-      setTimeout(function(){ btn.textContent = "复制邀请码"; btn.classList.remove("copied"); }, 1600);
-    }
-    function fallback(){
-      var t = document.createElement("textarea");
-      t.value = code; t.style.position = "fixed"; t.style.opacity = "0";
-      document.body.appendChild(t); t.select();
-      try { document.execCommand("copy"); done(); }
-      catch(err){ prompt("手动复制邀请码：", code); }
-      document.body.removeChild(t);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(code).then(done).catch(fallback);
-    } else fallback();
-  });
-})();
 
 (function(){
   var theme = localStorage.getItem("gary-theme");
@@ -748,6 +728,10 @@ try{setLang(localStorage.getItem('gary-lang')||'zh');}catch(e){setLang('zh');}
   document.addEventListener("keydown",function(e){if(e.key==="Escape")modal.classList.remove("show")});
 })();
 </script>
-  <script src="site-shell.js?v=2"></script>
-</body>
+  <script src="home/studio-shell.js?v=3b6a4403d006"></script>
+<script src="home/echo-view.js?v=3736b339f4b7"></script>
+<script src="home/echo-language.js?v=2dd74a346ca7"></script>
+<script src="home/atelier.js?v=4afed8366cbf"></script>
+<script src="home/cinema.js?v=39eeb4f57fcb"></script>
+<script type="application/json" id="rh-words">{"headline": ["专属邀请福利", "Invite benefits", "招待特典", "초대 혜택", "Бонусы по приглашению"], "benefit": ["注册领取会员满减券，每日还可领取 30 创作积分。", "Sign up with an invite for membership discount coupons. You can also claim 30 creation credits each day.", "招待で登録すると、会員料金の割引クーポンがもらえます。毎日 30 創作ポイントも受け取れます。", "초대로 가입하면 멤버십 할인 쿠폰을 받을 수 있습니다. 매일 창작 포인트 30점도 받을 수 있습니다.", "Зарегистрируйтесь по приглашению, чтобы получить купоны на скидку на подписку. Каждый день можно забирать 30 баллов для творчества."], "terms": ["具体权益以平台福利中心为准。", "See the RunningHub Benefits Center for current terms.", "特典の詳細は RunningHub の特典センターでご確認ください。", "자세한 조건은 RunningHub 혜택 센터에서 확인하세요.", "Актуальные условия смотрите в центре бонусов RunningHub."], "hint": ["已注册但没填码？复制对应站点的邀请码，能否补填以平台提示为准。", "Already registered without a code? Copy the code for your site and check whether RunningHub lets you add it.", "登録時にコードを入力しなかった場合は、ご利用のサイトのコードをコピーしてください。後から入力できるかはサイトでご確認ください。", "가입할 때 코드를 놓치셨나요? 해당 사이트의 코드를 복사한 뒤 추가 입력이 가능한지 확인하세요.", "Уже зарегистрировались без кода? Скопируйте код своего сайта и проверьте, можно ли добавить его позже."], "cn": ["国内站", "China", "中国版", "중국", "Китай"], "ai": ["海外站", "Global", "海外版", "글로벌", "Global"], "joinCn": ["国内站注册", "Sign up · China", "中国版に登録", "중국 사이트 가입", "Регистрация в Китае"], "joinAi": ["海外站注册", "Sign up · Global", "海外版に登録", "글로벌 사이트 가입", "Регистрация Global"], "title": ["八、邀请注册和签到权益", "8. Sign-up and daily rewards", "8. 招待登録と毎日の特典", "8. 초대 가입 및 일일 혜택", "8. Бонусы за регистрацию и ежедневные награды"], "copy": ["复制邀请码", "Copy invite code", "招待コードをコピー", "초대 코드 복사", "Скопировать код приглашения"], "canvas": ["RHTV 画布与会员套餐", "RHTV canvas and membership plans", "RHTV キャンバスと会員プラン", "RHTV 캔버스 및 멤버십 요금제", "Холст RHTV и тарифы подписки"], "global": ["海外站入口，独立计价", "The global site has separate pricing.", "海外版の料金体系は別です。", "글로벌 사이트 요금은 별도입니다.", "У международного сайта свои тарифы."], "linkDone": ["邀请链接已复制", "Invite link copied", "招待リンクをコピーしました", "초대 링크를 복사했습니다", "Ссылка скопирована"], "manualLink": ["请手动复制邀请链接", "Copy the invite link manually", "招待リンクを手動でコピーしてください", "초대 링크를 직접 복사하세요", "Скопируйте ссылку вручную"], "copyLink": ["复制链接", "Copy link", "リンクをコピー", "링크 복사", "Копировать ссылку"], "ok": ["已复制邀请码", "Invite code copied", "招待コードをコピーしました", "초대 코드를 복사했습니다", "Код приглашения скопирован"], "manual": ["未能自动复制，请手动复制邀请码", "Couldn’t copy automatically. Copy the code manually", "自動コピーできません。コードを手動でコピーしてください", "자동 복사 실패. 코드를 직접 복사하세요", "Скопируйте код вручную"], "close": ["关闭", "Close", "閉じる", "닫기", "Закрыть"], "creator": ["发布 ComfyUI 工作流和 AI 应用，可获得 RH 币收益。", "Publish ComfyUI workflows and AI apps to earn RH coins.", "ComfyUI ワークフローや AI アプリの公開で RH コインを獲得できます。", "ComfyUI 워크플로와 AI 앱을 공개해 RH 코인을 받을 수 있습니다.", "Публикуйте процессы ComfyUI и приложения с ИИ, чтобы получать монеты RH."], "disclosure": ["部分链接含我的邀请码，我可能获得平台奖励。具体权益以各平台说明为准。", "Some links include my invite code and may earn me a reward. Each platform sets its own terms.", "一部のリンクには私の招待コードが含まれ、私に報酬が入る場合があります。特典の条件は各サイトでご確認ください。", "일부 링크에 제 초대 코드가 포함되어 제가 보상을 받을 수 있습니다. 혜택 조건은 각 플랫폼에서 확인하세요.", "В некоторых ссылках есть мой код приглашения. Я могу получить вознаграждение. Условия определяет каждая платформа."], "sponsor": ["合作推荐", "Partner offer", "提携サービス", "제휴 추천", "Партнёрское предложение"], "monthly": ["批量生成视频可查看 RunningHub 会员套餐。", "For batch video generation, see RunningHub’s membership plans.", "動画の一括生成には RunningHub の会員プランをご確認ください。", "여러 영상을 생성하려면 RunningHub 멤버십 요금제를 확인하세요.", "Для пакетной генерации видео посмотрите тарифы RunningHub."], "navInvite": ["注册福利", "Sign-up benefits", "登録特典", "가입 혜택", "Бонусы за регистрацию"], "cloud": ["云端运行 ComfyUI 工作流，无需占用本地显卡。", "Run ComfyUI workflows in the cloud without using your local GPU.", "ローカルの GPU を使わず、クラウドで ComfyUI のワークフローを実行できます。", "로컬 GPU 없이 클라우드에서 ComfyUI 워크플로를 실행할 수 있습니다.", "Запускайте процессы ComfyUI в облаке без нагрузки на видеокарту компьютера."], "offers": ["平台与邀请码", "Platforms and invite codes", "サービスと招待コード", "플랫폼 및 초대 코드", "Платформы и коды приглашения"], "goOffers": ["推广 · 查看费用和邀请码 ↓", "Partner links · Costs and invite codes ↓", "PR · 料金と招待コードを見る ↓", "광고 · 요금 및 초대 코드 보기 ↓", "Реклама · Цены и коды приглашения ↓"], "filmNote": ["以下是我的邀请链接，通过链接注册或消费，我可能收到平台奖励。国内站与海外站的套餐和优惠各自独立。", "I may earn rewards if you sign up or pay through these links. Plans and offers differ between China and Global.", "以下は私の招待リンクです。登録や購入で私が報酬を受け取る場合があります。中国版と海外版ではプランや特典が異なります。", "아래 초대 링크로 가입하거나 결제하면 제가 보상을 받을 수 있습니다. 중국 사이트와 글로벌 사이트는 요금제와 혜택이 다릅니다.", "За регистрацию или покупку по этим ссылкам я могу получить вознаграждение. Тарифы и предложения в Китае и в международной версии различаются."], "memberNote": ["披露：以上包含我的邀请链接，你注册或消费后我可能获得平台奖励或返佣，不影响你的权益和价格。不想用邀请链接，可直接访问 runninghub.cn、runninghub.ai 或 zzai.app。", "Some links include my invite code. I may receive a reward or commission if you sign up or make a purchase. Your benefits and price stay the same. To skip referrals, visit runninghub.cn, runninghub.ai or zzai.app directly.", "上記には私の招待リンクが含まれます。登録や購入により私が報酬を受け取る場合がありますが、料金や特典は変わりません。招待リンクを使わない場合は runninghub.cn、runninghub.ai、zzai.app に直接アクセスしてください。", "위 링크로 가입하거나 결제하면 제가 보상을 받을 수 있습니다. 이용자의 혜택과 가격은 동일합니다. 초대 링크를 원하지 않으면 runninghub.cn, runninghub.ai 또는 zzai.app을 직접 방문하세요.", "За регистрацию или покупку по моим ссылкам я могу получить вознаграждение. Ваши условия и цена не изменятся. Для входа без приглашения откройте runninghub.cn, runninghub.ai или zzai.app напрямую."], "costLink": ["看 RunningHub 会员折算、贞贞 API 试片价和邀请码 ↓", "RunningHub membership costs, ZZAI trial costs and invite codes ↓", "RunningHub 会員料金の換算、ZZAI の試作費用と招待コード ↓", "RunningHub 멤버십 비용, ZZAI 테스트 비용 및 초대 코드 ↓", "Стоимость подписки RunningHub, пробных роликов ZZAI и коды приглашения ↓"], "mark": ["工具推荐 · 含邀请链接", "Tools · Includes referral links", "おすすめツール・招待リンクを含みます", "추천 도구 · 초대 링크 포함", "Инструменты · Есть реферальные ссылки"], "zzTeaser": ["价格低 · 模型多 · API 调用稳定", "Low prices · Many models · Reliable API", "低価格・豊富なモデル・安定した API", "저렴한 요금 · 다양한 모델 · 안정적인 API", "Низкие цены · Много моделей · Стабильный API"], "zzIntro": ["价格低，模型多，API 调用稳定。用 H3、Seedance 做视频，用 GPT Image 2.6 生图。还支持语音合成和语言模型，按量计费。", "Low prices, a wide choice of models and reliable API access. Create videos with H3 or Seedance and images with GPT Image 2.6. Text-to-speech and language models are also available. Pay for what you use.", "低価格でモデルが豊富。API も安定しています。動画は H3 や Seedance、画像は GPT Image 2.6 で生成できます。音声合成や言語モデルにも対応し、料金は使った分だけです。", "가격이 저렴하고 모델이 다양하며 API 호출도 안정적입니다. H3와 Seedance로 영상을, GPT Image 2.6으로 이미지를 만들 수 있습니다. 음성 합성과 언어 모델도 지원하며 사용량에 따라 과금됩니다.", "Низкие цены, большой выбор моделей и стабильный API. Создавайте видео с H3 и Seedance, а изображения — с GPT Image 2.6. Также доступны синтез речи и языковые модели. Оплата по мере использования."], "zzList": ["价格低，模型多，调用稳定。支持视频、图片、语音合成和语言模型 API。", "Low prices, many models and reliable API access for video, images, text-to-speech and language models.", "低価格でモデルが豊富。動画・画像生成、音声合成、言語モデルを安定した API で利用できます。", "저렴한 요금과 다양한 모델, 안정적인 API로 영상·이미지 생성, 음성 합성, 언어 모델을 이용하세요.", "Низкие цены и большой выбор моделей. Стабильный API для видео, изображений, синтеза речи и языковых моделей."], "zzPrices": ["查看模型与价格 →", "Models and pricing →", "モデルと料金を見る →", "모델 및 요금 보기 →", "Модели и цены →"], "zzShort": ["看价格", "Pricing", "料金", "요금", "Цены"], "zzCode": ["邀请码", "Invite code", "招待コード", "초대 코드", "Код приглашения"]}</script><script src="home/rh-invite.js?v=7141a20810cb"></script></body>
 </html>

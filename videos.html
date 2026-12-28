@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark-gold">
+<html data-cinema="videos" data-echo="videos" lang="zh-CN" data-theme="dark-gold">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -269,8 +269,17 @@ body>*{position:relative;z-index:1}
 .modal-close:hover{border-color:var(--border-hover);color:var(--text)}
 @media (max-width:767px){.donate-strip{display:none}}
 </style>
-<script>try{var t=localStorage.getItem("gary-theme");if(!t||["dark-gold","dark-blue","dark-purple","light-warm","light-cool"].indexOf(t)<0||t.indexOf("light-")===0)t="dark-gold";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","dark-gold")}</script>
+<script>try {
+          const ids=['black-gold','dark-blue','dark-gold','kimi','light-cool','light-warm','dark-purple'];
+          document.documentElement.dataset.theme=[sessionStorage.getItem('studioPreview'),localStorage.getItem('gary-ui-theme'),localStorage.getItem('gary-theme'),'dark-blue'].find(t=>ids.includes(t));
+        } catch { document.documentElement.dataset.theme='dark-blue'; }</script>
   <link rel="stylesheet" href="site-design.css?v=2">
+<link rel="stylesheet" href="art/sections.css?v=743ae75bcc">
+<link rel="stylesheet" href="art/echo.css?v=7c6b0df16496">
+<link rel="stylesheet" href="art/atelier.css?v=110adb98263b">
+<link rel="stylesheet" href="art/cinema.css?v=cb241a16e9dc">
+<link rel="stylesheet" href="art/prism.css?v=37d19182ce8b">
+<link rel="stylesheet" href="art/studio-navigation.css?v=99bb6fecdd2e">
 </head>
 <body>
 
@@ -306,15 +315,15 @@ body>*{position:relative;z-index:1}
     <span class="note">88 期精选 · 持续补充</span>
   </div>
   <div class="container chip-nav">
-    <a class="chip" href="#newest" data-spy="newest">🆕 最新更新</a>
-    <a class="chip" href="#agent" data-spy="agent">🤖 Agent 公开课</a>
-    <a class="chip" href="#runninghub" data-spy="runninghub">🚀 RunningHub</a>
-    <a class="chip" href="#ai-video" data-spy="ai-video">🎬 AI 视频</a>
-    <a class="chip" href="#ai-tools" data-spy="ai-tools">🧰 AI 工具与项目</a>
-    <a class="chip" href="#comfyui" data-spy="comfyui">🔧 ComfyUI</a>
-    <a class="chip" href="#aipc" data-spy="aipc">⚡ AIPC 装机</a>
-    <a class="chip" href="#network" data-spy="network">💻 网络自救</a>
-    <a class="chip" href="#more" data-spy="more">📺 更多</a>
+    <a class="chip" href="#newest" data-spy="newest">最新更新</a>
+    <a class="chip" href="#agent" data-spy="agent">Agent 公开课</a>
+    <a class="chip" href="#runninghub" data-spy="runninghub">RunningHub</a>
+    <a class="chip" href="#ai-video" data-spy="ai-video">AI 视频</a>
+    <a class="chip" href="#ai-tools" data-spy="ai-tools">AI 工具与项目</a>
+    <a class="chip" href="#comfyui" data-spy="comfyui">ComfyUI</a>
+    <a class="chip" href="#aipc" data-spy="aipc">AIPC 装机</a>
+    <a class="chip" href="#network" data-spy="network">网络自救</a>
+    <a class="chip" href="#more" data-spy="more">更多</a>
   </div>
 </section>
 
@@ -519,9 +528,10 @@ function loadVideo(el){
 
 /* Theme */
 function setTheme(t){
+  if(!document.documentElement.hasAttribute("data-suite"))return;
   if (["dark-gold","dark-blue","dark-purple","light-warm","light-cool"].indexOf(t) < 0) t = "dark-gold";
   document.documentElement.setAttribute('data-theme',t);
-  localStorage.setItem('gary-theme',t);
+  /* Theme persistence belongs to the shared selector. */
   closeUnavDrops();
 }
 (function(){
@@ -560,6 +570,10 @@ function toggleNav(){document.getElementById('navLinks').classList.toggle('open'
   document.addEventListener("keydown",function(e){if(e.key==="Escape")modal.classList.remove("show")});
 })();
 </script>
-  <script src="site-shell.js?v=2"></script>
+  <script src="home/studio-shell.js?v=3b6a4403d006"></script>
+<script src="home/echo-view.js?v=3736b339f4b7"></script>
+<script src="home/echo-language.js?v=2dd74a346ca7"></script>
+<script src="home/atelier.js?v=4afed8366cbf"></script>
+<script src="home/cinema.js?v=39eeb4f57fcb"></script>
 </body>
 </html>

@@ -1,0 +1,171 @@
+/* Portrait composition for the three existing dark palettes only.
+   Desktop and tablet keep the original artwork. */
+@media (max-width:560px) {
+  html[data-theme=black-gold] body.studio {
+    --painting:url("silk.webp");
+    --phone-base:#18191e; --phone-ink:#17181d; --phone-line:#ebd5aa3b;
+    --accent:#efca8c; --glint:#ffe0a5; --accent-end:#dfb579;
+    --title:#fff5e5; --txt:#f2ece5; --secondary:#dfd6cc; --muted:#c3b8aa;
+    --phone-panel:#262629; --panel:#262629; --bar:#1a1a1deb;
+    --well:#413931; --button:#251c13; --tint:#edc589; --sea:#c99859; --deep:#836234;
+    --reflect:#ffe0ad1b; --sheen:#ffe5b632; --luster:#e7bd791f;
+    --film:saturate(.91) sepia(.12) brightness(1.04); --photo:saturate(1.02);
+    --band-a:79%; --band-b:40%;
+  }
+  html[data-theme=dark-gold] body.studio {
+    --painting:url("prism.webp");
+    --phone-base:#101d28; --phone-ink:#101d28; --phone-line:#b9e6f53b;
+    --accent:#aedee6; --glint:#d7efc2; --accent-end:#9ec6ce;
+    --title:#eff9fb; --txt:#eaf3f6; --secondary:#cadfe7; --muted:#adccd4;
+    --phone-panel:#1d303f; --panel:#1e303c; --bar:#13232aed; --well:#314951;
+    --reflect:#cfefff17; --sheen:#c7f3ff32; --luster:#93eadb17;
+    --film:saturate(.89) brightness(1.02); --photo:saturate(.63);
+    --band-a:34%; --band-b:78%;
+  }
+  html[data-theme=dark-blue] body.studio {
+    --painting:url("mist.webp");
+    --phone-base:#131e2e; --phone-ink:#111d2d; --phone-line:#b6d1f43d;
+    --accent:#b7d5f5; --glint:#d2e6ff; --accent-end:#9fbfe6;
+    --title:#f3f7ff; --txt:#eaf0fc; --secondary:#d1e0f3; --muted:#b6c8df;
+    --phone-panel:#203248; --panel:#203147; --bar:#122034eb; --well:#31445f;
+    --reflect:#c5e4ff17; --sheen:#c3ddff36; --luster:#afc4ff25;
+    --film:saturate(.91) brightness(1.02); --photo:saturate(.91);
+    --band-a:24%; --band-b:49%;
+  }
+  html:is([data-theme=black-gold],[data-theme=dark-blue],[data-theme=dark-gold]) body.studio {
+    --wall:var(--phone-base); --edge:var(--phone-line); --ink:var(--phone-ink);
+    --pad:16px; --hush:color-mix(in srgb,var(--phone-ink) 74%,transparent);
+    --read:color-mix(in srgb,var(--phone-ink) 88%,transparent);
+    --night:color-mix(in srgb,var(--phone-panel) 79%,transparent);
+    --card:linear-gradient(132deg,var(--reflect),transparent 75%),var(--night);
+    --lift:0 8px 21px -13px #05070b6b;
+    &.ds-enhanced {padding-top:61px;background:var(--phone-base)}
+    & .sky {
+      background:linear-gradient(90deg,#10131b92,#0f131b80 65%,#10151d88),var(--painting) center / cover no-repeat;
+      opacity:.83;filter:var(--photo) brightness(.87)
+    }
+    & .sky:after {background:linear-gradient(0deg,#080a1366,transparent 23% 78%,#07091055)}
+    &>.ds-nav-shell {background:var(--bar);border-bottom-color:#ffffff0d;box-shadow:none}
+    /* Open the illustration to the screen edges, fade it into the theme. */
+    & .spotlight {
+      margin:0 calc(-1 * var(--pad));padding:0 20px;--in:20px;min-height:0;
+      border:0;box-shadow:none;border-radius:0;background:transparent;isolation:isolate
+    }
+    & .art {background:linear-gradient(0deg,transparent 0,var(--phone-base) 45%);overflow:hidden}
+    & .art img {height:87%;object-position:78% 20%;mask-image:linear-gradient(black 48%,transparent 95%)}
+    & .spotlight[data-slide="0"] .art img {filter:var(--film)}
+    & .spotlight[data-slide="0"] .art:after {
+      box-shadow:none;
+      background:linear-gradient(90deg,var(--hush),transparent 70%),
+        linear-gradient(0deg,transparent 1%,var(--phone-ink) 21%,var(--hush) 39%,transparent 68%)
+    }
+    & .spotlight:not([data-slide="0"]) .art:after {
+      box-shadow:none;
+      background:linear-gradient(90deg,var(--hush),transparent 85%),
+        linear-gradient(0deg,transparent,var(--phone-ink) 24%,var(--read) 44%,transparent 76%)
+    }
+    & .heroCopy {position:relative;padding:clamp(121px,34vw,168px) 0 18px}
+    & .art::before {content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,transparent calc(clamp(121px,34vw,168px) - 60px),#111722ac clamp(121px,34vw,168px),#12182099 calc(clamp(121px,34vw,168px) + 80px),transparent 100%);mask-image:linear-gradient(90deg,#000 5%,#000e 52%,#0005 88%,#0001)}
+    & .signature {letter-spacing:.22em;text-shadow:0 1px 4px #0008}
+    & #slideTitle {margin:7px 0 8px;letter-spacing:-.025em;line-height:1.23}
+    & #slideDesc {max-width:24em;text-wrap:balance;line-height:1.58}
+    &:lang(zh) .spotlight[data-slide="0"] #slideDesc {text-wrap:wrap;max-width:15.45em}
+    & #heroActions {margin-top:15px;gap:8px}
+    & #heroActions :is(.copy,.primary) {border-radius:12px;min-height:44px}
+    & #heroActions .copy {background:#ffffff09;border-color:var(--phone-line)}
+    & .switcher {margin:0 -4px;border:0;min-height:0}
+    & .art {mask-image:linear-gradient(black calc(100% - 73px),transparent 100%)}
+    & #choices {
+      border-radius:17px;border:1px solid var(--edge);background:var(--card);
+      box-shadow:inset 0 1px 0 var(--sheen),var(--lift);backdrop-filter:blur(14px);gap:0
+    }
+    & #choices button {padding:10px 2px;gap:5px;min-height:63px;line-height:1.3}
+    & #choices button svg {width:20px;height:20px}
+    & #choices button[aria-pressed=true]:after {left:35%;right:35%;height:2px}
+    & .priority {margin-top:24px;gap:26px}
+    & .head {margin-bottom:12px}
+    & .head .more {font-weight:580}
+    & main .head h2 {font-size:21px;letter-spacing:-.02em;line-height:1.38}
+    & main .head .more {font-size:13px;min-height:36px}
+    /* Give each platform its own horizontal band. */
+    & .partnerGrid {grid-template-columns:minmax(0,1fr);gap:10px}
+    & #benefits .vendor {
+      display:grid;grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto auto;
+      align-items:center;gap:10px 12px;padding:13px 15px 12px;border-radius:18px;
+      background:linear-gradient(114deg,var(--phone-panel) 12%,var(--night)),var(--phone-base);
+      box-shadow:inset 0 1px 0 var(--sheen),var(--lift);border-color:var(--edge)
+    }
+    & #benefits .vendor>i {height:42px;width:42px;grid-column:1;align-self:center}
+    & #benefits .vendor>div:not(.offers) {grid-column:2;align-self:center}
+    & #benefits .vendor:is(.api,.rh):after {
+      background:var(--painting) center var(--band-a)/100% auto no-repeat;
+      opacity:.95;filter:var(--photo);transform:none;mask-image:linear-gradient(90deg,transparent 15%,#0003 57%,black 100%)
+    }
+    & #benefits .vendor.api:after {background-position:center var(--band-b)}
+    & #benefits h3 {font-size:17px;line-height:1.38;letter-spacing:0}
+    & #benefits .vendor p {font-size:12.5px;color:var(--secondary);margin-top:2px;text-shadow:0 1px 4px #0e1116}
+    & #benefits .offers {grid-column:1/-1;align-self:stretch;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0;margin:0}
+    & #benefits .offers a {padding:7px 12px;min-width:0;min-height:42px;justify-content:center;gap:5px;border-radius:11px;font-size:13px}
+    & #benefits .offers a:not(:first-child) {background:var(--hush)}
+    & #benefits .offers a:last-child {margin-left:auto;padding-inline:8px}
+    & #benefits .offers a:first-child {padding-inline:17px}
+    & #benefits .api .offers a:first-child {padding-inline:23px}
+    & #partners {margin:10px 0 3px;column-gap:10px;justify-content:space-between}
+    & #partners a {min-height:35px}
+    & .disclose {font-size:12px;color:var(--txt)}
+    & #drives .driveGrid {gap:11px}
+    & #drives .drive,& .app:not(.soon),& .feature {
+      border-color:var(--phone-line);background:var(--card);
+      box-shadow:inset 0 1px 0 var(--sheen),var(--lift);backdrop-filter:blur(15px)
+    }
+    & #drives .drive {min-height:125px;padding:13px 13px 11px;border-radius:16px}
+    & #drives .drive .copy {min-height:38px;margin:0 0 -5px}
+    & #drives .openDrive {gap:6px}
+    & #drives .openDrive>svg {opacity:.85}
+    & #drives .openDrive i {width:37px;height:37px}
+    & #drives .drive strong {font-size:15.5px;line-height:1.4}
+    & #drives .drive small {line-height:1.45}
+    & #drives .drive small.pw {color:var(--secondary)}
+    & .feature {padding-bottom:13px}
+    & .feature small {margin-top:12px}
+    & .shelf {border-top:none;margin-top:25px;padding-top:0}
+    /* The article feed uses a continuous reading surface. */
+    & .journal {
+      margin:22px -16px 0;padding:23px 19px 26px;border:0;box-shadow:none;border-radius:0;
+      background:linear-gradient(to bottom,transparent 0,var(--read) 108px,var(--read) calc(100% - 86px),transparent);
+      gap:34px
+    }
+    & .journal .head {margin-bottom:6px}
+    & .filters {border:0;background:var(--night);box-shadow:inset 0 0 0 1px var(--phone-line)}
+    & .filters button {min-height:34px;padding-inline:11px}
+    & .filters button[aria-pressed=true] {background:var(--luster);color:var(--glint)}
+    & .post {border-bottom-color:var(--line);padding:16px 0;gap:7px}
+    & .postLink {gap:7px}
+    & .postLink time {font-family:inherit;color:var(--accent);font-size:12px;letter-spacing:.05em;font-variant-numeric:tabular-nums}
+    & .postLink small {color:var(--secondary)}
+    & .postLink strong {font-size:15.5px;line-height:1.65;font-weight:540;color:var(--txt)}
+    & #watch .head {margin-bottom:16px}
+    & .app i {background:var(--luster)}
+    & .app.soon {background:var(--hush);color:var(--txt)}
+    & .app.soon small {color:var(--txt)}
+    & .head :is(.more,h2),& #library,& .closing {text-shadow:0 1px 6px #01060ab3}
+    & #library {padding:18px 0}
+    @media(max-width:375px) {
+      & #benefits .vendor {padding:12px 11px}
+      & #benefits .offers a,& #benefits .offers a:first-child {font-size:12px;padding-inline:9px}
+      & .spotlight {padding-inline:16px}
+      & .switcher {margin-inline:0}
+      & #heroActions .primary {padding-inline:9px;font-size:13px}
+      & #drives .drive {padding:12px 10px}
+      & #drives .drive strong {font-size:14px}
+      & #partners {column-gap:7px}
+      & #partners a {font-size:12px;gap:3px}
+      & .journal {padding-inline:16px}
+      & .filters button {padding-inline:7px;font-size:12px}
+    }
+    @media (prefers-reduced-transparency:reduce),(forced-colors:active) {
+      & .sky,& #benefits .vendor:after {display:none}
+      & .drive,& .feature,& .app,& .journal,& #benefits .vendor,& #choices {background:var(--phone-panel);backdrop-filter:none}
+    }
+  }
+}

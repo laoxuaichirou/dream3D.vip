@@ -1,0 +1,139 @@
+/* One logo for the isolated trial. Keep the original accessible wordmark in forced colours. */
+@media screen and (forced-colors:none) {
+  html[data-echo][data-suite][data-theme] body.ds-enhanced > .ds-nav-shell {background-color:var(--ds-ink)}
+  html[data-echo][data-suite][data-theme] body.ds-enhanced .ds-nav-shell .ds-nav .ds-brand .ds-brand-copy {
+    background-image:url("prism-gary.svg");background-size:contain;background-position:left center;
+    opacity:1;filter:none;
+  }
+  html[data-echo][data-suite]:is([data-theme^="light"],[data-theme=kimi]) body.ds-enhanced .ds-nav-shell .ds-nav .ds-brand .ds-brand-copy {
+    filter:drop-shadow(0 .6px .6px #2212399e) drop-shadow(0 0 .55px #1909429e)
+  }
+}
+/* A single continuous spread, optically positioned for the width of the artwork slot. */
+html[data-cinema=knowledge][data-theme][data-echo] body.ds-core.ds-enhanced.ds-knowledge .page-header.scene {
+  --deep:#0c1920;--painting:url("prism-study.webp");--atlas:100%;--format:3;--strip:50%;
+  & .scene-frame {
+    background:#071114;
+    & .scene-paint {
+      inset:0;transform:none;width:100%;height:100%;aspect-ratio:auto;filter:none;
+      background:var(--painting) right 38% / auto 100% no-repeat;
+      mask-image:linear-gradient(to left,#000 222cqh,transparent 299cqh);
+    }
+    &::after{background:linear-gradient(90deg,#07141bed 4%,#07151bd9 20%,transparent 56%)}
+  }
+  @media (min-width:741px) and (max-width:990px){
+    & .scene-frame .scene-paint{background-position:67% center}
+    & .scene-frame::after{background:linear-gradient(90deg,#07141bf7 4%,#07151bce 30%,transparent 68%)}
+  }
+  @media(max-width:740px){
+    --visual:clamp(151px,47vw,244px);
+    & .scene-frame {height:calc(var(--visual) + 46px);
+      & .scene-paint{background-position:79% 35%;background-size:cover;mask-image:none}
+      &::after{background:linear-gradient(0deg,var(--e-back) 1%,color-mix(in srgb,var(--e-back) 88%,transparent) 10%,transparent 42%)}
+    }
+  }
+}
+html[data-echo=home][data-theme][data-palette][data-suite] body.studio.ds-enhanced #ds-main .spotlight[data-slide="3"] {
+  & .art {background:#0b161b}
+  & .art img{object-fit:cover;object-position:82% 50%;filter:none}
+  & .art::after{background:linear-gradient(90deg,#07151bf5,#08171ec7 33%,transparent 67%),linear-gradient(0deg,#061016e6,transparent 42%)}
+  @media(max-width:760px){
+    & .art img{object-position:77% 50%}
+    & .art::after{background:linear-gradient(0deg,#091620 3%,#08151de6 40%,transparent 79%)}
+  }
+}
+
+/* The section hue groups related offers. Headings, factual benefits, and links each have a distinct role. */
+html[data-cinema=benefits][data-theme][data-echo] body.ds-enhanced.ds-core.ds-benefits {
+  --mint:#66ecc9;--orchid:#c6a8ff;--apricot:#ffc079;--sky:#7bcaff;--rose:#ffa6bd;
+  --section-mix:11%;--row-wash:5%;--label-strength:39%;--edge-strength:24%;
+  &:is(html:is([data-theme^=light],[data-theme=kimi]) body){
+    --mint:#006657;--orchid:#6444ae;--apricot:#96410b;--sky:#075b9d;--rose:#a22958;
+    --section-mix:7%;--row-wash:2%;--label-strength:48%;--edge-strength:19%;
+  }
+  & #offers {--ink:var(--ds-signal)}
+  & #sidejob, & #category-6 {--ink:var(--apricot)}
+  & #canvas {--ink:var(--orchid)}
+  & #api {--ink:var(--mint)}
+  & #category-4 {--ink:var(--sky)}
+  & #category-5 {--ink:var(--rose)}
+  & .section:not(#scnet-1111){
+    --title-ink:color-mix(in srgb,var(--ink) var(--label-strength),var(--ds-text));
+    --accent:color-mix(in srgb,var(--ink) 84%,var(--ds-text));
+    --tint:color-mix(in srgb,var(--ink) var(--section-mix),transparent);
+    --edge:color-mix(in srgb,var(--ink) var(--edge-strength),transparent);
+    --sheen:color-mix(in srgb,var(--ink) var(--row-wash),transparent);
+    & > .section-title{
+      display:flex;gap:18px;align-items:center;
+      & h2{color:var(--accent);letter-spacing:-.025em}
+      &::after{content:"";display:block;flex:1;min-width:26px;height:1px;background:linear-gradient(to right,var(--edge),var(--c-seam) 80%,transparent)}
+    }
+    & .list-grid{
+      background:linear-gradient(110deg,var(--sheen),transparent 52%),var(--offer-bg);
+      border-color:color-mix(in srgb,var(--edge) 60%,var(--c-seam));
+      & .list-card{
+        background:none;
+        & .info h3 {color:var(--title-ink);font-size:17px;letter-spacing:-.014em;line-height:1.45}
+        & .info .desc {color:var(--ds-copy)}
+        & .bonus {
+          justify-self:start;width:fit-content;display:inline-block;max-width:100%;overflow-wrap:anywhere;
+          font-variant-numeric:tabular-nums;font-weight:660;line-height:1.44;color:var(--accent);
+          padding:5px 10px;margin:0;border-radius:7px;border:none;background:var(--tint)
+        }
+        &:is(:hover,:focus-within) .info h3{color:var(--ink)}
+        &:not(#ark-agent-plan) .cinema-actions{grid-column:3}
+      }
+      & #ark-agent-plan {
+        & .info{max-width:94ch}
+        & .info .desc strong{color:var(--accent)}
+        & .info .desc .ark-code{background:var(--tint);border:1px solid var(--edge);color:var(--accent);padding:2px 7px;border-radius:6px}
+        & [data-i18n=ark_privacy] {border-inline-start:2px solid var(--apricot);padding-inline-start:12px;margin-block:12px}
+        & [data-i18n=ark_checked]{font-size:13px}
+      }
+    }
+    & :is(.echo-secondary,.featured-bottom) .featured-card {
+      --brand:var(--ds-signal);
+      &:has(a[href^="https://passport.compshare.cn"]){--brand:var(--sky)}
+      &:has(a[href^="https://cloud.siliconflow.cn/"]){--brand:var(--orchid)}
+      &:has(a[href^="https://dt.bd.cn/"]){--brand:var(--mint)}
+      &:has(a[href^="https://www.runninghub.cn/"]){--brand:#ceed69}
+      &:is(html:is([data-theme^=light],[data-theme=kimi]) *):has(a[href^="https://www.runninghub.cn/"]){--brand:#416600}
+      --title-ink:color-mix(in srgb,var(--brand) 39%,var(--ds-text));
+      --accent:color-mix(in srgb,var(--brand) 90%,var(--ds-text));
+      --tint:color-mix(in srgb,var(--brand) var(--section-mix),transparent);
+      --edge:color-mix(in srgb,var(--brand) var(--edge-strength),transparent);
+      & h3{color:var(--title-ink)}
+      & .bonus{color:var(--accent);font-size:14px;line-height:1.65;font-weight:620}
+      & .bonus + .bonus{color:var(--title-ink);font-size:13px;font-weight:540}
+      @media(min-width:941px){
+        background:radial-gradient(ellipse at 10% 0%,var(--tint),transparent 74%),var(--offer-bg);
+        border-color:var(--edge);
+        & .desc{flex:1}
+        & .cinema-actions{margin-top:0}
+      }
+    }
+    & :is(.cinema-actions,#ark-agent-plan) > a.btn{
+      color:var(--accent);border:1px solid var(--edge);background:var(--tint);box-shadow:none;
+      font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:.57em;
+      &:hover,&:focus-visible{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 17%,transparent)}
+    }
+    & .list-grid .cinema-actions > a.btn[target="_blank"]::after{
+      display:block;content:"";width:.78em;height:.78em;flex:none;background:currentColor;
+      mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M2 12 12 2 M3 2H12V11' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+    & :is(.cinema-actions,#ark-agent-plan)>button.btn-copy {
+      color:var(--ds-copy);border-color:var(--c-seam);background:transparent;
+      &:hover,&:focus-visible,&.copied{color:var(--accent);border-color:var(--edge)}
+    }
+    @media(max-width:940px){
+      & :is(.echo-secondary,.featured-bottom){background:linear-gradient(155deg,var(--sheen),transparent 75%),var(--offer-bg);border-color:var(--edge)}
+    }
+    @media(max-width:720px){
+      & .list-grid .list-card .info h3{font-size:16px}
+      & .list-grid .list-card .bonus{font-size:12.5px;padding:4px 8px}
+      & .list-grid .list-card:not(#ark-agent-plan) .cinema-actions{grid-column:2}
+      &:not(:lang(zh)) .list-grid .list-card:not(#ark-agent-plan) .cinema-actions{grid-column:1/-1}
+      & .list-grid .list-card:not(:has(.bonus)) .cinema-actions{grid-column:1/-1;justify-self:start}
+    }
+  }
+}
