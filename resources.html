@@ -280,6 +280,13 @@ a{color:inherit;text-decoration:none}
 <link rel="stylesheet" href="art/cinema.css?v=cb241a16e9dc">
 <link rel="stylesheet" href="art/prism.css?v=37d19182ce8b">
 <link rel="stylesheet" href="art/studio-navigation.css?v=99bb6fecdd2e">
+<style>
+a.model-entry span[lang]{display:none!important}
+html:lang(zh) a.model-entry span[lang=zh],html:lang(en) a.model-entry span[lang=en],html:lang(ja) a.model-entry span[lang=ja],html:lang(ko) a.model-entry span[lang=ko],html:lang(ru) a.model-entry span[lang=ru]{display:inline!important}
+#drives .directoryLinks .model-entry{color:var(--ds-signal)!important}
+@media(max-width:700px){#drives .head{flex-wrap:wrap;gap:4px}#drives .directoryLinks{flex-wrap:wrap;max-width:100%;gap:12px}}
+[data-file="models"] .res-actions{flex-wrap:wrap}
+</style>
 </head>
 <body>
 
@@ -370,7 +377,7 @@ a{color:inherit;text-decoration:none}
           <div class="res-desc">模型自取文件夹（含 MiniMax H3）</div>
         </div>
       </div>
-      <div class="res-actions">
+      <div class="res-actions"><a href="models.html" class="res-btn model-entry"><span lang="zh">模型搜索</span><span lang="en">Find models</span><span lang="ja">モデル検索</span><span lang="ko">모델 검색</span><span lang="ru">Модели</span></a>
         <a class="res-btn primary" href="https://pan.quark.cn/s/d577d1e7a801" target="_blank" rel="noopener">打开网盘</a>
         <button class="res-btn" onclick="copyRes(this,'链接：https://pan.quark.cn/s/d577d1e7a801')">复制链接</button>
       </div>

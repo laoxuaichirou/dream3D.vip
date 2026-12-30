@@ -38,7 +38,14 @@ try {
 <link rel="stylesheet" href="art/cinema.css?v=cb241a16e9dc">
 <link rel="stylesheet" href="art/prism.css?v=37d19182ce8b">
 <link rel="stylesheet" href="art/studio-navigation.css?v=99bb6fecdd2e">
-<link rel="stylesheet" href="art/rh-invite.css?v=3d3644dc42f1"></head>
+<link rel="stylesheet" href="art/rh-invite.css?v=3d3644dc42f1"><style>
+a.model-entry span[lang]{display:none!important}
+html:lang(zh) a.model-entry span[lang=zh],html:lang(en) a.model-entry span[lang=en],html:lang(ja) a.model-entry span[lang=ja],html:lang(ko) a.model-entry span[lang=ko],html:lang(ru) a.model-entry span[lang=ru]{display:inline!important}
+#drives .directoryLinks .model-entry{color:var(--ds-signal)!important}
+@media(max-width:700px){#drives .head{flex-wrap:wrap;gap:4px}#drives .directoryLinks{flex-wrap:wrap;max-width:100%;gap:12px}}
+[data-file="models"] .res-actions{flex-wrap:wrap}
+</style>
+</head>
 <body class="studio">
 <div class="sky" aria-hidden="true"></div>
 <main id="ds-main" tabindex="-1">
@@ -63,7 +70,7 @@ try {
   </section>
   <div class="priority" id="entries">
     <section id="drives" class="hub" tabindex="-1" aria-labelledby="driveTitle">
-      <div class="head"><h2 id="driveTitle" data-t="directory"></h2><div class="directoryLinks"><button type="button" class="more" id="findFiles"><i data-icon="search"></i><span data-t="search"></span></button><a href="resources.html" class="more"><span data-t="allres"></span><i data-icon="right"></i></a></div></div>
+      <div class="head"><h2 id="driveTitle" data-t="directory"></h2><div class="directoryLinks"><a href="models.html" class="more model-entry"><span lang="zh">模型搜索</span><span lang="en">Find models</span><span lang="ja">モデル検索</span><span lang="ko">모델 검색</span><span lang="ru">Модели</span></a><button type="button" class="more" id="findFiles"><i data-icon="search"></i><span data-t="search"></span></button><a href="resources.html" class="more"><span data-t="allres"></span><i data-icon="right"></i></a></div></div>
       <div class="driveGrid"></div>
     </section>
     <section id="benefits" class="hub" tabindex="-1" aria-labelledby="benefitTitle">

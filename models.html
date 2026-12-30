@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark-gold">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ComfyUI 模型下载导航 · 老许的 AI 工作室</title>
+<meta name="description" content="按工作流或文件名查找 ComfyUI 模型。查看老许模型自取的夸克下载位置与本机安装目录。">
+<link rel="stylesheet" href="site-design.css?v=2">
+<link rel="stylesheet" href="art/studio-navigation.css?v=99bb6fecdd2e">
+<style>
+body{margin:0;background:var(--ds-ink);color:var(--ds-text);font-family:var(--ds-font)}
+#atlas{width:min(1140px,96%);margin:0 auto;padding:38px 0 76px;line-height:1.55;letter-spacing:0;font-size:15px}
+#atlas *{box-sizing:border-box}
+#atlas a{text-decoration:none}
+#atlas :is(button,select,input){font:inherit;color:inherit;min-width:0}
+#atlas :is(button,select,.get){cursor:pointer;min-height:40px;transition:background .2s,border-color .2s}
+#atlas :is(button,select){border:1px solid var(--ds-line);background:var(--ds-panel-solid);border-radius:10px;padding:7px 13px}
+#atlas :is(button,select):hover{border-color:var(--ds-signal)}
+#atlas :focus-visible{outline:2px solid var(--ds-signal);outline-offset:3px}
+#atlas .eyebrow{font:600 12px/1.3 ui-monospace,monospace;letter-spacing:.13em;color:var(--ds-signal);display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:"";width:27px;height:2px;background:currentColor}
+#atlas h1{color:var(--ds-text);font:700 clamp(34px,4vw,59px)/1.14 var(--ds-font);letter-spacing:-.045em;margin:17px 0 14px}
+#atlas .lead{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 235px;margin-bottom:22px}
+#atlas p{margin:0;color:var(--ds-copy);max-width:78ch;font-size:15px}
+#atlas .art{color:var(--ds-signal);width:100%;height:158px}
+#atlas .filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,25%) auto;gap:12px}
+#atlas .box{display:flex;align-items:center;gap:12px;background:var(--ds-panel-solid);border:1px solid var(--ds-line-hi);border-radius:13px;padding:0 17px;color:var(--ds-signal)}
+#atlas input{outline:none;border:none;background:transparent;color:var(--ds-text);width:100%;height:54px;font-size:17px;padding:0}
+#atlas input::placeholder{color:var(--ds-copy);opacity:.85}
+#atlas .box:focus-within{box-shadow:0 0 0 2px var(--ds-signal)}
+#atlas .quick{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:13px 0 25px}
+#atlas .quick button{padding:4px 12px;min-height:32px;border-radius:22px;font-size:13px;font-weight:500;color:var(--ds-copy);background:transparent}
+#atlas .quick button[aria-pressed=true],#atlas .quick button:hover{color:var(--ds-signal);border-color:currentColor}
+#atlas .route{padding:17px 21px;border:1px solid var(--ds-line);border-left:3px solid var(--ds-signal);border-radius:0 12px 12px 0;background:var(--ds-panel-solid)}
+#atlas .route strong{color:var(--ds-signal);font-size:15px}
+#atlas .route p{margin-top:6px;font-size:14px;max-width:none}
+#atlas .cap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:25px 0 14px}
+#atlas h2{font:650 20px/1.4 var(--ds-font);margin:0;letter-spacing:0;color:inherit}
+#atlas .back,#atlas .cap a{font-size:14px;color:var(--ds-signal)}
+#atlas .results{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#atlas .card{border:1px solid var(--ds-line);border-radius:18px;padding:21px;background:var(--ds-panel-solid);display:flex;flex-direction:column;gap:13px;overflow-wrap:anywhere}
+#atlas .card:hover{border-color:var(--ds-line-hi)}
+#atlas .tag{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;color:var(--ds-signal);font-size:13px;font-weight:600}
+#atlas .tag span:last-child{white-space:nowrap;color:var(--ds-copy);font:13px ui-monospace,monospace}
+#atlas h3{margin:0 0 3px;letter-spacing:0;font:600 17px/1.4 var(--ds-font);color:var(--ds-text)}
+#atlas .dest{border-top:1px solid var(--ds-line);padding-top:12px;display:grid;gap:12px;margin-top:auto}
+#atlas .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center}
+#atlas .row small{display:block;color:var(--ds-copy);font:13px/1.5 var(--ds-font);margin-bottom:3px}
+#atlas .row code{background:transparent;color:var(--ds-text);padding:0;letter-spacing:0;white-space:normal;word-break:normal;font:14px/1.5 ui-monospace,Consolas,monospace}
+#atlas .copy{color:var(--ds-copy);padding:5px 10px;font-size:13px}
+#atlas .actions{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:3px;flex-wrap:wrap}
+#atlas .get{background:var(--ds-signal);color:var(--ds-on-signal);font-weight:650;border-radius:10px;padding:9px 16px;font-size:14px;display:inline-flex;align-items:center;gap:13px}
+#atlas .get:hover{filter:brightness(1.1)}
+#atlas footer{margin:24px 0;display:flex;gap:14px;align-items:center;justify-content:space-between;color:var(--ds-copy)}
+#atlas #empty{padding:48px 10px;text-align:center;border:1px dashed var(--ds-line);border-radius:16px}
+#atlas #empty button{display:block;margin:18px auto 0}
+#atlas #status{position:fixed;z-index:1200;bottom:28px;left:50%;transform:translateX(-50%);background:var(--ds-signal);color:var(--ds-on-signal);font-weight:600;border-radius:15px;padding:12px 20px;max-width:92%}
+#atlas #status:empty{display:none}
+@media(max-width:780px){
+#atlas{padding-top:23px}#atlas .art{display:none}#atlas .lead,#atlas .results{grid-template-columns:minmax(0,1fr)}
+#atlas .filters{grid-template-columns:minmax(0,1fr) auto;gap:9px}#atlas .box{grid-column:1/-1;padding:0 11px}#atlas input{height:48px;font-size:16px}
+#atlas .quick{gap:6px;margin:12px 0 18px}#atlas .quick button{padding-inline:10px}#atlas .card{padding:16px}#atlas .route{padding:14px}#atlas h3{font-size:16px}
+}
+</style>
+</head>
+<body>
+<main id="ds-main" tabindex="-1">
+<div id="atlas">
+<div class="lead"><div><div class="eyebrow">COMFYUI &nbsp;/&nbsp; MODEL INDEX</div>
+<h1 data-msg="heading">模型下载导航</h1>
+<p data-msg="intro">粘贴工作流提示缺少的文件名，查网盘位置和本机安装目录。</p></div>
+<svg class="art" viewBox="0 0 240 170" fill="none" aria-hidden="true">
+<defs><path id="layer" d="M15 52 114 6 221 52 120 100Z"/><pattern id="points" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.2" fill="currentColor"/></pattern></defs>
+<g stroke="currentColor" stroke-width="1.5"><use href="#layer" y="60" fill="url(#points)" opacity=".32"/><use href="#layer" y="40" opacity=".55"/><use href="#layer" y="20" opacity=".8"/><use href="#layer" fill="var(--ds-panel-hi)"/>
+<path d="M15 52v60m99-106v59m107-13v60m-101-12v60" stroke-dasharray="3 5" opacity=".55"/>
+<path d="M81 52l33-16 39 16-35 16Z" fill="currentColor"/><circle cx="120" cy="100" r="4" fill="currentColor"/></g></svg></div>
+<div class="filters"><label class="box"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="query" type="search" autocomplete="off" spellcheck="false"></label>
+<select id="topic"></select><button id="clear" data-msg="clear">重置</button></div>
+<div class="quick"></div>
+<div class="route"><strong data-msg="first">打开夸克后，先进入</strong> &nbsp; 老许8月轻量包… &nbsp;›&nbsp; 模型自取
+<p data-msg="note"></p></div>
+<div class="cap"><h2 aria-live="polite" id="count"></h2><a href="resources.html" data-msg="back">全部资源 ↗</a></div>
+<div class="results"></div>
+<div id="empty" hidden><span data-msg="empty"></span><button data-msg="clear"></button></div>
+<footer><span data-msg="foot"></span><a href="#ds-main" class="back">↑</a></footer>
+<div id="status" role="status"></div>
+</div></main>
+<script id="indexData" type="application/json">[["ltx-2-19b-dev-fp8.safetensors","25.22 GB","models/checkpoints","ComfyUI/models/checkpoints",["LTX 2.0","LTX 2.0 低显存"]],["gemma_3_12B_it.safetensors","22.71 GB","models/text_encoders","ComfyUI/models/text_encoders",["LTX 2.3","LTX 2.0 低显存"]],["gemma_3_12B_it_fp8_e4m3fn.safetensors","12.30 GB","models/text_encoders","ComfyUI/models/text_encoders",["LTX 2.3","LTX 2.0 低显存"]],["ltx-2.3-22b-dev.safetensors","42.98 GB","models/checkpoints","ComfyUI/models/checkpoints",["LTX 2.3"]],["FireRed-Image-Edit-1.1_fp8mixed_comfy.safetensors","19.97 GB","models/diffusion_models","ComfyUI/models/diffusion_models",["FireRed"]],["Qwen-Rapid-AIO-NSFW-v23.safetensors","26.48 GB","models/checkpoints","ComfyUI/models/checkpoints",["深白色 02"]],["qwen3vl_32b_minimax_h3_int8_convrot.safetensors","25.28 GB","MiniMax/text_encoders/MiniMax","ComfyUI/models/text_encoders",["MiniMax H3"]],["10Eros_Max_H3_FL2VA-INT8-ConvRot-HQ.safetensors","21.91 GB","MiniMax/diffusion_models/MiniMax","ComfyUI/models/diffusion_models",["MiniMax H3"]],["qwen_image_edit_2511_fp8mixed.safetensors","19.12 GB","models/unet","ComfyUI/models/diffusion_models",["深白色 03"]],["qwen_image_2512_fp8_e4m3fn.safetensors","19.03 GB","models/unet","ComfyUI/models/diffusion_models/2512",["Qwen Image"]],["qwen_2.5_vl_7b_fp8_scaled.safetensors","8.74 GB","models/text_encoders","ComfyUI/models/text_encoders",["深白色 01","Qwen Image"]],["qwen_2.5_vl_7b.safetensors","15.45 GB","models/text_encoders","ComfyUI/models/text_encoders",["Qwen Image"]],["flux-2-klein-9b.safetensors","16.91 GB","models/unet","ComfyUI/models/diffusion_models",["Flux2 Klein"]],["flux-2-klein-9b-fp8.safetensors","8.79 GB","models/unet","ComfyUI/models/diffusion_models",["Flux2 Klein"]],["flux-2-klein-4b.safetensors","7.22 GB","models/unet","ComfyUI/models/diffusion_models",["Flux2 Klein"]],["seedvr2_ema_7b_fp16.safetensors","15.35 GB","models/SEEDVR2","ComfyUI/models/SEEDVR2",["高清修复放大"]],["seedvr2_ema_3b_fp8_e4m3fn.safetensors","3.16 GB","models/SEEDVR2","ComfyUI/models/SEEDVR2",["高清修复放大"]],["ema_vae_fp16.safetensors","478.1 MB","models/SEEDVR2","ComfyUI/models/SEEDVR2",["高清修复放大"]],["qwen_3_4b.safetensors","7.49 GB","models/text_encoders","ComfyUI/models/text_encoders",["Flux2 Klein","Z-image"]],["qwen_3_8b_fp8mixed.safetensors","8.07 GB","models/text_encoders","ComfyUI/models/text_encoders",["Flux2 Klein"]],["Qwen3-4b-Z-Image-Engineer-V4-Q8_0.gguf","3.99 GB","models/text_encoders","ComfyUI/models/text_encoders",["Z-image"]],["z_image_turbo_bf16.safetensors","11.46 GB","models/unet","ComfyUI/models/diffusion_models",["Z-image"]],["ltx-2-19b-distilled-lora-384.safetensors","7.15 GB","models/loras","ComfyUI/models/loras",["LTX 2.0 低显存"]],["ltx-2-19b-ic-lora-pose-control.safetensors","624.1 MB","models/loras/ltx","ComfyUI/models/loras",["LTX 2.0 低显存"]],["ltx-2-19b-lora-camera-control-dolly-left.safetensors","312.1 MB","models/loras/ltx","ComfyUI/models/loras",["LTX 2.0 低显存"]],["ltx-2-19b-lora-camera-control-dolly-out.safetensors","312.1 MB","models/loras/ltx","ComfyUI/models/loras",["LTX 2.0 低显存"]],["ltx-2.3-22b-distilled-lora-384.safetensors","7.08 GB","models/loras","ComfyUI/models/loras",["LTX 2.3"]],["umt5_xxl_fp8_e4m3fn_scaled.safetensors","6.27 GB","models/text_encoders","ComfyUI/models/text_encoders",["SCAIL-2"]],["clip_vision_vit_h.safetensors","1.84 GB","models/clip_vision","ComfyUI/models/clip_vision",["SCAIL-2"]],["SUPIR-v0Q.ckpt","4.96 GB","models/checkpoints/SUPIR放大模型","ComfyUI/models/checkpoints",["高清修复放大"]],["minimax_h3_video_vae_fp16.safetensors","4.85 GB","MiniMax/vae/MiniMax","ComfyUI/models/vae",["MiniMax H3"]],["minimax_h3_audio_vae_fp32.safetensors","577.2 MB","MiniMax/vae/MiniMax","ComfyUI/models/vae",["MiniMax H3"]],["Qwen-Image-Edit-2511-Lightning-4steps-V1.0-fp32.safetensors","1.58 GB","models/loras/千问lora","ComfyUI/models/loras",["深白色 03"]],["anything2real_2601_A_final.safetensors","581.4 MB","老许：Qwen-image系列/loras/2511-loras/动漫转真实","ComfyUI/models/loras",["深白色 03"]],["Kook_Zimage_真实幻想_Turbo.safetensors","162.2 MB","models/loras/z-image","ComfyUI/models/loras",["深白色 03","Z-image"]],["anime2real2511_25.safetensors","225.2 MB","models/loras/千问lora","ComfyUI/models/loras",["深白色 03"]],["ltx-2.3-spatial-upscaler-x1.5-1.0.safetensors","1.02 GB","models/latent_upscale_models","ComfyUI/models/latent_upscale_models",["LTX 2.3"]],["ltx-2.3-spatial-upscaler-x2-1.0.safetensors","949.6 MB","models/latent_upscale_models","ComfyUI/models/latent_upscale_models",["LTX 2.3"]],["ltx-2-spatial-upscaler-x2-1.0.safetensors","949.6 MB","models/latent_upscale_models","ComfyUI/models/latent_upscale_models",["LTX 2.0 低显存"]],["put it here_QwenEdit_V0.1.safetensors","450.2 MB","models/loras/千问lora","ComfyUI/models/loras",["Qwen 2511 LoRA","Qwen Image"]],["consistence_edit_v2.safetensors","585.2 MB","models/loras/千问lora","ComfyUI/models/loras",["Qwen 2511 LoRA"]],["next-scene_lora-v2-3000.safetensors","281.5 MB","models/loras/千问lora","ComfyUI/models/loras",["Qwen 2511 LoRA","Qwen Image"]],["2511-AnyPose-helper-00006000.safetensors","281.5 MB","models/loras/千问lora","ComfyUI/models/loras",["Qwen 2511 LoRA"]],["2511-AnyPose-base-000006250.safetensors","281.5 MB","models/loras/千问lora","ComfyUI/models/loras",["Qwen 2511 LoRA"]],["Qwen-Image-Lightning-8steps-V2.0-bf16.safetensors","810.2 MB","models/loras/千问lora","ComfyUI/models/loras",["Qwen Image"]],["FireRed-Image-Edit-Lightning-8steps-v1.0.safetensors","810.2 MB","models/loras","ComfyUI/models/loras",["FireRed"]],["FireRed-Image-Edit-Makeup.safetensors","564.1 MB","models/loras","ComfyUI/models/loras",["FireRed"]],["FireRed-Image-Edit-Covercraft.safetensors","561.4 MB","models/loras","ComfyUI/models/loras",["FireRed"]],["minimax_h3_turbo_4step.safetensors","743.7 MB","MiniMax/loras","ComfyUI/models/loras",["MiniMax H3"]],["flux2-vae.safetensors","320.6 MB","models/vae","ComfyUI/models/vae",["Flux2 Klein","Ideogram 4"]],["bfs_head_v1_flux-klein_9b_step3500_rank128.safetensors","632.0 MB","models/loras/klein","ComfyUI/models/loras",["Flux2 Klein"]],["1k3d68.onnx","137.0 MB","models/insightface/models/buffalo_l","ComfyUI/models/insightface/models/buffalo_l",["写真教程 · buffalo_l"]],["w600k_r50.onnx","166.3 MB","models/insightface/models/buffalo_l","ComfyUI/models/insightface/models/buffalo_l",["写真教程 · buffalo_l"]],["2d106det.onnx","4.8 MB","models/insightface/models/buffalo_l","ComfyUI/models/insightface/models/buffalo_l",["写真教程 · buffalo_l"]],["det_10g.onnx","16.1 MB","models/insightface/models/buffalo_l","ComfyUI/models/insightface/models/buffalo_l",["写真教程 · buffalo_l"]],["genderage.onnx","1.3 MB","models/insightface/models/buffalo_l","ComfyUI/models/insightface/models/buffalo_l",["写真教程 · buffalo_l"]],["1k3d68.onnx","137.0 MB","models/insightface/models/antelopev2","ComfyUI/models/insightface/models/antelopev2",["写真教程 · antelopev2"]],["glintr100.onnx","248.6 MB","models/insightface/models/antelopev2","ComfyUI/models/insightface/models/antelopev2",["写真教程 · antelopev2"]],["scrfd_10g_bnkps.onnx","16.1 MB","models/insightface/models/antelopev2","ComfyUI/models/insightface/models/antelopev2",["写真教程 · antelopev2"]],["2d106det.onnx","4.8 MB","models/insightface/models/antelopev2","ComfyUI/models/insightface/models/antelopev2",["写真教程 · antelopev2"]],["genderage.onnx","1.3 MB","models/insightface/models/antelopev2","ComfyUI/models/insightface/models/antelopev2",["写真教程 · antelopev2"]],["inswapper_128.onnx","528.6 MB","models/insightface","ComfyUI/models/insightface",["写真教程 · insightface"]],["qinglong_detailedeye_z-imageV2.safetensors","363.9 MB","models/loras/z-image","ComfyUI/models/loras",["Z-image"]],["Kook_Zimage_瑶光.safetensors","302.9 MB","models/loras/z-image","ComfyUI/models/loras",["Z-image"]],["图图黑丝Tutu's half-leg aurora black stockings_Zimg_V1.safetensors","162.2 MB","models/loras/z-image","ComfyUI/models/loras",["Z-image"]],["GFPGANv1.3.pth","332.5 MB","models/facerestore_models","ComfyUI/models/facerestore_models",["写真教程 · facerestore_models"]],["GFPGANv1.4.pth","332.5 MB","models/facerestore_models","ComfyUI/models/facerestore_models",["写真教程 · facerestore_models"]],["GPEN-BFR-512.onnx","271.1 MB","models/facerestore_models","ComfyUI/models/facerestore_models",["写真教程 · facerestore_models"]],["4xNomos8kSCHAT-L.pth","316.2 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["完美高清放大4xNomos8kSCHAT-L.pth","316.2 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["4xNomos8kDAT.pth","295.0 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["4xNomos8kHAT-L_otf人像皮肤放大.pth","158.1 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["4xFFHQDAT.pth","147.5 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["003_realSR_BSRGAN_DFOWMFC_s64w8_SwinIR-L_x4_GAN.pth","135.9 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["SwinIR_4x.pth","135.9 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["8x_NMKD-Superscale_150000_G.pth","64.0 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["RealESRGAN_x2.pth","64.0 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["RealESRGAN_x2plus.pth","64.0 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["2xNomosUni_esrgan_multijpg.pth","63.9 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["BSRGAN.pth","63.9 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["RealESRGAN_x4.pth","63.9 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["RealESRGAN_x4plus.pth","63.9 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["4x_foolhardy_Remacri.pth","63.9 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["4x_foolhardy_Remacri_ExtraSmoother.pth","63.9 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["4x-UltraSharp.pth","63.9 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["4x_NMKD-Superscale-SP_178000_G.pth","63.9 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["4x_NMKD-Siax_200k.pth","63.9 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["ESRGAN_4x.pth","63.8 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["1x-ITF-SkinDiffDetail-Lite-v1.pth","19.2 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["RealESRGAN_x4plus_anime_6B.pth","17.1 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["4x-ClearRealityV1.pth","8.6 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["1xDeJPG_OmniSR.pth","6.2 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["realesr-general-wdn-x4v3.pth","4.7 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["realesr-general-x4v3.pth","4.7 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["OmniSR_X2_DIV2K.pth","3.3 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["OmniSR_X4_DIV2K.safetensors","1.6 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["OmniSR_X3_DIV2K.safetensors","1.6 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["OmniSR_X2_DIV2K.safetensors","1.6 MB","models/upscale_models","ComfyUI/models/upscale_models",["高清修复放大"]],["Klein 一致性增强.safetensors","316.0 MB","models/loras/z-image","ComfyUI/models/loras",["Flux2 Klein"]],["qwen-image-edit-2511-multiple-angles-lora.safetensors","281.5 MB","models/loras/千问lora","ComfyUI/models/loras",["Qwen 2511 LoRA"]],["ltx-2.3-temporal-upscaler-x2-1.0.safetensors","249.8 MB","models/latent_upscale_models","ComfyUI/models/latent_upscale_models",["LTX 2.3"]],["wan_2.1_vae.safetensors","242.1 MB","models/vae","ComfyUI/models/vae",["深白色 02"]],["zit_fdpo_v1.safetensors","161.8 MB","models/loras/z-image","ComfyUI/models/loras",["Z-image"]],["Z-image-vae.safetensors","159.9 MB","models/vae","ComfyUI/models/vae",["Z-image"]]]</script>
+<script>
+(()=>{
+const rows=JSON.parse(document.querySelector('#indexData').textContent);
+const words={
+zh:['模型下载导航','粘贴工作流提示缺少的文件名，查网盘位置和本机安装目录。','搜文件名、模型或工作流，如 LTX 2.3','全部工作流','重置','打开夸克后，先进入','再按卡片上的目录找到同名文件。按工作流选择对应版本，保留原文件名，放好后刷新或重启 ComfyUI。夸克下载可能需要登录。','全部资源 ↗','没搜到？试试去掉扩展名或版本号，或重置工作流筛选。','仅收录已核对的取用路径。不同工作流可能共用同一文件。','条取用路径','网盘位置 · 从「模型自取」往下找','本机放置目录','复制','复制文件名','打开夸克','已复制','请选中文本手动复制','文件名','个文件名'],
+en:['Model finder','Paste the missing filename from your workflow to find its download and installation folders.','Filename, model or workflow, e.g. LTX 2.3','All workflows','Reset','Open Quark and enter','Follow the folder on the card. Match the version, keep the filename, then refresh or restart ComfyUI. Quark may require sign-in.','Resources ↗','Try a shorter name or reset the workflow filter.','Only verified locations are listed. Workflows can share a file.','locations','Inside 模型自取','Install in','Copy','Copy filename','Open Quark','Copied','Select the text to copy','Filename','filenames'],
+ja:['モデル検索','不足しているファイル名から、ダウンロード先と配置先を確認できます。','ファイル名、モデル、ワークフロー','すべてのワークフロー','リセット','Quark を開いて次の順に進みます','カードのフォルダから該当する版を取得。名前を変えずに配置し、ComfyUI を更新または再起動します。ログインが必要な場合があります。','全リソース ↗','検索語を短くするか、絞り込みを解除してください。','確認済みの場所のみ掲載。同じファイルを共有する場合があります。','件の配置先','模型自取 内の場所','配置先','コピー','ファイル名をコピー','Quark を開く','コピーしました','テキストを選択してください','ファイル名','件のファイル名'],
+ko:['모델 검색','워크플로에 없는 파일 이름으로 다운로드 위치와 설치 폴더를 찾으세요.','파일명, 모델 또는 워크플로','전체 워크플로','초기화','Quark에서 다음 순서로 여세요','카드에 표시된 폴더에서 필요한 버전을 받으세요. 이름을 바꾸지 말고 설치 후 ComfyUI를 새로 고치거나 재시작하세요. 로그인이 필요할 수 있습니다.','전체 자료 ↗','검색어를 줄이거나 필터를 초기화하세요.','확인한 경로만 표시합니다. 파일을 여러 워크플로에서 쓸 수 있습니다.','개 경로','模型自取 내 위치','설치 폴더','복사','파일 이름 복사','Quark 열기','복사됨','텍스트를 선택하세요','파일명','개 파일명'],
+ru:['Поиск моделей','Вставьте имя недостающего файла, чтобы узнать, где его скачать и куда установить.','Имя файла, модель или процесс','Все процессы','Сбросить','В Quark откройте','В указанной папке выберите нужную версию. Сохраните имя файла и обновите или перезапустите ComfyUI. Для скачивания может потребоваться вход.','Все ресурсы ↗','Сократите запрос или сбросьте фильтр.','Показаны только проверенные пути. Файлы могут использоваться в разных процессах.','путей','Внутри 模型自取','Папка установки','Копировать','Копировать имя','Открыть Quark','Скопировано','Выделите текст вручную','Имя файла','имён файлов']
+};
+const $=q=>document.querySelector('#atlas '+q),query=$('#query'),select=$('#topic'),root='老许8月轻量包【不含模型】（含MiniMaxH3，有密码，群内自取）/模型自取/',link='https://pan.quark.cn/s/d577d1e7a801';
+const norm=s=>s.replace(/&#0*39;/g,"'").normalize('NFKC').toLowerCase().replace(/[\s._\-\\\/·:（）【】]+/gu,'');
+const groups=[...new Set(rows.flatMap(r=>r[4]))];
+const elem=(tag,cls,t)=>{let el=document.createElement(tag);if(cls)el.className=cls;if(t)el.textContent=t;return el};
+const initial=new URLSearchParams(location.search);
+query.value=(initial.get('q')||'').slice(0,180);
+let w,timer;
+async function copy(text){
+ let message=w[16];
+ try{await navigator.clipboard.writeText(text)}catch{message=w[17]}
+ $('#status').textContent=message;clearTimeout(timer);timer=setTimeout(()=>$('#status').textContent='',1900)
+}
+function cp(text,title,kind){
+ const b=elem('button','copy',title);b.setAttribute('aria-label',title+' · '+kind+' '+text);b.onclick=()=>copy(text);return b
+}
+function line(label,text,full){
+ const row=elem('div','row'),box=elem('div');
+ box.append(elem('small','',label),elem('code','',text));row.append(box,cp(full,w[13],label));return row
+}
+function make([name,size,cloud,local,topics]){
+ const card=elem('article','card'),tag=elem('div','tag'),dest=elem('div','dest'),footer=elem('div','actions');
+ tag.append(elem('span','',topics.join(' · ')),elem('span','',size));
+ dest.append(line(w[11],cloud,root+cloud),line(w[12],local,local));
+ const a=elem('a','get',w[15]+' ↗');a.href=link;a.target='_blank';a.rel='noopener noreferrer';
+ footer.append(cp(name,w[14],w[18]),a);card.append(tag,elem('h3','',name));
+ if(name.includes("'"))card.append(elem('small','',w[15]+'  ·  '+name.replaceAll("'","&#39;")));
+ card.append(dest,footer);return card
+}
+function render(){
+ const eq=norm(query.value),parts=query.value.trim().split(/\s+/).map(norm).filter(Boolean);
+ let list=rows.filter(([n,s,c,l,t])=>{
+ if(select.value&&!t.includes(select.value))return false;
+ let a=[n,c,l,...t].join(' '),text=norm(a+(/qwen/i.test(a)?' 千问 通义':'')+(/MiniMax/i.test(a)?' 海螺 H3':'')+(/upscale|SEEDVR|SUPIR/i.test(a)?' 放大 高清 修复':'')+(/insightface/i.test(a)?' 人脸 写真':''));
+ return text.includes(eq)||parts.every(k=>text.includes(k))
+ });
+ if(eq){let score=r=>norm(r[0])===eq?0:norm(r[0]).startsWith(eq)?1:norm(r[0]).includes(eq)?2:3;list.sort((a,b)=>score(a)-score(b))}
+ $('#count').textContent=new Set(list.map(r=>r[0])).size+' '+w[19]+'  ·  '+list.length+' '+w[10];
+ $('.results').replaceChildren(...list.map(make));$('#empty').hidden=list.length>0;
+ $('.quick').querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(norm(el.textContent)===eq&&!select.value)));
+}
+function reset(){query.value='';select.value='';render();query.focus()}
+window.setLang=lang=>{
+ w=words[lang]||words.zh;
+ ['heading','intro','placeholder','topics','clear','first','note','back','empty','foot'].forEach((key,i)=>document.querySelectorAll('#atlas [data-msg="'+key+'"]').forEach(el=>el.textContent=w[i]));
+ document.title=w[0]+' · ComfyUI | GaryAIGC';
+ query.placeholder=w[2];query.setAttribute('aria-label',w[2]);select.setAttribute('aria-label',w[3]);
+ const prev=select.value;select.replaceChildren(new Option(w[3],''),...groups.map(t=>new Option(t,t)));select.value=prev;render()
+};
+for(const x of ['LTX 2.3','H3','Flux2','Qwen','Z-image','LoRA','SEEDVR2','Gemma'].filter(x=>rows.some(r=>norm(r.flat().join(' ')).includes(norm(x))))){
+ const chip=elem('button','',x);chip.onclick=()=>{query.value=query.value===x?'':x;select.value='';render()};$('.quick').append(chip)
+}
+query.oninput=select.onchange=render;$('#clear').onclick=$('#empty button').onclick=reset;
+window.setLang('zh');
+})();
+</script>
+<script src="home/studio-shell.js?v=3b6a4403d006"></script>
+<script>
+document.querySelectorAll('a[data-ds-label="knowledge"][aria-current]').forEach(el=>{
+ el.removeAttribute('aria-current');el.classList.remove('is-active');
+});
+document.querySelectorAll('a[data-ds-label="resources"]').forEach(el=>{
+ el.setAttribute('aria-current','page');el.classList.add('is-active');
+});
+</script>
+</body></html>
